@@ -1,0 +1,2094 @@
+<title>Sổ Tay Hàn Ngữ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: one cream dotted notebook page, phone-first column, washi-taped cards, bottom tab bar. */
+:root{
+  --bg:#FAF7F0; --dot:rgba(122,112,103,.26); --card:#FFFFFF; --mint-bg:#F2F7F4; --pink-bg:#FDF4F4;
+  --accent:#B85D56; --accent-ink:#FFFFFF; --mint:#CBE4D8; --butter:#F9E79F; --rose:#F5D0D6;
+  --ink:#3A322D; --ink2:#7A7067; --line:rgba(122,112,103,.55); --shadow:0 2px 10px rgba(58,50,45,.08);
+  --hl:rgba(249,231,159,.95); --guide:rgba(122,112,103,.22);
+  --f-ui:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ko:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-hand:'Patrick Hand','Gaegu','Nunito',cursive;
+  --f-hand-ko:'Gaegu','Patrick Hand',cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#2B2623; --dot:rgba(240,230,220,.13); --card:#36302C; --mint-bg:#303833; --pink-bg:#3A302F;
+  --accent:#D98A83; --accent-ink:#2B2623; --mint:#41604F; --butter:#7A6D33; --rose:#74494F;
+  --ink:#F3ECE4; --ink2:#BBB0A5; --line:rgba(240,230,220,.38); --shadow:0 2px 10px rgba(0,0,0,.3);
+  --hl:rgba(249,231,159,.3); --guide:rgba(240,230,220,.2); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#2B2623; --dot:rgba(240,230,220,.13); --card:#36302C; --mint-bg:#303833; --pink-bg:#3A302F;
+  --accent:#D98A83; --accent-ink:#2B2623; --mint:#41604F; --butter:#7A6D33; --rose:#74494F;
+  --ink:#F3ECE4; --ink2:#BBB0A5; --line:rgba(240,230,220,.38); --shadow:0 2px 10px rgba(0,0,0,.3);
+  --hl:rgba(249,231,159,.3); --guide:rgba(240,230,220,.2); color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65;
+  background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:20px 20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:100vh}
+.app{max-width:560px;margin:0 auto;padding-block:14px 112px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+h1,h2,h3,p{margin:0}
+.ko{font-family:var(--f-ko)}
+.hand{font-family:var(--f-hand);letter-spacing:.2px}
+.hand-ko{font-family:var(--f-hand-ko)}
+.muted{color:var(--ink2)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-family:var(--f-ko);font-weight:700;font-size:20px;color:var(--ink);box-shadow:var(--shadow)}
+.top h1{font-size:20px;font-weight:800;line-height:1.2}
+.top .sub{font-family:var(--f-hand);font-size:16px;color:var(--ink2);line-height:1.2}
+.streak{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+/* cards & paper bits */
+.card{position:relative;background:var(--card);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow)}
+.card.mint{background:var(--mint-bg)} .card.pink{background:var(--pink-bg)}
+.washi{margin-top:6px}
+.washi::before{content:"";position:absolute;top:-11px;left:50%;width:88px;height:22px;margin-left:-44px;transform:rotate(-3deg);
+  background:repeating-linear-gradient(45deg,var(--tape,var(--mint)) 0 6px,color-mix(in srgb,var(--tape,var(--mint)) 55%,var(--card)) 6px 12px);opacity:.95;border-radius:2px;box-shadow:0 1px 2px rgba(58,50,45,.12)}
+.washi.t-butter{--tape:var(--butter)} .washi.t-rose{--tape:var(--rose)} .washi.t-mint{--tape:var(--mint)}
+.washi.tilt::before{transform:rotate(2.5deg);margin-left:-20px}
+.note{border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;position:relative}
+.pin{position:absolute;top:-8px;right:18px;width:16px;height:16px;border-radius:50%;background:var(--rose);box-shadow:inset -2px -2px 0 rgba(0,0,0,.12),0 2px 3px rgba(58,50,45,.2)}
+.clip{position:absolute;top:-12px;right:20px;width:20px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 44' fill='none' stroke='%23A89E94' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 30V9a4 4 0 0 1 8 0v26a7 7 0 0 1-14 0V12'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(6deg)}
+.hl{background:linear-gradient(transparent 60%,var(--hl) 60% 94%,transparent 94%);padding:0 3px}
+.h2{font-size:22px;font-weight:800;line-height:1.3}
+.h3{font-size:17px;font-weight:800}
+.label{font-family:var(--f-hand);font-size:17px;color:var(--ink2)}
+/* tags, buttons */
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--mint);color:var(--ink)}
+.tag.rose{background:var(--rose)} .tag.butter{background:var(--butter)}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);flex:none}
+.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico.rose{background:var(--rose)} .ico.butter{background:var(--butter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:99px;font-weight:800;font-size:15px;
+  background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1.5px var(--line);transition:transform .35s cubic-bezier(.34,1.8,.5,1),box-shadow .2s}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#000),var(--shadow)}
+.btn.soft{background:var(--mint);box-shadow:none}
+.btn.rose{background:var(--rose);box-shadow:none}
+.btn.sq{width:52px;min-height:52px;padding:0;border-radius:50%;flex:none}
+.btn.small{min-height:38px;padding:6px 14px;font-size:14px}
+.btn:active{transform:translateY(3px) scale(.95);transition-duration:.08s}
+.btn.primary:active{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.wiggle:active,.wiggle.on{animation:wig .5s ease}
+@keyframes wig{0%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:99px;padding:4px;box-shadow:var(--shadow),inset 0 0 0 1.5px var(--line)}
+.seg button{border-radius:99px;padding:9px 6px;font-weight:800;font-size:15px;line-height:1.25;transition:transform .3s cubic-bezier(.34,1.8,.5,1),background .2s}
+.seg button small{display:block;font-weight:600;font-size:12px;color:var(--ink2)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)} .seg button.on small{color:inherit;opacity:.9}
+.seg button:active{transform:scale(.95)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:6px 0}
+.sw i{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.sw[aria-pressed="true"] i{background:var(--accent)} .sw[aria-pressed="true"] i::after{transform:translateX(18px)}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--mint) 45%,var(--card));overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;background:var(--mint);transition:width .6s cubic-bezier(.34,1.3,.5,1)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+.chip.on{background:var(--butter);box-shadow:none}
+/* mascot */
+.mascot-row{display:flex;align-items:flex-end;gap:6px}
+.mascot{width:112px;flex:none;cursor:pointer;transform-origin:50% 90%}
+.mascot svg{width:100%;height:auto;display:block}
+.bubble{position:relative;background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:var(--shadow);font-family:var(--f-hand);font-size:19px;line-height:1.35;margin-bottom:34px}
+.bubble::after{content:"";position:absolute;left:-8px;bottom:16px;width:16px;height:16px;background:var(--card);transform:rotate(45deg);border-radius:3px}
+/* topics */
+.topic{display:flex;gap:14px;align-items:center;text-align:left;width:100%;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.topic:active{transform:scale(.97)}
+.topic .glyph{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-ko);font-weight:700;font-size:22px;flex:none;background:var(--mint)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 16px}
+/* flashcard */
+.scene{perspective:1200px}
+.flip{position:relative;min-height:400px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,1.3,.5,1);cursor:pointer}
+.flip.is-back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:30px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--pink-bg)}
+.word{font-family:var(--f-ko);font-weight:700;font-size:clamp(36px,11vw,52px);line-height:1.3;word-break:keep-all}
+.rom{font-family:var(--f-hand);font-size:22px;color:var(--ink2)}
+.pron{font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--butter) 40%,transparent);border-radius:12px;padding:6px 12px}
+.mean{font-size:28px;font-weight:800;line-height:1.3}
+.ex-ko{font-family:var(--f-ko);font-size:18px;font-weight:500;word-break:keep-all}
+.round{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--mint);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.round:active{transform:scale(.88)}
+.round svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* writing */
+.pad{position:relative;width:100%;aspect-ratio:1/1;max-height:420px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow),inset 0 0 0 1.5px var(--line);touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+/* review */
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;margin-bottom:10px;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .2s}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:var(--mint);box-shadow:none} .opt.no{background:var(--rose);box-shadow:none}
+.pair{padding:12px 10px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;text-align:center;min-height:52px;word-break:keep-all;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.pair.sel{background:var(--butter);box-shadow:none;transform:scale(1.03)} .pair.done{background:var(--mint);box-shadow:none;opacity:.55;pointer-events:none}
+.pair.bad{animation:wig .4s ease;background:var(--rose)}
+/* stickers */
+.pagegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 12px}
+.stk{text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.stk .disc{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-ko);font-weight:700;font-size:30px;position:relative;box-shadow:0 0 0 4px var(--card),var(--shadow)}
+.stk.off .disc{background:transparent!important;box-shadow:none;border:1.5px dashed var(--line);color:var(--line)}
+.stk.on .disc{transform:rotate(var(--r,-5deg))}
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.tabs nav{pointer-events:auto;width:100%;max-width:560px;background:var(--card);border-top:1.5px dashed var(--line);border-radius:22px 22px 0 0;box-shadow:0 -4px 14px rgba(58,50,45,.07);
+  display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--ink2);padding:2px 0;min-width:0}
+.tabs button span.ti{width:42px;height:32px;border-radius:99px;display:grid;place-items:center;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .2s}
+.tabs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--ink)} .tabs button.on span.ti{background:var(--rose)}
+.tabs button:active span.ti{transform:scale(.85) rotate(-8deg)}
+/* stamp */
+.stamp-wrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(43,38,35,.28);padding:20px}
+.stamp{border:4px double var(--accent);color:var(--accent);background:var(--card);border-radius:20px;padding:16px 28px;text-align:center;transform:rotate(-8deg);animation:stampIn .55s cubic-bezier(.3,1.6,.5,1) both;box-shadow:var(--shadow)}
+.stamp .k{font-family:var(--f-hand-ko);font-weight:700;font-size:44px;line-height:1.2}
+.stamp .v{font-family:var(--f-hand);font-size:22px}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:40}
+.view{animation:pageIn .45s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) rotate(-.4deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.top .hr{margin-left:auto;display:flex;gap:8px;align-items:center}.top .hr .streak{margin-left:0}
+.top .hr .streak{white-space:nowrap}.top .hr{flex:none}
+.sndb{padding:6px 10px;cursor:pointer;border:0}
+.bkta{width:100%;margin-top:8px;border:1.5px dashed var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:10px 12px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:vertical;word-break:break-all}
+/* sticker minh họa trên thẻ */
+.wsk,.emo-s{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.wsk{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:58px;line-height:1;background:var(--mint-bg);border:2.5px dashed var(--line);box-shadow:var(--shadow);transform:rotate(-5deg);animation:wskIn .65s cubic-bezier(.3,1.7,.5,1) both}
+.wsk.dim{opacity:.5;filter:saturate(.6);font-size:46px;width:84px;height:84px}
+@keyframes wskIn{0%{transform:scale(.3) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-5deg);opacity:1}}
+.flip{min-height:470px}
+.emo-s{font-size:1.15em;vertical-align:-2px}
+/* thẻ: nhấc lên khi lật, trượt khi chuyển thẻ */
+.scene{position:relative}
+.scene::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:16px;border-radius:50%;background:rgba(58,50,45,.18);filter:blur(7px);opacity:.55;transition:opacity .3s;pointer-events:none;z-index:-1}
+.scene.lift{animation:lift .75s cubic-bezier(.3,1.2,.5,1)}
+.scene.lift::after{animation:shad .75s ease}
+@keyframes lift{0%{transform:scale(1) translateY(0)}38%{transform:scale(1.045) translateY(-10px)}100%{transform:scale(1) translateY(0)}}
+@keyframes shad{0%{opacity:.55;transform:scaleX(1)}38%{opacity:.25;transform:scaleX(.82)}100%{opacity:.55;transform:scaleX(1)}}
+.scene.sl-n{animation:slN .5s cubic-bezier(.3,1.3,.5,1)}
+.scene.sl-p{animation:slP .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes slN{from{transform:translateX(70px) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes slP{from{transform:translateX(-70px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+/* confetti */
+.cf{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.cf i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:var(--c);border-radius:2px;opacity:0;animation:cfy var(--t) cubic-bezier(.25,.6,.5,1) forwards}
+@keyframes cfy{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(calc(var(--dx)*.6),var(--up)) rotate(calc(var(--r)*.4));opacity:1}100%{transform:translate(var(--dx),var(--down)) rotate(var(--r));opacity:0}}
+/* gấu phản ứng khi trả lời */
+.react{display:flex;align-items:center;gap:12px;margin-top:12px;animation:reactIn .5s cubic-bezier(.3,1.6,.5,1) both}
+.react .rb{width:68px;flex:none;display:block}
+.react .rb svg{width:100%;height:auto;display:block}
+.react.good .rb{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}
+.react.bad .rb{animation:shk .5s}
+.react .bx{position:relative;flex:1;min-width:0;background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:10px 14px;font-family:var(--f-hand);font-size:19px;line-height:1.35}
+.react.good .bx{background:var(--mint-bg)}.react.bad .bx{background:var(--pink-bg)}
+@keyframes reactIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-4deg)}65%{transform:translateY(0) rotate(3deg)}80%{transform:translateY(-5px)}}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-3deg)}45%{transform:translateX(6px) rotate(3deg)}70%{transform:translateX(-3px)}}
+/* thứ tự nét */
+button.jm{border:0;cursor:pointer;color:var(--ink);padding:0;transition:transform .25s cubic-bezier(.34,1.8,.5,1)}
+button.jm:hover{transform:scale(1.18)}button.jm:active{transform:scale(.92)}
+button.jm.big{min-width:44px;height:44px;font-size:21px;box-shadow:var(--shadow)}
+button.jm.on{outline:3px solid var(--accent);outline-offset:2px}
+.jpanel{margin-top:14px;border:1.5px dashed var(--line);border-radius:18px;padding:14px;background:var(--mint-bg)}
+.jp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.jpanel .chips{flex-wrap:wrap;overflow:visible}
+.jp-l{font-family:var(--f-hand);font-size:17px;color:var(--ink2);margin:12px 0 6px}
+.jp-stage{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.jt{margin:0;width:clamp(150px,44%,220px);text-align:center}
+.jt svg{width:100%;height:auto;display:block;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+.jt figcaption{font-size:14px;color:var(--ink2);margin-top:4px}
+.jt figcaption b{font-size:20px;color:var(--ink)}
+.jb{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+.jx{stroke:var(--line);stroke-width:.8;stroke-dasharray:3 4;opacity:.7;fill:none}
+.jt path.jg,.jt path.jd{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.jg{stroke:var(--ink);stroke-width:7;opacity:.12}
+.jd{stroke:var(--accent);stroke-width:7;stroke-dasharray:1 1;stroke-dashoffset:1;animation:jdraw .7s ease-in-out forwards}
+@keyframes jdraw{to{stroke-dashoffset:0}}
+.jn{opacity:0;animation:jpop .35s ease forwards}
+.jn circle{fill:var(--butter);stroke:var(--ink);stroke-width:1.4}
+.jn text{font-family:var(--f-ui);font-size:10px;font-weight:800;fill:var(--ink)}
+@keyframes jpop{from{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center}to{opacity:1;transform:scale(1);transform-box:fill-box;transform-origin:center}}
+@container (min-width:740px){.flip{min-height:520px}.wsk{width:120px;height:120px;font-size:68px}}
+</style>
+<style>
+.wave{animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+html{-webkit-text-size-adjust:100%}
+button{touch-action:manipulation}
+.tabs button{white-space:nowrap}
+.narrow{max-width:820px;margin-inline:auto;width:100%}
+#view{container-type:inline-size}
+.pad{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){.chip{padding:11px 16px}.btn.small{min-height:46px}.sw{padding:10px 0}}
+@media (max-width:390px){.tabs button{font-size:10px}.mascot{width:96px}.bubble{font-size:17px}}
+/* writing desk */
+.parts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sylc{display:flex;align-items:center;gap:8px;background:var(--pink-bg);border-radius:14px;padding:6px 10px}
+.sy{font-family:var(--f-ko);font-weight:700;font-size:22px;line-height:1}
+.jr{display:flex;gap:4px}
+.jm{font-family:var(--f-ko);font-style:normal;font-size:15px;font-weight:700;min-width:27px;height:27px;border-radius:50%;display:grid;place-items:center}
+.jm.rose{background:var(--rose)}.jm.mint{background:var(--mint)}.jm.butter{background:var(--butter)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tools{gap:10px;margin-top:14px;justify-content:space-between}
+.pen{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);transition:transform .35s cubic-bezier(.34,1.8,.5,1),box-shadow .2s}
+.pen.on{box-shadow:0 0 0 3px var(--accent);transform:scale(1.1)}
+.szb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.szb i{display:block;border-radius:50%;background:var(--ink)}
+.szb.on{background:var(--butter);box-shadow:none}
+.stars{display:flex;gap:4px;justify-content:center}
+.stars svg{width:32px;height:32px;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;fill:transparent}
+.stars svg.on{fill:var(--butter);animation:wig .6s ease}
+.wres:empty{display:none}
+.wres{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.mrow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;width:100%;max-width:340px;font-size:13px;font-weight:700;text-align:left}
+/* tablet rail and desktop sidebar */
+@media (min-width:700px){
+  body{font-size:17px}
+  .app{max-width:1360px;display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"top top" "nav main";column-gap:32px;padding-block:22px 48px}
+  .top{grid-area:top;margin-bottom:24px}
+  .logo{width:50px;height:50px;font-size:24px}.top h1{font-size:25px}.top .sub{font-size:18px}
+  #view{grid-area:main;min-width:0}
+  .tabs{grid-area:nav;position:sticky;top:22px;left:auto;right:auto;bottom:auto;align-self:start;display:block;pointer-events:auto}
+  .tabs nav{max-width:none;grid-template-columns:1fr;gap:4px;border:1.5px dashed var(--line);border-radius:26px;padding:12px 6px;box-shadow:var(--shadow)}
+  .tabs button{font-size:11.5px;padding:6px 0}
+  .tabs button span.ti{width:50px;height:36px}
+  .mascot{width:136px}.bubble{font-size:21px;padding:14px 20px;margin-bottom:42px}
+  .word{font-size:clamp(46px,7vw,78px)}
+  .flip{min-height:440px}.mean{font-size:32px}.ex-ko{font-size:21px}.rom{font-size:25px}
+  .grid2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 20px}
+  .pagegrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  .stk .disc{width:92px;height:92px;font-size:33px}
+}
+@media (min-width:1100px){
+  .app{grid-template-columns:240px minmax(0,1fr);column-gap:44px}
+  .tabs nav{gap:6px;padding:16px 12px;border-radius:24px}
+  .tabs button{flex-direction:row;gap:12px;font-size:16px;padding:5px 8px;border-radius:99px;justify-content:flex-start}
+  .tabs button span.ti{width:42px;height:38px}
+  .tabs button.on{background:color-mix(in srgb,var(--rose) 40%,transparent)}
+  .mascot{width:150px}.bubble{font-size:23px;margin-bottom:46px}
+}
+/* layouts follow the width of the content area: iPad portrait, iPad landscape and desktop */
+@container (min-width:740px){
+  .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+  .home>.mascot-row,.home>.span2{grid-column:1/-1}
+  .span2{grid-column:1/-1}
+  .cards{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px 30px;align-items:start}
+  .cards>:nth-child(1){grid-column:1/-1}
+  .cards>:nth-child(2){grid-column:1;grid-row:2}
+  .cards>:nth-child(3){grid-column:1;grid-row:3}
+  .cards>:nth-child(4){grid-column:2;grid-row:2/span 2;align-self:center}
+  .cards>:nth-child(5){grid-column:1;grid-row:4/span 5}
+  .cards>:nth-child(6){grid-column:2;grid-row:4}
+  .cards>:nth-child(7){grid-column:2;grid-row:5}
+  .cards>:nth-child(8){grid-column:2;grid-row:6}
+  .wgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 32px;align-items:start}
+  .wgrid>.card{grid-column:1;grid-row:1/span 3}
+  .wgrid>.mascot-row{grid-column:2;grid-row:1}
+  .wgrid>.cg{grid-column:2;grid-row:2}
+  .wgrid>.cg .chips{flex-wrap:wrap;overflow:visible}
+  .wgrid>.note{grid-column:2;grid-row:3}
+  .jgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px 32px;align-items:start}
+  .jgrid>section:nth-of-type(1){grid-column:1;grid-row:1/span 4}
+  .jgrid>.mascot-row{grid-column:2;grid-row:1}
+  .jgrid>section:nth-of-type(2){grid-column:2;grid-row:2}
+  .jgrid>section:nth-of-type(3){grid-column:2;grid-row:3}
+  .jgrid>div.row{grid-column:2}
+}
+</style>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true">한</div>
+    <div><h1>Sổ Tay Hàn Ngữ</h1><div class="sub">TOPIK I và II theo chủ đề</div></div>
+    <div class="hr"><div class="streak" id="streak" aria-label="Chuỗi ngày học"></div><button class="streak sndb" id="snd" data-act="sndtog" aria-pressed="true"></button></div>
+  </header>
+  <div class="tabs"><nav id="tabs" aria-label="Điều hướng chính"></nav></div>
+  <main id="view"></main>
+</div>
+<script>
+// Từ bổ sung cho TOPIK I (cùng định dạng với TOPICS)
+const MORE={
+greet:[
+['처음 뵙겠습니다','cheoeum boepgetseumnida','Rất hân hạnh lần đầu gặp','처음 뵙겠습니다. 김민수입니다.','Rất hân hạnh lần đầu gặp. Tôi là Kim Minsu.','뵙다 là dạng khiêm nhường của 보다.','[처음 뵙껟씀니다] · ㄱ, ㅅ căng, ㅂ + ㄴ → ㅁ'],
+['괜찮아요','gwaenchanayo','Không sao đâu, ổn','늦어도 괜찮아요.','Dù có trễ cũng không sao.','Dùng để trấn an hoặc hỏi han.','[괜차나요] · ㅎ mờ đi, nối âm'],
+['실례합니다','sillyehamnida','Xin lỗi, cho tôi hỏi','실례합니다. 길 좀 물어볼게요.','Xin lỗi, tôi hỏi đường một chút.','실례 (失禮) = thất lễ.','[실례함니다] · ㅂ + ㄴ → ㅁ'],
+['잘 먹겠습니다','jal meokgetseumnida','Tôi xin ăn ngon miệng (trước bữa)','할머니, 잘 먹겠습니다.','Bà ơi, con xin ăn ạ.','Sau bữa ăn nói 잘 먹었습니다.','[잘 먹껟씀니다] · ㄱ, ㅅ căng, ㅂ + ㄴ → ㅁ'],
+['축하합니다','chukahamnida','Chúc mừng','졸업을 축하합니다.','Chúc mừng tốt nghiệp.','축하 (祝賀).','[추카함니다] · ㄱ + ㅎ → ㅋ, ㅂ + ㄴ → ㅁ'],
+['잘 지내요?','jal jinaeyo','Bạn khỏe không?','오랜만이에요. 잘 지내요?','Lâu rồi không gặp. Bạn khỏe không?','지내다 = sống, trải qua.','[잘 지내요]'],
+['고맙습니다','gomapseumnida','Cảm ơn (từ thuần Hàn)','선물 고맙습니다.','Cảm ơn vì món quà.','Thuần Hàn, ấm hơn 감사합니다 một chút.','[고맙씀니다] · ㅅ căng, ㅂ + ㄴ → ㅁ'],
+['또 만나요','tto mannayo','Hẹn gặp lại','다음 주에 또 만나요.','Tuần sau gặp lại nhé.','또 = lại, nữa.','[또 만나요]']],
+intro:[
+['국적','gukjeok','Quốc tịch','제 국적은 베트남이에요.','Quốc tịch của tôi là Việt Nam.','국 (國) + 적 (籍).','[국쩍] · ㄱ + ㅈ → ㅉ'],
+['고향','gohyang','Quê hương','제 고향은 하노이예요.','Quê tôi là Hà Nội.','고 (故) + 향 (鄕).','[고향]'],
+['대학교','daehakgyo','Trường đại học','저는 서울대학교에 다녀요.','Tôi học ở Đại học Seoul.','대학 (大學) + 교 (校).','[대학꾜] · ㄱ căng sau patchim ㄱ'],
+['선생님','seonsaengnim','Thầy cô giáo','우리 선생님은 친절해요.','Cô giáo của chúng tôi rất tốt bụng.','님 là hậu tố tôn kính.','[선생님]'],
+['친구','chingu','Bạn bè','친구를 소개할게요.','Tôi xin giới thiệu bạn của tôi.','Bạn thân: 친한 친구.','[친구]'],
+['전공','jeongong','Chuyên ngành','제 전공은 한국어예요.','Chuyên ngành của tôi là tiếng Hàn.','전 (專) + 공 (攻).','[전공]'],
+['외국인','oegugin','Người nước ngoài','저는 외국인 학생이에요.','Tôi là sinh viên nước ngoài.','외국 (外國) + 인 (人).','[외구긴] · ㄱ nối sang ㅇ'],
+['살다','salda','Sống, cư trú','저는 서울에 살아요.','Tôi sống ở Seoul.','Dạng chia: 살아요, 사는.','[살다]']],
+family:[
+['언니','eonni','Chị gái (em gái gọi)','언니는 회사에 다녀요.','Chị gái tôi đi làm công ty.','Nam gọi chị là 누나.','[언니]'],
+['형','hyeong','Anh trai (em trai gọi)','형이 저를 도와줬어요.','Anh trai đã giúp tôi.','Nữ gọi anh là 오빠.','[형]'],
+['누나','nuna','Chị gái (em trai gọi)','누나는 대학생이에요.','Chị gái tôi là sinh viên.','Nữ gọi chị là 언니.','[누나]'],
+['남동생','namdongsaeng','Em trai','남동생은 중학생이에요.','Em trai tôi là học sinh cấp hai.','남 (男) + 동생.','[남동생]'],
+['여동생','yeodongsaeng','Em gái','여동생이 한 명 있어요.','Tôi có một em gái.','여 (女) + 동생.','[여동생]'],
+['부모님','bumonim','Bố mẹ','부모님은 베트남에 계세요.','Bố mẹ tôi ở Việt Nam.','부 (父) + 모 (母) + 님.','[부모님]'],
+['아들','adeul','Con trai','아들이 하나 있어요.','Tôi có một con trai.','Con gái: 딸.','[아들]'],
+['딸','ttal','Con gái','딸은 초등학생이에요.','Con gái tôi là học sinh tiểu học.','ㄸ là âm căng.','[딸]']],
+time:[
+['어제','eoje','Hôm qua','어제 친구를 만났어요.','Hôm qua tôi đã gặp bạn.','Hôm kia: 그저께.','[어제]'],
+['지금','jigeum','Bây giờ','지금 뭐 해요?','Bây giờ bạn đang làm gì?','Lúc đó: 그때.','[지금]'],
+['요일','yoil','Thứ trong tuần','오늘은 무슨 요일이에요?','Hôm nay là thứ mấy?','요 (曜) + 일 (日).','[요일]'],
+['월요일','woryoil','Thứ Hai','월요일에 수업이 있어요.','Thứ Hai tôi có tiết học.','월 (月) = Mặt Trăng.','[워료일] · ㄹ nối âm'],
+['저녁','jeonyeok','Buổi tối, bữa tối','저녁에 운동해요.','Buổi tối tôi tập thể dục.','Trưa: 점심.','[저녁] · 저녁에 → [저녀게] nối âm'],
+['점심','jeomsim','Buổi trưa, bữa trưa','점심 먹었어요?','Bạn ăn trưa chưa?','점 (點) + 심 (心).','[점심]'],
+['매일','maeil','Mỗi ngày','매일 한국어를 공부해요.','Mỗi ngày tôi học tiếng Hàn.','매 (每) + 일 (日).','[매일]'],
+['방학','banghak','Kỳ nghỉ của trường','방학에 여행을 가요.','Kỳ nghỉ tôi đi du lịch.','방 (放) + 학 (學).','[방학]']],
+shop:[
+['가게','gage','Cửa hàng','가게가 문을 열었어요.','Cửa hàng đã mở cửa.','Cửa hàng nhỏ.','[가게]'],
+['시장','sijang','Chợ','시장에서 과일을 샀어요.','Tôi đã mua trái cây ở chợ.','시 (市) + 장 (場).','[시장]'],
+['사다','sada','Mua','새 신발을 사고 싶어요.','Tôi muốn mua giày mới.','Trái nghĩa: 팔다 (bán).','[사다]'],
+['팔다','palda','Bán','이 가게는 옷을 팔아요.','Cửa hàng này bán quần áo.','Dạng chia: 팔아요, 파는.','[팔다]'],
+['할인','harin','Giảm giá','오늘은 할인 행사가 있어요.','Hôm nay có chương trình giảm giá.','할 (割) + 인 (引).','[하린] · ㄹ nối âm'],
+['가격','gagyeok','Giá cả','가격이 적당해요.','Giá cả hợp lý.','가 (價) + 격 (格).','[가격]'],
+['사이즈','saijeu','Kích cỡ','더 큰 사이즈 있어요?','Có cỡ lớn hơn không?','Mượn từ tiếng Anh size.','[사이즈]'],
+['포장','pojang','Gói hàng','포장해 주세요.','Làm ơn gói lại cho tôi.','포 (包) + 장 (裝).','[포장]']],
+food:[
+['배고프다','baegopeuda','Đói bụng','저는 배고파요.','Tôi đói bụng.','Ăn no: 배부르다.','[배고프다]'],
+['커피','keopi','Cà phê','커피 한 잔 주세요.','Cho tôi một ly cà phê.','Mượn từ tiếng Anh coffee.','[커피]'],
+['고기','gogi','Thịt','저는 고기를 좋아해요.','Tôi thích thịt.','Thịt bò 소고기, thịt heo 돼지고기.','[고기]'],
+['과일','gwail','Trái cây','과일을 많이 먹어요.','Tôi ăn nhiều trái cây.','과 (果) + 일.','[과일]'],
+['맥주','maekju','Bia','맥주 한 병 주세요.','Cho tôi một chai bia.','맥 (麥) + 주 (酒).','[맥쭈] · ㄱ + ㅈ → ㅉ'],
+['식당','sikdang','Quán ăn, nhà hàng','식당에서 점심을 먹어요.','Tôi ăn trưa ở quán ăn.','식 (食) + 당 (堂).','[식땅] · ㄱ + ㄷ → ㄸ'],
+['짜다','jjada','Mặn','이 국은 조금 짜요.','Món canh này hơi mặn.','Nhạt: 싱겁다.','[짜다]'],
+['달다','dalda','Ngọt','이 케이크는 너무 달아요.','Bánh này ngọt quá.','Đắng: 쓰다.','[달다]']],
+move:[
+['기차','gicha','Tàu hỏa','기차로 부산에 가요.','Tôi đi Busan bằng tàu hỏa.','기 (汽) + 차 (車).','[기차]'],
+['비행기','bihaenggi','Máy bay','비행기가 한 시간 늦어요.','Máy bay trễ một giờ.','비행 (飛行) + 기 (機).','[비행기]'],
+['공항','gonghang','Sân bay','공항까지 택시로 가요.','Tôi đi taxi đến sân bay.','공 (空) + 항 (港).','[공항]'],
+['역','yeok','Ga','역 앞에서 만나요.','Gặp nhau trước ga nhé.','역 (驛).','[역] · 역에서 → [여게서] nối âm'],
+['출구','chulgu','Lối ra','2번 출구로 나오세요.','Hãy đi ra bằng cửa số 2.','Lối vào: 입구.','[출구]'],
+['표','pyo','Vé','표를 한 장 사요.','Tôi mua một vé.','Một tờ vé: 한 장.','[표]'],
+['걸어서','georeoseo','Đi bộ (bằng chân)','학교까지 걸어서 가요.','Tôi đi bộ đến trường.','걷다 = đi bộ.','[거러서] · ㄹ nối âm'],
+['내리다','naerida','Xuống (xe)','다음 역에서 내려요.','Tôi xuống ở ga tiếp theo.','Lên xe: 타다.','[내리다]']]
+};
+// Từ bổ sung cho TOPIK II
+Object.assign(MORE,{
+social:[
+['인사','insa','Lời chào, chào hỏi','어른께 먼저 인사해요.','Tôi chào người lớn trước.','인 (人) + 사 (事).','[인사]'],
+['소개','sogae','Giới thiệu','친구를 부모님께 소개했어요.','Tôi đã giới thiệu bạn với bố mẹ.','소 (紹) + 개 (介).','[소개]'],
+['초대','chodae','Mời, lời mời','집들이에 초대해 주셔서 감사해요.','Cảm ơn vì đã mời tôi đến tiệc tân gia.','초 (招) + 대 (待).','[초대]'],
+['신뢰','sillwae','Sự tin cậy','서로 신뢰가 중요해요.','Sự tin cậy lẫn nhau rất quan trọng.','신 (信) + 뢰 (賴).','[실뢰] · ㄴ + ㄹ → ㄹㄹ'],
+['갈등','galdeung','Mâu thuẫn','가족과 갈등이 있었어요.','Tôi đã có mâu thuẫn với gia đình.','갈 (葛) + 등 (藤).','[갈등]'],
+['존중','jonjung','Sự tôn trọng','서로의 의견을 존중해요.','Chúng tôi tôn trọng ý kiến của nhau.','존 (尊) + 중 (重).','[존중]'],
+['도움','doum','Sự giúp đỡ','이웃에게 도움을 받았어요.','Tôi đã được hàng xóm giúp đỡ.','Gốc từ 돕다 (giúp).','[도움]'],
+['참석','chamseok','Tham dự','회의에 참석할 수 있어요?','Bạn có thể tham dự cuộc họp không?','참 (參) + 석 (席).','[참석]']],
+work:[
+['면접','myeonjeop','Phỏng vấn','내일 면접이 있어요.','Ngày mai tôi có buổi phỏng vấn.','면 (面) + 접 (接).','[면접]'],
+['이력서','iryeokseo','Sơ yếu lý lịch','이력서를 이메일로 보냈어요.','Tôi đã gửi sơ yếu lý lịch qua email.','이력 (履歷) + 서 (書).','[이력써] · ㄱ + ㅅ → ㅆ'],
+['동료','dongnyo','Đồng nghiệp','동료들과 점심을 먹었어요.','Tôi ăn trưa cùng đồng nghiệp.','동 (同) + 료 (僚).','[동뇨] · ㄹ → ㄴ sau ㅇ'],
+['상사','sangsa','Cấp trên','상사에게 보고했어요.','Tôi đã báo cáo với cấp trên.','상 (上) + 사 (司).','[상사]'],
+['업무','eommu','Công việc, nghiệp vụ','업무가 너무 바빠요.','Công việc bận quá.','업 (業) + 무 (務).','[엄무] · ㅂ + ㅁ → ㅁㅁ'],
+['휴가','hyuga','Kỳ nghỉ phép','다음 달에 휴가를 낼 거예요.','Tháng sau tôi sẽ xin nghỉ phép.','휴 (休) + 가 (暇).','[휴가]'],
+['계약','gyeyak','Hợp đồng','새로운 계약을 맺었어요.','Chúng tôi đã ký hợp đồng mới.','계 (契) + 약 (約).','[계약 / 게약]'],
+['경력','gyeongnyeok','Kinh nghiệm làm việc','경력이 3년이에요.','Tôi có ba năm kinh nghiệm.','경 (經) + 력 (歷).','[경녁] · ㄹ → ㄴ sau ㅇ']],
+culture:[
+['전통 음식','jeontong eumsik','Món ăn truyền thống','전통 음식을 만들어 봤어요.','Tôi đã thử nấu món ăn truyền thống.','음식 (飮食) = đồ ăn thức uống.','[전통 음식]'],
+['설날','seollal','Tết âm lịch','설날에 세배를 해요.','Dịp Tết tôi làm lễ chúc năm mới.','Tiền lì xì: 세뱃돈.','[설랄] · ㄹ + ㄴ → ㄹㄹ'],
+['추석','chuseok','Tết Trung thu','추석에 송편을 먹어요.','Trung thu ăn bánh songpyeon.','추 (秋) + 석 (夕).','[추석]'],
+['유산','yusan','Di sản','세계 유산을 방문했어요.','Tôi đã thăm di sản thế giới.','유 (遺) + 산 (産).','[유산]'],
+['공연','gongyeon','Buổi biểu diễn','주말에 공연을 보러 가요.','Cuối tuần tôi đi xem biểu diễn.','공 (公) + 연 (演).','[공연]'],
+['영화','yeonghwa','Phim','한국 영화를 자주 봐요.','Tôi hay xem phim Hàn Quốc.','영 (映) + 화 (畵).','[영화]'],
+['관습','gwanseup','Tập quán','지역마다 관습이 달라요.','Mỗi vùng có tập quán khác nhau.','관 (慣) + 습 (習).','[관습]'],
+['문화재','munhwajae','Di sản văn hóa, cổ vật','문화재를 보호해야 해요.','Cần bảo vệ di sản văn hóa.','문화 (文化) + 재 (財).','[문화재]']],
+env:[
+['날씨','nalssi','Thời tiết','오늘 날씨가 좋아요.','Hôm nay thời tiết đẹp.','Nắng: 맑다, mưa: 비가 오다.','[날씨]'],
+['지구','jigu','Trái Đất','지구를 지켜야 해요.','Chúng ta phải bảo vệ Trái Đất.','지 (地) + 구 (球).','[지구]'],
+['온난화','onnanhwa','Sự nóng lên toàn cầu','지구 온난화가 심해지고 있어요.','Trái Đất đang nóng lên nghiêm trọng hơn.','온난 (溫暖) + 화 (化).','[온난화]'],
+['에너지','eneoji','Năng lượng','에너지를 아껴 써요.','Tôi dùng năng lượng tiết kiệm.','Mượn từ tiếng Anh energy.','[에너지]'],
+['자연','jayeon','Thiên nhiên','자연이 아름다워요.','Thiên nhiên thật đẹp.','자 (自) + 연 (然).','[자연]'],
+['공기','gonggi','Không khí','공기가 맑아요.','Không khí trong lành.','Ô nhiễm không khí: 대기 오염.','[공기]'],
+['멸종','myeoljong','Tuyệt chủng','많은 동물이 멸종 위기예요.','Nhiều loài đang có nguy cơ tuyệt chủng.','멸 (滅) + 종 (種).','[멸쫑] · ㄹ + ㅈ → ㅉ'],
+['보호','boho','Bảo vệ','자연을 보호합시다.','Hãy bảo vệ thiên nhiên.','보 (保) + 호 (護).','[보호]']],
+habit:[
+['아침형 인간','achimhyeong ingan','Người thích dậy sớm','저는 아침형 인간이에요.','Tôi là người thích dậy sớm.','형 (型) + 인간 (人間).','[아침형 인간]'],
+['낮잠','natjam','Giấc ngủ trưa','점심 후에 낮잠을 자요.','Tôi ngủ trưa sau bữa ăn.','낮 (ban ngày) + 잠 (giấc ngủ).','[낟짬] · ㅈ căng'],
+['식사','siksa','Bữa ăn','식사 시간을 지켜요.','Tôi ăn đúng giờ.','식 (食) + 사 (事).','[식싸] · ㄱ + ㅅ → ㅆ'],
+['체중','chejung','Cân nặng','체중 관리를 시작했어요.','Tôi bắt đầu kiểm soát cân nặng.','체 (體) + 중 (重).','[체중]'],
+['스트레스','seuteureseu','Căng thẳng (tâm lý)','운동하면 스트레스가 풀려요.','Tập thể dục thì hết căng thẳng.','Mượn từ tiếng Anh stress.','[스트레스]'],
+['휴식','hyusik','Nghỉ ngơi','주말에는 충분히 휴식해요.','Cuối tuần tôi nghỉ ngơi đầy đủ.','휴 (休) + 식 (息).','[휴식]'],
+['수면','sumyeon','Giấc ngủ','수면 시간이 부족해요.','Tôi thiếu thời gian ngủ.','수 (睡) + 면 (眠).','[수면]'],
+['줄이다','jurida','Giảm bớt','설탕을 줄이고 있어요.','Tôi đang giảm đường.','Tăng thêm: 늘리다.','[주리다] · ㄹ nối âm']],
+feel:[
+['행복','haengbok','Hạnh phúc','가족과 함께라서 행복해요.','Ở cùng gia đình tôi thấy hạnh phúc.','행 (幸) + 복 (福).','[행복]'],
+['슬프다','seulpeuda','Buồn','영화가 너무 슬펐어요.','Bộ phim buồn quá.','슬프다 → 슬퍼요.','[슬프다]'],
+['화가 나다','hwaga nada','Tức giận','너무 화가 나요.','Tôi tức giận quá.','화 (火) = lửa giận.','[화가 나다]'],
+['긴장','ginjang','Hồi hộp, căng thẳng','발표 전에 긴장했어요.','Tôi hồi hộp trước buổi thuyết trình.','긴 (緊) + 장 (張).','[긴장]'],
+['감동','gamdong','Cảm động','이야기를 듣고 감동했어요.','Nghe câu chuyện tôi rất cảm động.','감 (感) + 동 (動).','[감동]'],
+['의견','uigyeon','Ý kiến','제 의견을 말씀드릴게요.','Tôi xin nêu ý kiến của mình.','의 (意) + 견 (見).','[의견 / 이견]'],
+['찬성','chanseong','Tán thành','저는 그 제안에 찬성해요.','Tôi tán thành đề xuất đó.','찬 (贊) + 성 (成).','[찬성]'],
+['솔직히','soljikhi','Thành thật mà nói','솔직히 말하면 조금 무서워요.','Nói thật thì tôi hơi sợ.','솔직 (率直) = thẳng thắn.','[솔찌키] · ㄱ + ㅎ → ㅋ, ㅈ căng']]
+});
+// Đợt 3: thêm từ TOPIK I (chào hỏi, giới thiệu, gia đình, thời gian)
+const ADD=(id,a)=>{MORE[id]=(MORE[id]||[]).concat(a)};
+ADD('greet',[
+['안녕히 계세요','annyeonghi gyeseyo','Tạm biệt (người đi nói)','안녕히 계세요. 내일 봐요.','Tạm biệt, mai gặp nhé.','Người ở lại nói 안녕히 가세요.','[안녕이 계세요]'],
+['잘 먹었습니다','jal meogeotseumnida','Tôi đã ăn ngon (sau bữa)','잘 먹었습니다. 정말 맛있었어요.','Cảm ơn, ngon lắm ạ.','Nói sau bữa ăn.','[잘 머걷씀니다] · ㅅ căng, ㅂ + ㄴ → ㅁ'],
+['수고하세요','sugohaseyo','Chúc làm việc tốt, cố lên','수고하세요. 먼저 갈게요.','Cố lên nhé. Tôi về trước.','Chào người đang làm việc.','[수고하세요]'],
+['어서 오세요','eoseo oseyo','Xin mời vào','어서 오세요. 몇 분이세요?','Xin mời vào. Mấy người ạ?','Chào khách bước vào cửa hàng.','[어서 오세요]'],
+['안녕','annyeong','Chào (thân mật)','민수야, 안녕!','Minsu ơi, chào!','Chỉ dùng với bạn bè, người nhỏ tuổi.','[안녕]'],
+['미안해요','mianhaeyo','Xin lỗi (thân mật hơn)','늦어서 미안해요.','Xin lỗi vì đến muộn.','Trang trọng hơn: 죄송합니다.','[미안해요]'],
+['환영합니다','hwanyeonghamnida','Chào mừng','한국에 오신 것을 환영합니다.','Chào mừng bạn đến Hàn Quốc.','환영 (歡迎).','[환영함니다] · ㅂ + ㄴ → ㅁ'],
+['부탁합니다','butakamnida','Xin nhờ, làm ơn','잘 부탁합니다.','Mong được giúp đỡ.','부탁 (付託).','[부타캄니다] · ㄱ + ㅎ → ㅋ'],
+['좋은 하루 되세요','joeun haru doeseyo','Chúc một ngày tốt lành','좋은 하루 되세요!','Chúc bạn một ngày tốt lành!','하루 = một ngày.','[조은 하루 되세요]'],
+['오랜만이에요','oraenmanieyo','Lâu rồi không gặp','오랜만이에요. 잘 지냈어요?','Lâu rồi không gặp. Bạn khỏe không?','오래 (lâu) + 만 (chỉ khoảng thời gian).','[오랜마니에요]'],
+['다녀오겠습니다','danyeoogetseumnida','Tôi đi đây (sẽ về)','학교에 다녀오겠습니다.','Con đi học đây ạ.','Người ở nhà đáp: 다녀오세요.','[다녀오겓씀니다]'],
+['잘 자요','jal jayo','Ngủ ngon nhé','잘 자요. 좋은 꿈 꿔요.','Ngủ ngon, mơ đẹp nhé.','꿈 = giấc mơ.','[잘 자요]']]);
+ADD('intro',[
+['저','jeo','Tôi (khiêm nhường)','저는 학생이에요.','Tôi là học sinh.','Thân mật: 나.','[저]'],
+['제','je','Của tôi (khiêm nhường)','제 이름은 안나예요.','Tên tôi là Anna.','저 + 의 rút gọn thành 제.','[제]'],
+['주부','jubu','Nội trợ','어머니는 주부예요.','Mẹ tôi là nội trợ.','주 (主) + 부 (婦).','[주부]'],
+['의사','uisa','Bác sĩ','의사가 되고 싶어요.','Tôi muốn trở thành bác sĩ.','의 (醫) + 사 (師).','[의사]'],
+['간호사','ganhosa','Y tá','언니는 간호사예요.','Chị tôi là y tá.','간호 (看護) + 사 (師).','[간호사]'],
+['가수','gasu','Ca sĩ','저는 가수가 되고 싶어요.','Tôi muốn thành ca sĩ.','가 (歌) + 수 (手).','[가수]'],
+['요리사','yorisa','Đầu bếp','아버지는 요리사예요.','Bố tôi là đầu bếp.','요리 (料理) + 사 (師).','[요리사]'],
+['운전사','unjeonsa','Tài xế','택시 운전사를 만났어요.','Tôi gặp bác tài taxi.','운전 (運轉) + 사 (師).','[운전사]'],
+['한국어','hangugeo','Tiếng Hàn','저는 한국어를 공부해요.','Tôi học tiếng Hàn.','한국 (韓國) + 어 (語).','[한구거] · ㄱ nối sang ㅇ'],
+['영어','yeongeo','Tiếng Anh','영어를 조금 해요.','Tôi nói được chút tiếng Anh.','영 (英) + 어 (語).','[영어]'],
+['공부하다','gongbuhada','Học','도서관에서 공부해요.','Tôi học ở thư viện.','공부 (工夫) + 하다.','[공부하다]'],
+['생일','saengil','Sinh nhật','제 생일은 오월 오일이에요.','Sinh nhật tôi là ngày 5 tháng 5.','생 (生) + 일 (日).','[생일]']]);
+ADD('family',[
+['할아버지','harabeoji','Ông','할아버지는 시골에 사세요.','Ông tôi sống ở quê.','Bà là 할머니.','[하라버지]'],
+['아내','anae','Vợ','아내는 선생님이에요.','Vợ tôi là giáo viên.','Cách nói lịch sự: 부인.','[아내]'],
+['남편','nampyeon','Chồng','남편은 회사에 다녀요.','Chồng tôi đi làm công ty.','남 (男) + 편 (便).','[남편]'],
+['아이','ai','Đứa trẻ, con','아이가 놀이터에서 놀아요.','Đứa trẻ chơi ở sân chơi.','Nhiều đứa trẻ: 아이들.','[아이]'],
+['아기','agi','Em bé','아기가 웃어요.','Em bé đang cười.','Em bé sơ sinh.','[아기]'],
+['삼촌','samchon','Chú (em trai của bố)','삼촌이 선물을 줬어요.','Chú đã cho tôi quà.','삼 (三) + 촌 (寸), chỉ độ gần gũi.','[삼촌]'],
+['이모','imo','Dì (chị em gái của mẹ)','이모는 서울에 살아요.','Dì tôi sống ở Seoul.','Chị em gái của bố: 고모.','[이모]'],
+['고모','gomo','Cô (chị em gái của bố)','고모가 우리 집에 왔어요.','Cô đã đến nhà chúng tôi.','Chị em gái của mẹ: 이모.','[고모]'],
+['사촌','sachon','Anh chị em họ','사촌과 같이 놀았어요.','Tôi chơi cùng anh em họ.','사 (四) + 촌 (寸), họ bậc bốn.','[사촌]'],
+['친척','chincheok','Họ hàng','명절에 친척들이 모여요.','Dịp lễ họ hàng tụ họp.','친 (親) + 척 (戚).','[친척]'],
+['결혼','gyeolhon','Kết hôn','언니가 결혼했어요.','Chị tôi đã kết hôn.','결 (結) + 혼 (婚).','[겨론] · ㄹ nối sang ㅎ nhẹ'],
+['막내','mangnae','Con út','저는 막내예요.','Tôi là con út.','Con cả: 첫째.','[망내] · ㄱ + ㄴ → ㅇㄴ']]);
+ADD('time',[
+['하루','haru','Một ngày','하루에 세 번 먹어요.','Một ngày tôi ăn ba lần.','Cả ngày: 하루 종일.','[하루]'],
+['일주일','iljuil','Một tuần','일주일에 두 번 운동해요.','Một tuần tôi tập hai lần.','일 (一) + 주일 (週日).','[일쭈일] · ㅈ căng'],
+['한 달','han dal','Một tháng','한 달 후에 시험이 있어요.','Một tháng nữa có kỳ thi.','달 vừa là tháng vừa là Mặt Trăng.','[한 달]'],
+['올해','olhae','Năm nay','올해 스무 살이에요.','Năm nay tôi hai mươi tuổi.','Năm ngoái 작년, sang năm 내년.','[오래] · ㅎ nhẹ'],
+['작년','jangnyeon','Năm ngoái','작년에 한국에 왔어요.','Năm ngoái tôi đến Hàn Quốc.','작 (昨) + 년 (年).','[장년] · ㄱ + ㄴ → ㅇㄴ'],
+['내년','naenyeon','Sang năm','내년에 졸업해요.','Sang năm tôi tốt nghiệp.','내 (來) + 년 (年).','[내년]'],
+['다음 주','daeum ju','Tuần sau','다음 주에 만나요.','Tuần sau gặp nhé.','Tuần trước: 지난주.','[다음 주]'],
+['새벽','saebyeok','Rạng sáng','새벽에 일어났어요.','Tôi thức dậy lúc rạng sáng.','Khoảng thời gian trước khi mặt trời mọc.','[새벽]'],
+['밤','bam','Ban đêm','밤에 늦게 잤어요.','Tôi ngủ muộn vào ban đêm.','Nửa đêm: 한밤중.','[밤]'],
+['늦다','neutda','Muộn','늦어서 미안해요.','Xin lỗi vì đến muộn.','Trái nghĩa: 일찍 (sớm).','[늗따] · ㄷ căng'],
+['보통','botong','Thường, thông thường','보통 일곱 시에 일어나요.','Thường tôi dậy lúc 7 giờ.','보 (普) + 통 (通).','[보통]'],
+['가끔','gakkeum','Thỉnh thoảng','가끔 영화를 봐요.','Thỉnh thoảng tôi xem phim.','Hay là 자주, luôn luôn là 항상.','[가끔]']]);
+// Đợt 4: thêm từ TOPIK I (mua sắm, ẩm thực, đi lại)
+ADD('shop',[
+['백화점','baekhwajeom','Trung tâm thương mại','백화점에서 옷을 샀어요.','Tôi mua quần áo ở trung tâm thương mại.','백화 (百貨) + 점 (店).','[배콰점] · ㄱ + ㅎ → ㅋ'],
+['편의점','pyeonuijeom','Cửa hàng tiện lợi','편의점에서 물을 샀어요.','Tôi mua nước ở cửa hàng tiện lợi.','편의 (便宜) + 점 (店).','[펴니점]'],
+['마트','mateu','Siêu thị','마트에서 장을 봐요.','Tôi đi mua đồ ở siêu thị.','장을 보다 = đi mua thực phẩm.','[마트]'],
+['현금','hyeongeum','Tiền mặt','현금으로 계산할게요.','Tôi thanh toán bằng tiền mặt.','현 (現) + 금 (金).','[현금]'],
+['계산','gyesan','Tính tiền, thanh toán','계산은 제가 할게요.','Để tôi thanh toán.','계 (計) + 산 (算).','[계산]'],
+['거스름돈','geoseureumdon','Tiền thừa','거스름돈을 받으세요.','Xin nhận tiền thừa.','Từ thuần Hàn.','[거스름똔] · ㄷ căng'],
+['환불','hwanbul','Hoàn tiền','환불하고 싶어요.','Tôi muốn hoàn tiền.','환 (還) + 불 (拂).','[환불]'],
+['교환','gyohwan','Đổi hàng','사이즈를 교환할 수 있어요?','Tôi có thể đổi cỡ không?','교 (交) + 환 (換).','[교환]'],
+['세일','seil','Giảm giá (sale)','지금 세일 중이에요.','Hiện đang giảm giá.','Mượn từ tiếng Anh sale.','[세일]'],
+['입다','ipda','Mặc','청바지를 입어요.','Tôi mặc quần jeans.','Đội mũ: 쓰다, đi giày: 신다.','[입따] · ㄷ căng'],
+['신발','sinbal','Giày dép','신발이 작아요.','Giày hơi nhỏ.','신다 = đi giày.','[신발]'],
+['가방','gabang','Túi, cặp','새 가방을 샀어요.','Tôi đã mua túi mới.','Dùng cho cả cặp sách và túi xách.','[가방]']]);
+ADD('food',[
+['반찬','banchan','Món ăn kèm','반찬이 정말 많아요.','Có rất nhiều món ăn kèm.','Thường được thêm miễn phí.','[반찬]'],
+['국','guk','Canh','국을 한 그릇 주세요.','Cho tôi một bát canh.','Một bát: 한 그릇.','[국] · 국을 → [구글]'],
+['라면','ramyeon','Mì ăn liền','라면을 끓여요.','Tôi nấu mì.','끓이다 = đun sôi.','[라면]'],
+['불고기','bulgogi','Thịt bò tẩm ướp nướng','불고기가 달콤해요.','Bulgogi vị ngọt.','불 (lửa) + 고기 (thịt).','[불고기]'],
+['비빔밥','bibimbap','Cơm trộn','비빔밥을 먹고 싶어요.','Tôi muốn ăn cơm trộn.','비비다 = trộn.','[비빔빱] · ㅂ căng'],
+['떡볶이','tteokbokki','Bánh gạo cay','떡볶이는 매워요.','Tteokbokki cay.','떡 = bánh gạo.','[떡뽀끼] · ㅂ căng, nối âm'],
+['냉면','naengmyeon','Mì lạnh','여름에는 냉면이 좋아요.','Mùa hè thì mì lạnh hợp.','냉 (冷) + 면 (麵).','[냉면]'],
+['우유','uyu','Sữa','아침에 우유를 마셔요.','Buổi sáng tôi uống sữa.','우 (牛) + 유 (乳).','[우유]'],
+['차','cha','Trà','따뜻한 차를 마셔요.','Tôi uống trà nóng.','Cũng có nghĩa là xe (車).','[차]'],
+['주스','juseu','Nước ép','오렌지 주스 주세요.','Cho tôi nước cam ép.','Mượn từ tiếng Anh juice.','[주스]'],
+['요리','yori','Nấu ăn, món ăn','저는 요리하는 것을 좋아해요.','Tôi thích nấu ăn.','요 (料) + 리 (理).','[요리]'],
+['마시다','masida','Uống','커피를 마셔요.','Tôi uống cà phê.','Ăn: 먹다.','[마시다]']]);
+ADD('move',[
+['타다','tada','Đi, lên (phương tiện)','지하철을 타요.','Tôi đi tàu điện ngầm.','Trái nghĩa: 내리다 (xuống).','[타다]'],
+['정류장','jeongnyujang','Trạm dừng xe','버스 정류장이 어디예요?','Trạm xe buýt ở đâu?','정류 (停留) + 장 (場).','[정뉴장] · ㄹ → ㄴ sau ㅇ'],
+['신호등','sinhodeung','Đèn giao thông','신호등이 빨간색이에요.','Đèn đang đỏ.','신호 (信號) + 등 (燈).','[신호등]'],
+['횡단보도','hoengdanbodo','Vạch qua đường','횡단보도를 건너요.','Tôi băng qua vạch đi bộ.','횡단 (橫斷) = cắt ngang.','[횡단보도]'],
+['건너다','geonneoda','Băng qua','길을 건너요.','Tôi băng qua đường.','Dạng chia: 건너요.','[건너다]'],
+['오른쪽','oreunjjok','Bên phải','오른쪽으로 가세요.','Hãy đi sang bên phải.','Bên trái: 왼쪽.','[오른쪽] · ㅉ căng'],
+['왼쪽','oenjjok','Bên trái','왼쪽에 은행이 있어요.','Bên trái có ngân hàng.','Bên phải: 오른쪽.','[왼쪽 / 웬쪽]'],
+['직진','jikjin','Đi thẳng','직진하다가 오른쪽으로 가세요.','Đi thẳng rồi rẽ phải.','직 (直) + 진 (進).','[직찐] · ㅈ căng'],
+['가깝다','gakkapda','Gần','학교가 집에서 가까워요.','Trường gần nhà.','ㅂ bất quy tắc: 가까워요. Xa: 멀다.','[가깝따] · ㄷ căng'],
+['멀다','meolda','Xa','회사가 너무 멀어요.','Công ty xa quá.','Gần: 가깝다.','[멀다]'],
+['주차장','juchajang','Bãi đỗ xe','주차장은 지하에 있어요.','Bãi đỗ xe ở tầng hầm.','주차 (駐車) + 장 (場).','[주차장]'],
+['교통','gyotong','Giao thông','서울은 교통이 편리해요.','Giao thông ở Seoul tiện lợi.','교 (交) + 통 (通).','[교통]']]);
+// Đợt 5: thêm từ TOPIK II (xã hội, công việc, văn hóa)
+ADD('social',[
+['사과하다','sagwahada','Xin lỗi, tạ lỗi','진심으로 사과드립니다.','Tôi chân thành xin lỗi.','Danh từ 사과 (謝過) trùng chữ với 사과 là quả táo.','[사과하다]'],
+['양보','yangbo','Nhường nhịn','지하철에서 자리를 양보했어요.','Tôi nhường chỗ trên tàu.','양 (讓) + 보 (步).','[양보]'],
+['오해','ohae','Hiểu lầm','오해를 풀고 싶어요.','Tôi muốn giải tỏa hiểu lầm.','오 (誤) + 해 (解).','[오해]'],
+['대화','daehwa','Đối thoại, trò chuyện','가족과 대화를 많이 해요.','Tôi trò chuyện nhiều với gia đình.','대 (對) + 화 (話).','[대화]'],
+['협력','hyeomnyeok','Hợp tác','팀원들과 협력했어요.','Tôi đã hợp tác với các thành viên trong nhóm.','협 (協) + 력 (力).','[혐녁] · ㅂ + ㄹ → ㅁㄴ'],
+['친절','chinjeol','Thân thiện, tử tế','직원이 아주 친절해요.','Nhân viên rất tử tế.','친 (親) + 절 (切).','[친절]'],
+['예절','yejeol','Lễ nghi, phép tắc','식사 예절을 배워요.','Tôi học phép tắc bàn ăn.','예 (禮) + 절 (節).','[예절]'],
+['공동체','gongdongche','Cộng đồng','공동체 생활이 중요해요.','Đời sống cộng đồng rất quan trọng.','공동 (共同) + 체 (體).','[공동체]'],
+['이해','ihae','Thấu hiểu','서로 이해하려고 노력해요.','Chúng tôi cố gắng hiểu nhau.','이 (理) + 해 (解).','[이해]'],
+['부탁','butak','Lời nhờ vả','친구에게 부탁을 했어요.','Tôi đã nhờ bạn một việc.','부탁하다 = nhờ, đề nghị.','[부탁]'],
+['거절','geojeol','Từ chối','부탁을 거절하기 어려워요.','Khó từ chối lời nhờ vả.','거 (拒) + 절 (絶).','[거절]'],
+['연락','yeollak','Liên lạc','자주 연락하고 지내요.','Chúng tôi thường giữ liên lạc.','연 (連) + 락 (絡).','[열락] · ㄴ + ㄹ → ㄹㄹ']]);
+ADD('work',[
+['퇴근','toegeun','Tan làm','여섯 시에 퇴근해요.','Tôi tan làm lúc 6 giờ.','Đối nghĩa: 출근.','[퇴근]'],
+['사무실','samusil','Văn phòng','사무실이 십 층에 있어요.','Văn phòng ở tầng 10.','사무 (事務) + 실 (室).','[사무실]'],
+['사장님','sajangnim','Giám đốc','사장님께 보고드렸어요.','Tôi đã báo cáo với giám đốc.','사장 (社長) + 님.','[사장님]'],
+['부장','bujang','Trưởng ban','부장님이 회의에 오셨어요.','Trưởng ban đã đến cuộc họp.','부 (部) + 장 (長).','[부장]'],
+['신입','sinip','Nhân viên mới','올해 신입으로 들어왔어요.','Năm nay tôi vào làm nhân viên mới.','신 (新) + 입 (入).','[시닙] · ㄴ nối âm'],
+['지원','jiwon','Ứng tuyển','이 회사에 지원했어요.','Tôi đã ứng tuyển vào công ty này.','지 (志) + 원 (願).','[지원]'],
+['합격','hapgyeok','Đậu, trúng tuyển','면접에 합격했어요.','Tôi đã đậu phỏng vấn.','합 (合) + 격 (格).','[합껵] · ㄱ căng'],
+['퇴사','toesa','Nghỉ việc','이번 달에 퇴사해요.','Tháng này tôi nghỉ việc.','퇴 (退) + 사 (社).','[퇴사]'],
+['보고서','bogoseo','Báo cáo','보고서를 제출했어요.','Tôi đã nộp báo cáo.','보고 (報告) + 서 (書).','[보고서]'],
+['마감','magam','Hạn chót','마감이 내일이에요.','Hạn chót là ngày mai.','Từ thuần Hàn dùng nhiều trong công việc.','[마감]'],
+['출장','chuljang','Công tác','다음 주에 부산으로 출장 가요.','Tuần sau tôi đi công tác Busan.','출 (出) + 장 (張).','[출짱] · ㅈ căng'],
+['일정','iljeong','Lịch trình','일정을 확인해 보겠습니다.','Tôi sẽ kiểm tra lại lịch trình.','일 (日) + 정 (程).','[일쩡] · ㅈ căng']]);
+ADD('culture',[
+['한글','hangeul','Chữ Hàn','한글은 세종대왕이 만들었어요.','Hangeul do vua Sejong tạo ra.','한 (大, lớn) + 글 (chữ).','[한글]'],
+['궁궐','gunggwol','Cung điện','경복궁은 유명한 궁궐이에요.','Gyeongbokgung là cung điện nổi tiếng.','궁 (宮) + 궐 (闕).','[궁궐]'],
+['한옥','hanok','Nhà truyền thống Hàn Quốc','한옥 마을을 구경했어요.','Tôi tham quan làng nhà hanok.','한 (韓) + 옥 (屋).','[하녹] · 한옥을 → [하노글]'],
+['한식','hansik','Món ăn Hàn Quốc','한식을 자주 먹어요.','Tôi hay ăn món Hàn.','한 (韓) + 식 (食).','[한식]'],
+['태권도','taegwondo','Taekwondo','태권도를 배우고 있어요.','Tôi đang học taekwondo.','Môn võ truyền thống Hàn Quốc.','[태꿘도] · ㄱ → ㄲ'],
+['한류','hallyu','Làn sóng Hàn Quốc','한류 드라마가 인기예요.','Phim Hàn đang được ưa chuộng.','한 (韓) + 류 (流).','[할류] · ㄴ + ㄹ → ㄹㄹ'],
+['드라마','deurama','Phim truyền hình','드라마를 보면서 한국어를 공부해요.','Tôi vừa xem phim vừa học tiếng Hàn.','Mượn từ tiếng Anh drama.','[드라마]'],
+['노래','norae','Bài hát','한국 노래를 좋아해요.','Tôi thích nhạc Hàn.','Hát: 노래하다 hoặc 부르다.','[노래]'],
+['박물관','bangmulgwan','Bảo tàng','박물관에서 도자기를 봤어요.','Tôi xem đồ gốm ở bảo tàng.','박 (博) + 물 (物) + 관 (館).','[방물관] · ㄱ + ㅁ → ㅇㅁ'],
+['도자기','dojagi','Đồ gốm sứ','고려 도자기가 유명해요.','Gốm sứ Goryeo nổi tiếng.','도 (陶) + 자기 (磁器).','[도자기]'],
+['민속','minsok','Dân gian, dân tộc','민속놀이를 해 봤어요.','Tôi đã thử trò chơi dân gian.','민 (民) + 속 (俗).','[민속]'],
+['역사','yeoksa','Lịch sử','한국의 역사를 공부해요.','Tôi học lịch sử Hàn Quốc.','역 (歷) + 사 (史).','[역싸] · ㄱ + ㅅ → ㅆ']]);
+// Đợt 6: thêm từ TOPIK II (môi trường, thói quen, cảm xúc)
+ADD('env',[
+['태풍','taepung','Bão','태풍이 올라오고 있어요.','Bão đang tiến lên.','태 (颱) + 풍 (風).','[태풍]'],
+['홍수','hongsu','Lũ lụt','홍수로 피해가 컸어요.','Thiệt hại do lũ rất lớn.','홍 (洪) + 수 (水).','[홍수]'],
+['가뭄','gamum','Hạn hán','가뭄이 계속되고 있어요.','Hạn hán vẫn tiếp diễn.','Từ thuần Hàn.','[가뭄]'],
+['지진','jijin','Động đất','일본에서 지진이 났어요.','Ở Nhật Bản đã có động đất.','지 (地) + 진 (震).','[지진]'],
+['미세먼지','misemeonji','Bụi mịn','오늘은 미세먼지가 심해요.','Hôm nay bụi mịn nặng.','미세 (微細) + 먼지 (bụi).','[미세먼지]'],
+['분리수거','bullisugeo','Phân loại rác tái chế','분리수거는 금요일이에요.','Phân loại rác vào thứ Sáu.','분리 (分離) + 수거 (收去).','[불리수거] · ㄴ + ㄹ → ㄹㄹ'],
+['일회용품','ilhoeyongpum','Đồ dùng một lần','일회용품을 줄여요.','Tôi giảm đồ dùng một lần.','일회 (一回) + 용품 (用品).','[일회용품]'],
+['대기','daegi','Khí quyển, không khí','대기가 맑아졌어요.','Không khí đã trong hơn.','대 (大) + 기 (氣).','[대기]'],
+['바다','bada','Biển','바다가 오염되고 있어요.','Biển đang bị ô nhiễm.','Từ thuần Hàn.','[바다]'],
+['숲','sup','Rừng','숲을 보호해야 해요.','Phải bảo vệ rừng.','Cây: 나무.','[숩] · 숲을 → [수플]'],
+['동물','dongmul','Động vật','동물을 사랑해요.','Tôi yêu động vật.','동 (動) + 물 (物).','[동물]'],
+['식물','singmul','Thực vật','식물에 물을 줘요.','Tôi tưới nước cho cây.','식 (植) + 물 (物).','[싱물] · ㄱ + ㅁ → ㅇㅁ']]);
+ADD('habit',[
+['청소','cheongso','Dọn dẹp','주말에 방을 청소해요.','Cuối tuần tôi dọn phòng.','청 (淸) + 소 (掃).','[청소]'],
+['빨래','ppallae','Giặt giũ','빨래를 널었어요.','Tôi đã phơi quần áo.','Giặt đồ: 빨래하다.','[빨래]'],
+['설거지','seolgeoji','Rửa bát','저녁 먹고 설거지를 해요.','Ăn tối xong tôi rửa bát.','Từ thuần Hàn.','[설거지]'],
+['샤워','syawo','Tắm vòi sen','운동 후에 샤워해요.','Sau khi tập tôi đi tắm.','Mượn từ tiếng Anh shower.','[샤워]'],
+['양치','yangchi','Đánh răng','자기 전에 양치해요.','Trước khi ngủ tôi đánh răng.','Nói đầy đủ: 양치질.','[양치]'],
+['일어나다','ireonada','Thức dậy','여섯 시에 일어나요.','Tôi dậy lúc 6 giờ.','Ngủ: 자다.','[이러나다] · nối âm'],
+['자다','jada','Ngủ','열한 시에 자요.','Tôi đi ngủ lúc 11 giờ.','Kính ngữ: 주무시다.','[자다]'],
+['산책','sanchaek','Đi dạo','저녁에 공원에서 산책해요.','Buổi tối tôi đi dạo trong công viên.','산 (散) + 책 (策).','[산책]'],
+['걷다','geotda','Đi bộ','매일 삼십 분 걸어요.','Mỗi ngày tôi đi bộ 30 phút.','ㄷ bất quy tắc: 걷다 → 걸어요.','[걷따] · ㄷ căng'],
+['독서','dokseo','Đọc sách','취미는 독서예요.','Sở thích của tôi là đọc sách.','독 (讀) + 서 (書).','[독써] · ㄱ + ㅅ → ㅆ'],
+['계획','gyehoek','Kế hoạch','하루 계획을 세워요.','Tôi lập kế hoạch cho một ngày.','계 (計) + 획 (劃).','[계획 / 게훽]'],
+['시간표','siganpyo','Thời gian biểu','시간표를 만들었어요.','Tôi đã lập thời gian biểu.','시간 + 표 (表).','[시간표]']]);
+ADD('feel',[
+['즐겁다','jeulgeopda','Vui vẻ','친구와 있으면 즐거워요.','Ở bên bạn tôi thấy vui.','ㅂ bất quy tắc: 즐거워요.','[즐겁따] · ㄷ căng'],
+['무섭다','museopda','Sợ, đáng sợ','밤길이 무서워요.','Đường ban đêm đáng sợ.','ㅂ bất quy tắc: 무서워요.','[무섭따]'],
+['부끄럽다','bukkeureopda','Xấu hổ','발표할 때 부끄러웠어요.','Lúc thuyết trình tôi thấy xấu hổ.','ㅂ bất quy tắc: 부끄러워요.','[부끄럽따]'],
+['놀라다','nollada','Ngạc nhiên, giật mình','소식을 듣고 깜짝 놀랐어요.','Nghe tin tôi giật mình.','깜짝 = đột ngột.','[놀라다]'],
+['피곤하다','pigonhada','Mệt mỏi','오늘은 너무 피곤해요.','Hôm nay mệt quá.','피 (疲) + 곤 (困).','[피곤하다]'],
+['지루하다','jiruhada','Chán, tẻ nhạt','수업이 조금 지루했어요.','Giờ học hơi chán.','Từ thuần Hàn.','[지루하다]'],
+['부럽다','bureopda','Ghen tị, ngưỡng mộ','네가 정말 부러워요.','Tôi thật ngưỡng mộ bạn.','ㅂ bất quy tắc: 부러워요.','[부럽따]'],
+['그립다','geuripda','Nhớ nhung','고향이 그리워요.','Tôi nhớ quê hương.','ㅂ bất quy tắc: 그리워요.','[그립따]'],
+['자랑스럽다','jarangseureopda','Tự hào','딸이 자랑스러워요.','Tôi tự hào về con gái.','자랑 (khoe) + 스럽다.','[자랑스럽따]'],
+['후회','huhoe','Hối hận','그 결정을 후회해요.','Tôi hối hận về quyết định đó.','후 (後) + 회 (悔).','[후회 / 후훼]'],
+['기대','gidae','Mong đợi','내일이 정말 기대돼요.','Tôi rất mong chờ ngày mai.','기 (期) + 대 (待).','[기대]'],
+['불안','buran','Bất an, lo âu','시험 전에 마음이 불안해요.','Trước kỳ thi lòng tôi bất an.','불 (不) + 안 (安).','[부란] · ㄹ nối âm']]);
+// Chủ đề mới TOPIK I (1/3): trái cây, động vật, cơ thể, màu sắc
+const EXTRA=[];
+EXTRA.push({id:'fruit',lv:1,ko:'과',ko2:'과일·채소',vi:'Trái cây và rau củ',w:[
+['사과','sagwa','Táo','아침에 사과를 먹어요.','Buổi sáng tôi ăn táo.','Cũng là lời xin lỗi (사과하다).','[사과]'],
+['바나나','banana','Chuối','바나나 한 송이를 샀어요.','Tôi mua một nải chuối.','Mượn từ tiếng Anh banana.','[바나나]'],
+['딸기','ttalgi','Dâu tây','딸기가 달고 맛있어요.','Dâu tây ngọt và ngon.','ㄸ là âm căng.','[딸기]'],
+['포도','podo','Nho','포도 주스를 마셔요.','Tôi uống nước ép nho.','포도 (葡萄).','[포도]'],
+['수박','subak','Dưa hấu','여름에는 수박을 먹어요.','Mùa hè tôi ăn dưa hấu.','Trái cây đặc trưng của mùa hè.','[수박]'],
+['귤','gyul','Quýt','겨울에 귤을 많이 먹어요.','Mùa đông tôi ăn nhiều quýt.','Nổi tiếng ở đảo Jeju.','[귤] · 귤을 → [규를]'],
+['배','bae','Lê','배가 시원하고 달아요.','Lê mát và ngọt.','배 còn có nghĩa là cái bụng và con thuyền.','[배]'],
+['복숭아','boksunga','Đào','복숭아는 여름 과일이에요.','Đào là trái cây mùa hè.','Từ thuần Hàn.','[복쑹아] · ㅅ căng'],
+['망고','manggo','Xoài','저는 망고를 좋아해요.','Tôi thích xoài.','Mượn từ tiếng Anh mango.','[망고]'],
+['토마토','tomato','Cà chua','토마토를 샐러드에 넣어요.','Tôi cho cà chua vào salad.','Mượn từ tiếng Anh tomato.','[토마토]'],
+['감자','gamja','Khoai tây','감자를 삶아요.','Tôi luộc khoai tây.','삶다 = luộc.','[감자]'],
+['양파','yangpa','Hành tây','양파를 썰어요.','Tôi thái hành tây.','썰다 = thái.','[양파]'],
+['당근','danggeun','Cà rốt','당근이 달아요.','Cà rốt ngọt.','Từ này cũng dùng với nghĩa "phần thưởng".','[당근]'],
+['오이','oi','Dưa leo','오이가 시원해요.','Dưa leo mát.','Dùng nhiều trong món ăn mùa hè.','[오이]'],
+['마늘','maneul','Tỏi','한국 요리에는 마늘이 많이 들어가요.','Món Hàn cho nhiều tỏi.','Tỏi là gia vị cốt lõi của món Hàn.','[마늘]'],
+['고추','gochu','Ớt','고추가 매워요.','Ớt cay.','Tương ớt: 고추장.','[고추]']]});
+EXTRA.push({id:'animal',lv:1,ko:'동',ko2:'동물',vi:'Động vật',w:[
+['개','gae','Chó','우리 집에는 개가 있어요.','Nhà tôi có chó.','Chó con: 강아지.','[개]'],
+['고양이','goyangi','Mèo','고양이가 의자 위에 있어요.','Con mèo ở trên ghế.','위 = phía trên.','[고양이]'],
+['새','sae','Chim','새가 노래해요.','Chim đang hót.','새 còn có nghĩa là "mới".','[새]'],
+['물고기','mulgogi','Cá','물고기를 키워요.','Tôi nuôi cá.','물 (nước) + 고기 (thịt).','[물고기]'],
+['토끼','tokki','Thỏ','토끼는 당근을 좋아해요.','Thỏ thích cà rốt.','ㄲ là âm căng.','[토끼]'],
+['말','mal','Ngựa','말을 타 봤어요.','Tôi đã thử cưỡi ngựa.','말 còn là "lời nói".','[말]'],
+['소','so','Bò','소가 풀을 먹어요.','Bò ăn cỏ.','Thịt bò: 소고기.','[소]'],
+['돼지','dwaeji','Heo, lợn','돼지가 귀여워요.','Chú heo thật đáng yêu.','Thịt heo: 돼지고기.','[돼지]'],
+['닭','dak','Gà','닭이 알을 낳아요.','Gà đẻ trứng.','Thịt gà: 닭고기.','[닥] · 닭이 → [달기]'],
+['호랑이','horangi','Hổ','호랑이는 한국의 상징 동물이에요.','Hổ là con vật biểu tượng của Hàn Quốc.','Xuất hiện nhiều trong truyện dân gian.','[호랑이]'],
+['사자','saja','Sư tử','사자는 동물의 왕이에요.','Sư tử là vua của các loài vật.','Từ Hán-Hàn: 獅子.','[사자]'],
+['코끼리','kokkiri','Voi','코끼리는 코가 길어요.','Voi có chiếc vòi dài.','코 = mũi.','[코끼리]'],
+['원숭이','wonsungi','Khỉ','원숭이가 바나나를 먹어요.','Khỉ ăn chuối.','Năm con khỉ: 원숭이해.','[원숭이]'],
+['곰','gom','Gấu','곰이 겨울잠을 자요.','Gấu ngủ đông.','겨울잠 = ngủ đông.','[곰]'],
+['쥐','jwi','Chuột','쥐가 도망갔어요.','Con chuột đã chạy trốn.','도망가다 = bỏ chạy.','[쥐]'],
+['나비','nabi','Bướm','나비가 꽃에 앉았어요.','Bướm đậu trên hoa.','꽃 = hoa.','[나비]']]});
+EXTRA.push({id:'body',lv:1,ko:'몸',ko2:'신체',vi:'Cơ thể',w:[
+['머리','meori','Đầu, tóc','머리가 아파요.','Tôi đau đầu.','Tóc: 머리카락.','[머리]'],
+['얼굴','eolgul','Khuôn mặt','얼굴이 빨개졌어요.','Mặt tôi đỏ lên.','빨갛다 = đỏ.','[얼굴]'],
+['눈','nun','Mắt (cũng là tuyết)','눈이 커요.','Mắt to.','눈 còn có nghĩa là tuyết.','[눈]'],
+['코','ko','Mũi','코가 막혔어요.','Tôi bị nghẹt mũi.','막히다 = bị tắc.','[코]'],
+['입','ip','Miệng','입을 크게 벌리세요.','Hãy mở miệng thật to.','벌리다 = mở rộng ra.','[입] · 입을 → [이블]'],
+['귀','gwi','Tai','귀가 아파요.','Tôi đau tai.','Đeo bông tai: 귀걸이.','[귀]'],
+['목','mok','Cổ, cổ họng','목이 아파요.','Tôi đau họng.','Dùng được cho cả cổ và họng.','[목]'],
+['어깨','eokkae','Vai','어깨가 뻐근해요.','Vai tôi mỏi cứng.','뻐근하다 = mỏi và cứng.','[어깨]'],
+['팔','pal','Cánh tay','팔을 다쳤어요.','Tôi bị thương ở tay.','Số 8 cũng đọc là 팔.','[팔]'],
+['손','son','Bàn tay','손을 씻어요.','Tôi rửa tay.','씻다 = rửa.','[손]'],
+['손가락','songarak','Ngón tay','손가락이 길어요.','Ngón tay dài.','손 (tay) + 가락 (que).','[손까락] · ㄱ căng'],
+['다리','dari','Chân, cái cầu','다리가 아파요.','Chân tôi đau.','다리 còn có nghĩa là cây cầu.','[다리]'],
+['발','bal','Bàn chân','발이 커요.','Chân to.','Ngón chân: 발가락.','[발]'],
+['허리','heori','Eo, thắt lưng','허리가 아파요.','Tôi đau lưng.','Dùng khi nói về đau lưng dưới.','[허리]'],
+['가슴','gaseum','Ngực','가슴이 두근거려요.','Tim tôi đập thình thịch.','두근거리다 = đập thình thịch.','[가슴]'],
+['무릎','mureup','Đầu gối','무릎이 아파요.','Đầu gối tôi đau.','Quỳ: 무릎을 꿇다.','[무릅] · 무릎이 → [무르피]']]});
+EXTRA.push({id:'color',lv:1,ko:'색',ko2:'색깔·옷',vi:'Màu sắc và quần áo',w:[
+['빨간색','ppalgansaek','Màu đỏ','빨간색 사과를 샀어요.','Tôi mua táo đỏ.','Tính từ: 빨갛다.','[빨간색]'],
+['파란색','paransaek','Màu xanh dương','하늘이 파란색이에요.','Bầu trời màu xanh dương.','Tính từ: 파랗다.','[파란색]'],
+['노란색','noransaek','Màu vàng','바나나는 노란색이에요.','Chuối có màu vàng.','Tính từ: 노랗다.','[노란색]'],
+['초록색','choroksaek','Màu xanh lá','나뭇잎이 초록색이에요.','Lá cây màu xanh lá.','나뭇잎 = lá cây.','[초록쌕] · ㄱ + ㅅ → ㅆ'],
+['하얀색','hayansaek','Màu trắng','하얀색 셔츠를 입어요.','Tôi mặc áo sơ mi trắng.','Tính từ: 하얗다.','[하얀색]'],
+['검은색','geomeunsaek','Màu đen','검은색 가방이 있어요.','Tôi có chiếc túi màu đen.','Tính từ: 검다.','[거믄색] · nối âm'],
+['분홍색','bunhongsaek','Màu hồng','분홍색 치마가 예뻐요.','Chiếc váy hồng thật xinh.','분홍 (粉紅) + 색 (色).','[분홍색]'],
+['회색','hoesaek','Màu xám','회색 바지를 샀어요.','Tôi mua quần màu xám.','회 (灰) + 색 (色).','[회색 / 훼색]'],
+['옷','ot','Quần áo','새 옷을 샀어요.','Tôi mua quần áo mới.','Tủ quần áo: 옷장.','[옫] · 옷이 → [오시]'],
+['바지','baji','Quần','바지가 너무 길어요.','Quần dài quá.','Quần jeans: 청바지.','[바지]'],
+['치마','chima','Váy','치마를 입었어요.','Tôi đã mặc váy.','Từ thuần Hàn.','[치마]'],
+['셔츠','syeocheu','Áo sơ mi','셔츠를 다렸어요.','Tôi đã ủi áo sơ mi.','다리다 = ủi, là.','[셔츠]'],
+['모자','moja','Mũ','모자를 썼어요.','Tôi đã đội mũ.','Đội mũ dùng 쓰다.','[모자]'],
+['양말','yangmal','Tất, vớ','양말을 신어요.','Tôi đi tất.','Đi tất dùng 신다.','[양말]'],
+['안경','angyeong','Kính','안경을 써요.','Tôi đeo kính.','Đeo kính dùng 쓰다.','[안경]'],
+['시계','sigye','Đồng hồ','시계가 고장 났어요.','Đồng hồ bị hỏng.','고장 나다 = bị hỏng.','[시계 / 시게]']]});
+// Chủ đề mới TOPIK I (2/3): nhà cửa, thời tiết, trường học, số đếm
+EXTRA.push({id:'house',lv:1,ko:'집',ko2:'집·가구',vi:'Nhà cửa',w:[
+['집','jip','Nhà','집에 일찍 가요.','Tôi về nhà sớm.','Nhà (của mình) thường dùng với 에.','[집] · 집에 → [지베]'],
+['방','bang','Phòng','방이 넓어요.','Phòng rộng.','Phòng ngủ: 침실.','[방]'],
+['거실','geosil','Phòng khách','거실에서 텔레비전을 봐요.','Tôi xem tivi ở phòng khách.','거 (居) + 실 (室).','[거실]'],
+['부엌','bueok','Nhà bếp','어머니는 부엌에 계세요.','Mẹ đang ở trong bếp.','Là chỗ nấu ăn.','[부억] · 부엌에 → [부어케]'],
+['화장실','hwajangsil','Nhà vệ sinh','화장실이 깨끗해요.','Nhà vệ sinh sạch sẽ.','화장 (化粧) + 실 (室).','[화장실]'],
+['문','mun','Cửa','문을 열어 주세요.','Làm ơn mở cửa.','Đóng cửa: 문을 닫다.','[문]'],
+['창문','changmun','Cửa sổ','창문을 닫으세요.','Hãy đóng cửa sổ.','창 (窓) + 문 (門).','[창문]'],
+['침대','chimdae','Giường','침대에서 자요.','Tôi ngủ trên giường.','침 (寢) + 대 (臺).','[침대]'],
+['의자','uija','Ghế','의자에 앉으세요.','Mời ngồi xuống ghế.','앉다 = ngồi.','[의자 / 으이자]'],
+['책상','chaeksang','Bàn học','책상 위에 책이 있어요.','Trên bàn học có sách.','책 (sách) + 상 (床).','[책쌍] · ㄱ + ㅅ → ㅆ'],
+['소파','sopa','Ghế sofa','소파에서 쉬어요.','Tôi nghỉ ngơi trên sofa.','Mượn từ tiếng Anh sofa.','[소파]'],
+['냉장고','naengjanggo','Tủ lạnh','냉장고에 우유가 있어요.','Trong tủ lạnh có sữa.','냉 (冷) + 장고 (藏庫).','[냉장고]'],
+['텔레비전','tellebijeon','Tivi','텔레비전을 켜요.','Tôi bật tivi.','Hay viết tắt là TV.','[텔레비전]'],
+['에어컨','eeokeon','Điều hòa','에어컨을 켜 주세요.','Làm ơn bật điều hòa.','Rút gọn từ air conditioner.','[에어컨]'],
+['아파트','apateu','Chung cư','저는 아파트에 살아요.','Tôi sống ở chung cư.','Hình thức nhà ở phổ biến ở Hàn Quốc.','[아파트]'],
+['계단','gyedan','Cầu thang','계단으로 올라가요.','Tôi đi lên bằng cầu thang.','Thang máy: 엘리베이터.','[계단 / 게단]']]});
+EXTRA.push({id:'weather',lv:1,ko:'날',ko2:'날씨·계절',vi:'Thời tiết và các mùa',w:[
+['봄','bom','Mùa xuân','봄에는 꽃이 피어요.','Mùa xuân hoa nở.','피다 = nở.','[봄]'],
+['여름','yeoreum','Mùa hè','여름에는 바다에 가요.','Mùa hè tôi đi biển.','Từ thuần Hàn.','[여름]'],
+['가을','gaeul','Mùa thu','가을 하늘이 높아요.','Bầu trời mùa thu cao.','Mùa thu thường gắn với trời cao.','[가을]'],
+['겨울','gyeoul','Mùa đông','겨울에는 눈이 와요.','Mùa đông có tuyết rơi.','눈이 오다 = tuyết rơi.','[겨울]'],
+['비','bi','Mưa','비가 와요.','Trời mưa.','비가 오다 = mưa.','[비]'],
+['바람','baram','Gió','바람이 많이 불어요.','Gió thổi mạnh.','불다 = thổi.','[바람]'],
+['구름','gureum','Mây','구름이 많아요.','Trời nhiều mây.','Từ thuần Hàn.','[구름]'],
+['하늘','haneul','Bầu trời','하늘이 파래요.','Bầu trời xanh.','파랗다 → 파래요.','[하늘]'],
+['해','hae','Mặt trời, năm','해가 떴어요.','Mặt trời đã mọc.','해 còn có nghĩa là "năm".','[해]'],
+['별','byeol','Ngôi sao','밤하늘에 별이 많아요.','Bầu trời đêm có nhiều sao.','밤하늘 = bầu trời đêm.','[별]'],
+['덥다','deopda','Nóng','여름에는 너무 더워요.','Mùa hè nóng quá.','ㅂ bất quy tắc: 더워요.','[덥따] · ㄷ căng'],
+['춥다','chupda','Lạnh','겨울에는 정말 추워요.','Mùa đông thật lạnh.','ㅂ bất quy tắc: 추워요.','[춥따] · ㄷ căng'],
+['따뜻하다','ttatteuthada','Ấm áp','봄 날씨가 따뜻해요.','Thời tiết mùa xuân ấm áp.','Dạng chia: 따뜻해요.','[따뜨타다]'],
+['시원하다','siwonhada','Mát mẻ','바람이 시원해요.','Gió mát.','Cũng dùng khi ăn canh nóng thấy "đã".','[시원하다]'],
+['맑다','makda','Trong, quang đãng','오늘은 하늘이 맑아요.','Hôm nay trời quang.','Trái nghĩa: 흐리다.','[막따] · ㄷ căng'],
+['우산','usan','Cái ô, cái dù','우산을 가져가세요.','Hãy mang theo ô.','우 (雨) + 산 (傘).','[우산]']]});
+EXTRA.push({id:'school',lv:1,ko:'학',ko2:'학교',vi:'Trường học',w:[
+['학교','hakgyo','Trường học','학교에 걸어서 가요.','Tôi đi bộ đến trường.','학 (學) + 교 (校).','[학꾜] · ㄱ + ㄱ → ㄲ'],
+['교실','gyosil','Lớp học','교실이 조용해요.','Lớp học yên tĩnh.','교 (敎) + 실 (室).','[교실]'],
+['수업','sueop','Giờ học','오늘 수업이 세 개 있어요.','Hôm nay có ba tiết học.','수 (授) + 업 (業).','[수업] · 수업이 → [수어비]'],
+['숙제','sukje','Bài tập về nhà','숙제를 다 했어요.','Tôi đã làm xong bài tập.','숙 (宿) + 제 (題).','[숙쩨] · ㄱ + ㅈ → ㅉ'],
+['시험','siheom','Kỳ thi, bài kiểm tra','다음 주에 시험이 있어요.','Tuần sau có kỳ thi.','Thi: 시험을 보다.','[시험]'],
+['책','chaek','Sách','책을 읽어요.','Tôi đọc sách.','Đọc: 읽다.','[책] · 책을 → [채글]'],
+['공책','gongchaek','Vở','공책에 단어를 써요.','Tôi viết từ vựng vào vở.','공 (空) + 책 (冊).','[공책]'],
+['연필','yeonpil','Bút chì','연필로 쓰세요.','Hãy viết bằng bút chì.','연 (鉛) + 필 (筆).','[연필]'],
+['볼펜','bolpen','Bút bi','볼펜을 빌려 주세요.','Làm ơn cho tôi mượn bút bi.','Mượn từ ballpoint pen.','[볼펜]'],
+['지우개','jiugae','Cục tẩy','지우개가 필요해요.','Tôi cần cục tẩy.','지우다 = xóa.','[지우개]'],
+['칠판','chilpan','Bảng đen','선생님이 칠판에 쓰세요.','Cô giáo viết lên bảng.','칠 (漆) + 판 (板).','[칠판]'],
+['도서관','doseogwan','Thư viện','도서관에서 책을 빌렸어요.','Tôi mượn sách ở thư viện.','도서 (圖書) + 관 (館).','[도서관]'],
+['교과서','gyogwaseo','Sách giáo khoa','교과서를 펴세요.','Hãy mở sách giáo khoa ra.','교과 (敎科) + 서 (書).','[교과서]'],
+['점수','jeomsu','Điểm số','시험 점수가 좋아요.','Điểm thi tốt.','점 (點) + 수 (數).','[점쑤] · ㅅ căng'],
+['질문','jilmun','Câu hỏi','질문이 있어요.','Tôi có câu hỏi.','질 (質) + 문 (問).','[질문]'],
+['졸업','joreop','Tốt nghiệp','졸업을 축하해요.','Chúc mừng tốt nghiệp.','졸 (卒) + 업 (業).','[조럽] · ㄹ nối âm']]});
+EXTRA.push({id:'number',lv:1,ko:'수',ko2:'숫자',vi:'Số đếm',w:[
+['일 / 이 / 삼','il / i / sam','1, 2, 3 (số Hán-Hàn)','일, 이, 삼, 사, 오.','Một, hai, ba, bốn, năm.','Dùng cho ngày tháng, tiền, số điện thoại.','[일 / 이 / 삼]'],
+['사 / 오 / 육','sa / o / yuk','4, 5, 6 (số Hán-Hàn)','사 더하기 오는 구예요.','Bốn cộng năm bằng chín.','더하기 = cộng.','[사 / 오 / 육]'],
+['칠 / 팔 / 구','chil / pal / gu','7, 8, 9 (số Hán-Hàn)','칠 더하기 이는 구예요.','Bảy cộng hai bằng chín.','구월 = tháng 9.','[칠 / 팔 / 구]'],
+['십 / 백 / 천','sip / baek / cheon','10, 100, 1.000','천 원, 백 원, 십 원.','Một nghìn won, một trăm won, mười won.','Ghép số: 이백 = 200.','[십 / 백 / 천]'],
+['만','man','Mười nghìn (10.000)','이 책은 만 원이에요.','Cuốn sách này giá mười nghìn won.','Hàn Quốc đếm theo đơn vị 만 (10.000) chứ không theo nghìn.','[만]'],
+['영 / 공','yeong / gong','Số 0','기온이 영 도예요. 전화번호는 공일공이에요.','Nhiệt độ là 0 độ. Số điện thoại bắt đầu bằng 010.','Điểm số đọc 영, số điện thoại thường đọc 공.','[영 / 공]'],
+['하나 / 둘 / 셋','hana / dul / set','1, 2, 3 (số thuần Hàn)','사과 하나, 귤 둘, 포도 셋.','Một táo, hai quýt, ba nho.','Dùng với đơn vị đếm: 한 개, 두 명.','[하나 / 둘 / 셋]'],
+['넷 / 다섯 / 여섯','net / daseot / yeoseot','4, 5, 6 (số thuần Hàn)','넷, 다섯, 여섯까지 세어 보세요.','Hãy đếm đến bốn, năm, sáu.','Trước đơn vị đếm: 네 개, 다섯 개.','[넫 / 다섣 / 여섣]'],
+['일곱 / 여덟 / 아홉','ilgop / yeodeol / ahop','7, 8, 9 (số thuần Hàn)','일곱, 여덟, 아홉, 열.','Bảy, tám, chín, mười.','여덟 đọc là [여덜].','[일곱 / 여덜 / 아홉]'],
+['열 / 스물 / 서른','yeol / seumul / seoreun','10, 20, 30 (số thuần Hàn)','열, 스물, 서른, 마흔.','Mười, hai mươi, ba mươi, bốn mươi.','Trước đơn vị đếm: 스무 살.','[열 / 스물 / 서른]'],
+['마흔 / 쉰 / 예순','maheun / swin / yesun','40, 50, 60 (số thuần Hàn)','마흔, 쉰, 예순.','Bốn mươi, năm mươi, sáu mươi.','70 là 일흔, 80 là 여든, 90 là 아흔.','[마흔 / 쉰 / 예순]'],
+['한 개','han gae','Một cái','사과 한 개 주세요.','Cho tôi một quả táo.','개 là đơn vị đếm đồ vật nhỏ.','[한 개]'],
+['두 명','du myeong','Hai người','친구 두 명이 왔어요.','Hai người bạn đã đến.','명 là đơn vị đếm người.','[두 명]'],
+['스무 살','seumu sal','Hai mươi tuổi','저는 스무 살이에요.','Tôi hai mươi tuổi.','살 là đơn vị đếm tuổi.','[스무 살]'],
+['월 / 일','wol / il','Tháng / ngày','오월 오일은 어린이날이에요.','Ngày 5 tháng 5 là Ngày Thiếu nhi.','Tháng dùng số Hán-Hàn: 일월, 이월...','[월 / 일]'],
+['원','won','Won (tiền Hàn Quốc)','삼천 원이에요.','Ba nghìn won.','Đọc số bằng số Hán-Hàn.','[원]']]});
+// Chủ đề mới TOPIK I (3/3): sở thích, bệnh viện
+EXTRA.push({id:'hobby',lv:1,ko:'놀',ko2:'취미·운동',vi:'Sở thích và thể thao',w:[
+['음악','eumak','Âm nhạc','음악을 들으면서 공부해요.','Tôi vừa nghe nhạc vừa học.','음 (音) + 악 (樂).','[으막] · 음악을 → [으마글]'],
+['춤','chum','Múa, nhảy','춤을 배우고 싶어요.','Tôi muốn học nhảy.','Nhảy: 춤을 추다.','[춤]'],
+['그림','geurim','Tranh','그림을 그려요.','Tôi vẽ tranh.','Vẽ: 그리다.','[그림]'],
+['사진','sajin','Ảnh','사진을 찍어요.','Tôi chụp ảnh.','Chụp: 찍다.','[사진]'],
+['여행','yeohaeng','Du lịch','방학에 여행을 가요.','Kỳ nghỉ tôi đi du lịch.','여 (旅) + 행 (行).','[여행]'],
+['게임','geim','Trò chơi, game','친구와 게임을 해요.','Tôi chơi game với bạn.','Mượn từ tiếng Anh game.','[게임]'],
+['축구','chukgu','Bóng đá','주말에 축구를 해요.','Cuối tuần tôi chơi bóng đá.','축 (蹴) + 구 (球).','[축꾸] · ㄱ + ㄱ → ㄲ'],
+['야구','yagu','Bóng chày','야구 경기를 봤어요.','Tôi đã xem trận bóng chày.','야 (野) + 구 (球).','[야구]'],
+['농구','nonggu','Bóng rổ','농구를 좋아해요.','Tôi thích bóng rổ.','농 (籠) + 구 (球).','[농구]'],
+['수영','suyeong','Bơi lội','수영을 배우고 있어요.','Tôi đang học bơi.','수 (水) + 영 (泳).','[수영]'],
+['등산','deungsan','Leo núi','주말에 등산을 가요.','Cuối tuần tôi đi leo núi.','등 (登) + 산 (山).','[등산]'],
+['자전거','jajeongeo','Xe đạp','자전거를 타요.','Tôi đi xe đạp.','자전 (自轉) + 거 (車).','[자전거]'],
+['낚시','naksi','Câu cá','아버지는 낚시를 좋아하세요.','Bố tôi thích câu cá.','Từ thuần Hàn.','[낙씨] · ㄱ + ㅅ → ㅆ'],
+['노래방','noraebang','Quán karaoke','친구들과 노래방에 갔어요.','Tôi đã đi karaoke với bạn.','노래 (bài hát) + 방 (phòng).','[노래방]'],
+['쇼핑','syoping','Mua sắm','주말에 쇼핑을 해요.','Cuối tuần tôi đi mua sắm.','Mượn từ tiếng Anh shopping.','[쇼핑]'],
+['악기','akgi','Nhạc cụ','어떤 악기를 연주해요?','Bạn chơi nhạc cụ nào?','연주하다 = biểu diễn nhạc cụ.','[악끼] · ㄱ + ㄱ → ㄲ']]});
+EXTRA.push({id:'hospital',lv:1,ko:'병',ko2:'병원',vi:'Bệnh viện và sức khỏe',w:[
+['병원','byeongwon','Bệnh viện','병원에 가야 해요.','Tôi phải đến bệnh viện.','병 (病) + 원 (院).','[병원]'],
+['약국','yakguk','Hiệu thuốc','약국이 어디에 있어요?','Hiệu thuốc ở đâu?','약 (藥) + 국 (局).','[약꾹] · ㄱ + ㄱ → ㄲ'],
+['약','yak','Thuốc','약을 먹었어요.','Tôi đã uống thuốc.','Uống thuốc dùng 먹다.','[약] · 약을 → [야글]'],
+['아프다','apeuda','Đau, ốm','배가 아파요.','Tôi đau bụng.','아프다 → 아파요.','[아프다]'],
+['감기','gamgi','Cảm lạnh','감기에 걸렸어요.','Tôi bị cảm.','Bị bệnh dùng 걸리다.','[감기]'],
+['열','yeol','Sốt','열이 나요.','Tôi bị sốt.','열 còn là số 10.','[열]'],
+['기침','gichim','Ho','기침이 계속 나요.','Tôi ho mãi không dứt.','Ho: 기침을 하다.','[기침]'],
+['두통','dutong','Đau đầu','두통이 심해요.','Tôi đau đầu dữ dội.','두 (頭) + 통 (痛).','[두통]'],
+['배탈','baetal','Đau bụng, rối loạn tiêu hóa','배탈이 났어요.','Tôi bị đau bụng.','배 (bụng) + 탈 (bệnh, rắc rối).','[배탈]'],
+['주사','jusa','Tiêm','주사를 맞았어요.','Tôi đã tiêm.','Tiêm: 주사를 맞다.','[주사]'],
+['입원','ibwon','Nhập viện','일주일 동안 입원했어요.','Tôi đã nhập viện một tuần.','입 (入) + 원 (院).','[이붠] · nối âm'],
+['진료','jillyo','Khám bệnh','진료를 받고 싶어요.','Tôi muốn được khám bệnh.','진 (診) + 료 (療).','[질료] · ㄴ + ㄹ → ㄹㄹ'],
+['처방전','cheobangjeon','Đơn thuốc','처방전을 받았어요.','Tôi đã nhận đơn thuốc.','처방 (處方) + 전 (箋).','[처방전]'],
+['다치다','dachida','Bị thương','넘어져서 다쳤어요.','Tôi bị ngã nên bị thương.','넘어지다 = bị ngã.','[다치다]'],
+['낫다','natda','Khỏi bệnh','감기가 빨리 나으면 좋겠어요.','Mong cảm cúm mau khỏi.','ㅅ bất quy tắc: 나아요, 나은.','[낟따] · ㄷ căng'],
+['알레르기','allereugi','Dị ứng','저는 땅콩 알레르기가 있어요.','Tôi bị dị ứng đậu phộng.','땅콩 = đậu phộng.','[알레르기]']]});
+// Chủ đề mới TOPIK II: du lịch, kinh tế, giáo dục, công nghệ, vấn đề xã hội
+EXTRA.push({id:'travel',lv:2,ko:'행',ko2:'여행·관광',vi:'Du lịch',w:[
+['관광','gwangwang','Du lịch tham quan','서울에서 관광을 했어요.','Tôi đã đi tham quan ở Seoul.','관 (觀) + 광 (光).','[관광]'],
+['예약','yeyak','Đặt chỗ, đặt trước','식당을 예약했어요.','Tôi đã đặt chỗ nhà hàng.','예 (豫) + 약 (約).','[예약]'],
+['숙소','sukso','Chỗ ở','숙소가 깨끗해요.','Chỗ ở sạch sẽ.','숙 (宿) + 소 (所).','[숙쏘] · ㄱ + ㅅ → ㅆ'],
+['호텔','hotel','Khách sạn','호텔에서 아침을 먹어요.','Tôi ăn sáng ở khách sạn.','Mượn từ tiếng Anh hotel.','[호텔]'],
+['여권','yeogwon','Hộ chiếu','여권을 잃어버렸어요.','Tôi làm mất hộ chiếu.','여 (旅) + 권 (券).','[여꿘] · ㄱ → ㄲ'],
+['비자','bija','Thị thực (visa)','비자를 신청했어요.','Tôi đã nộp đơn xin visa.','신청하다 = đăng ký, nộp đơn.','[비자]'],
+['짐','jim','Hành lý','짐이 너무 무거워요.','Hành lý nặng quá.','Đóng hành lý: 짐을 싸다.','[짐]'],
+['출발','chulbal','Xuất phát','비행기는 아침에 출발해요.','Máy bay xuất phát vào buổi sáng.','출 (出) + 발 (發).','[출발]'],
+['도착','dochak','Đến nơi','공항에 도착했어요.','Tôi đã đến sân bay.','도 (到) + 착 (着).','[도착]'],
+['안내','annae','Hướng dẫn, thông báo','안내 방송을 들으세요.','Hãy nghe thông báo hướng dẫn.','안 (案) + 내 (內).','[안내]'],
+['지도','jido','Bản đồ','지도를 보면서 걸어요.','Tôi vừa xem bản đồ vừa đi bộ.','지 (地) + 도 (圖).','[지도]'],
+['기념품','ginyeompum','Quà lưu niệm','기념품을 샀어요.','Tôi đã mua quà lưu niệm.','기념 (記念) + 품 (品).','[기념품]'],
+['해외','haeoe','Nước ngoài','해외여행을 가고 싶어요.','Tôi muốn đi du lịch nước ngoài.','해 (海) + 외 (外).','[해외 / 해웨]'],
+['국내','gungnae','Trong nước','국내 여행도 좋아해요.','Tôi cũng thích du lịch trong nước.','국 (國) + 내 (內).','[궁내] · ㄱ + ㄴ → ㅇㄴ']]});
+EXTRA.push({id:'economy',lv:2,ko:'경',ko2:'경제·금융',vi:'Kinh tế và tài chính',w:[
+['경제','gyeongje','Kinh tế','한국 경제가 성장하고 있어요.','Kinh tế Hàn Quốc đang tăng trưởng.','경 (經) + 제 (濟).','[경제]'],
+['은행','eunhaeng','Ngân hàng','은행에서 돈을 찾았어요.','Tôi đã rút tiền ở ngân hàng.','은 (銀) + 행 (行).','[은행]'],
+['통장','tongjang','Sổ tài khoản','통장을 만들고 싶어요.','Tôi muốn mở tài khoản.','통 (通) + 장 (帳).','[통장]'],
+['저축','jeochuk','Tiết kiệm (gửi tiền)','매달 저축을 해요.','Mỗi tháng tôi gửi tiết kiệm.','저 (貯) + 축 (蓄).','[저축]'],
+['대출','daechul','Vay tiền','은행에서 대출을 받았어요.','Tôi đã vay ngân hàng.','대 (貸) + 출 (出).','[대출]'],
+['이자','ija','Tiền lãi','이자가 높아요.','Lãi suất cao.','Dùng cho cả gửi và vay.','[이자]'],
+['투자','tuja','Đầu tư','주식에 투자했어요.','Tôi đã đầu tư vào cổ phiếu.','투 (投) + 자 (資).','[투자]'],
+['물가','mulga','Vật giá','물가가 많이 올랐어요.','Vật giá đã tăng nhiều.','물 (物) + 가 (價).','[물까] · ㄱ → ㄲ'],
+['세금','segeum','Thuế','세금을 내야 해요.','Tôi phải nộp thuế.','세 (稅) + 금 (金).','[세금]'],
+['소비','sobi','Tiêu dùng','소비가 줄었어요.','Tiêu dùng đã giảm.','소 (消) + 비 (費).','[소비]'],
+['수입','suip','Thu nhập','수입이 늘었어요.','Thu nhập đã tăng.','수입 (輸入) còn có nghĩa là nhập khẩu.','[수입]'],
+['지출','jichul','Chi tiêu','지출을 줄여야 해요.','Phải giảm chi tiêu.','지 (支) + 출 (出).','[지출]'],
+['환율','hwanyul','Tỷ giá hối đoái','오늘 환율이 올랐어요.','Hôm nay tỷ giá tăng.','환 (換) + 율 (率).','[화뉼] · nối âm'],
+['예산','yesan','Ngân sách','예산이 부족해요.','Ngân sách thiếu hụt.','예 (豫) + 산 (算).','[예산]']]});
+EXTRA.push({id:'edu',lv:2,ko:'교',ko2:'교육·학업',vi:'Giáo dục và học tập',w:[
+['교육','gyoyuk','Giáo dục','교육은 매우 중요해요.','Giáo dục rất quan trọng.','교 (敎) + 육 (育).','[교육]'],
+['유학','yuhak','Du học','한국으로 유학을 왔어요.','Tôi sang Hàn Quốc du học.','유 (留) + 학 (學).','[유학]'],
+['장학금','janghakgeum','Học bổng','장학금을 받았어요.','Tôi đã nhận học bổng.','장학 (獎學) + 금 (金).','[장학끔] · ㄱ + ㄱ → ㄲ'],
+['대학원','daehakwon','Cao học, sau đại học','대학원에 진학하고 싶어요.','Tôi muốn học lên cao học.','대학 (大學) + 원 (院).','[대하권] · nối âm'],
+['논문','nonmun','Luận văn, bài báo khoa học','논문을 쓰고 있어요.','Tôi đang viết luận văn.','논 (論) + 문 (文).','[논문]'],
+['연구','yeongu','Nghiên cứu','환경 문제를 연구해요.','Tôi nghiên cứu vấn đề môi trường.','연 (硏) + 구 (究).','[연구]'],
+['발표','balpyo','Thuyết trình, công bố','내일 발표가 있어요.','Ngày mai tôi có buổi thuyết trình.','발 (發) + 표 (表).','[발표]'],
+['토론','toron','Thảo luận, tranh luận','수업 시간에 토론을 했어요.','Trong giờ học chúng tôi đã thảo luận.','토 (討) + 론 (論).','[토론]'],
+['과제','gwaje','Bài tập lớn, nhiệm vụ','과제를 제출했어요.','Tôi đã nộp bài tập.','과 (課) + 제 (題).','[과제]'],
+['학점','hakjeom','Tín chỉ, điểm học phần','학점을 잘 받았어요.','Tôi đã được điểm học phần tốt.','학 (學) + 점 (點).','[학쩜] · ㅈ căng'],
+['지식','jisik','Tri thức, kiến thức','지식을 쌓아요.','Tôi tích lũy kiến thức.','지 (知) + 식 (識).','[지식]'],
+['능력','neungnyeok','Năng lực','언어 능력이 좋아요.','Năng lực ngôn ngữ tốt.','능 (能) + 력 (力).','[능녁] · ㄹ → ㄴ'],
+['성적','seongjeok','Thành tích học tập','성적이 올랐어요.','Thành tích học tập đã tăng.','성 (成) + 적 (績).','[성적]'],
+['자격증','jagyeokjeung','Chứng chỉ','자격증을 땄어요.','Tôi đã lấy được chứng chỉ.','Lấy chứng chỉ: 자격증을 따다.','[자격쯩] · ㅈ căng']]});
+EXTRA.push({id:'tech',lv:2,ko:'기',ko2:'기술·미디어',vi:'Công nghệ và truyền thông',w:[
+['인터넷','inteones','Internet','인터넷으로 검색해요.','Tôi tìm kiếm trên internet.','Mượn từ tiếng Anh internet.','[인터넫]'],
+['스마트폰','seumateupon','Điện thoại thông minh','스마트폰을 자주 봐요.','Tôi hay nhìn điện thoại.','Hay nói tắt là 폰.','[스마트폰]'],
+['앱','aep','Ứng dụng','새 앱을 설치했어요.','Tôi đã cài ứng dụng mới.','설치하다 = cài đặt.','[앱]'],
+['인공지능','ingongjineung','Trí tuệ nhân tạo','인공지능이 빠르게 발전하고 있어요.','Trí tuệ nhân tạo đang phát triển nhanh.','인공 (人工) + 지능 (知能).','[인공지능]'],
+['뉴스','nyuseu','Tin tức','아침마다 뉴스를 봐요.','Mỗi sáng tôi xem tin tức.','Mượn từ tiếng Anh news.','[뉴스]'],
+['신문','sinmun','Báo','아버지는 신문을 읽으세요.','Bố tôi đọc báo.','신 (新) + 문 (聞).','[신문]'],
+['방송','bangsong','Phát sóng, chương trình','방송이 시작됐어요.','Chương trình đã bắt đầu phát.','방 (放) + 송 (送).','[방송]'],
+['광고','gwanggo','Quảng cáo','광고가 너무 많아요.','Quảng cáo nhiều quá.','광 (廣) + 고 (告).','[광고]'],
+['정보','jeongbo','Thông tin','필요한 정보를 찾았어요.','Tôi đã tìm được thông tin cần thiết.','정 (情) + 보 (報).','[정보]'],
+['비밀번호','bimilbeonho','Mật khẩu','비밀번호를 바꿨어요.','Tôi đã đổi mật khẩu.','비밀 (祕密) + 번호 (番號).','[비밀번호]'],
+['검색','geomsaek','Tìm kiếm','검색 결과가 많아요.','Có nhiều kết quả tìm kiếm.','검 (檢) + 색 (索).','[검색]'],
+['영상','yeongsang','Video, hình ảnh','영상을 편집했어요.','Tôi đã chỉnh sửa video.','영 (映) + 상 (像).','[영상]'],
+['댓글','daetgeul','Bình luận','댓글을 남겼어요.','Tôi đã để lại bình luận.','댓 (đáp lại) + 글 (chữ).','[댇끌] · ㄱ căng'],
+['유행','yuhaeng','Xu hướng, thịnh hành','요즘 이 노래가 유행이에요.','Dạo này bài hát này đang thịnh hành.','유 (流) + 행 (行).','[유행]']]});
+EXTRA.push({id:'issue',lv:2,ko:'법',ko2:'사회 문제',vi:'Vấn đề xã hội',w:[
+['사회','sahoe','Xã hội','사회 문제가 많아요.','Có nhiều vấn đề xã hội.','사 (社) + 회 (會).','[사회 / 사훼]'],
+['문제','munje','Vấn đề, câu hỏi','문제를 해결해야 해요.','Phải giải quyết vấn đề.','문 (問) + 제 (題).','[문제]'],
+['정부','jeongbu','Chính phủ','정부가 새 정책을 발표했어요.','Chính phủ đã công bố chính sách mới.','정 (政) + 부 (府).','[정부]'],
+['법','beop','Pháp luật','법을 지켜야 해요.','Phải tuân thủ pháp luật.','Từ Hán-Hàn: 法.','[법] · 법을 → [버블]'],
+['선거','seongeo','Bầu cử','다음 달에 선거가 있어요.','Tháng sau có bầu cử.','선 (選) + 거 (擧).','[선거]'],
+['인구','ingu','Dân số','도시의 인구가 늘고 있어요.','Dân số thành phố đang tăng.','인 (人) + 구 (口).','[인구]'],
+['고령화','goryeonghwa','Già hóa dân số','고령화가 큰 문제예요.','Già hóa dân số là vấn đề lớn.','고령 (高齡) + 화 (化).','[고령화]'],
+['저출산','jeochulsan','Tỷ lệ sinh thấp','저출산 문제가 심각해요.','Vấn đề tỷ lệ sinh thấp rất nghiêm trọng.','저 (低) + 출산 (出産).','[저출싼] · ㅅ căng'],
+['실업','sireop','Thất nghiệp','실업률이 높아졌어요.','Tỷ lệ thất nghiệp đã tăng.','실 (失) + 업 (業).','[시럽] · nối âm'],
+['범죄','beomjoe','Tội phạm','범죄가 줄고 있어요.','Tội phạm đang giảm.','범 (犯) + 죄 (罪).','[범죄 / 범줴]'],
+['안전','anjeon','An toàn','안전이 가장 중요해요.','An toàn là quan trọng nhất.','안 (安) + 전 (全).','[안전]'],
+['복지','bokji','Phúc lợi','복지 제도가 좋아요.','Chế độ phúc lợi tốt.','복 (福) + 지 (祉).','[복찌] · ㅈ căng'],
+['차별','chabyeol','Phân biệt đối xử','차별은 없어져야 해요.','Phân biệt đối xử phải biến mất.','차 (差) + 별 (別).','[차별]'],
+['평등','pyeongdeung','Bình đẳng','모두가 평등해야 해요.','Mọi người đều phải bình đẳng.','평 (平) + 등 (等).','[평등]']]});
+// Bổ sung từ cho các chủ đề TOPIK I cũ (1/2)
+ADD('greet',[
+['천만에요','cheonmaneyo','Không có chi','고마워요. 천만에요.','Cảm ơn bạn. Không có chi.','천만 nghĩa gốc là mười triệu, ý là "đâu có gì to tát".','[천마네요]'],
+['반갑습니다','bangapseumnida','Rất vui (được gặp)','김 선생님, 반갑습니다.','Thầy Kim, rất vui được gặp thầy.','Dạng rút gọn của 만나서 반갑습니다.','[반갑씀니다] · ㅅ căng, ㅂ + ㄴ → ㅁ'],
+['잘 부탁드립니다','jal butakdeurimnida','Mong được giúp đỡ (trang trọng)','앞으로 잘 부탁드립니다.','Mong được giúp đỡ từ nay về sau.','Dùng khi mới quen hoặc mới vào làm.','[잘 부탁뜨림니다] · ㄷ căng'],
+['말씀하세요','malsseumhaseyo','Xin cứ nói','필요한 것이 있으면 말씀하세요.','Nếu cần gì xin cứ nói.','말씀 = lời nói (dạng kính ngữ).','[말씀하세요]'],
+['잠깐만요','jamkkanmanyo','Chờ một chút','잠깐만요. 전화 받을게요.','Chờ chút nhé. Tôi nghe điện thoại.','잠깐 = một lát.','[잠깐마뇨]'],
+['잘 모르겠어요','jal moreugesseoyo','Tôi không rõ','이 단어는 잘 모르겠어요.','Tôi không rõ từ này.','모르다 = không biết.','[잘 모르게써요]'],
+['천천히 말해 주세요','cheoncheonhi malhae juseyo','Xin nói chậm lại','천천히 말해 주세요.','Xin nói chậm lại.','천천히 = chậm rãi. Rất hữu ích khi nghe chưa kịp.','[천천히 말해 주세요]'],
+['힘내세요','himnaeseyo','Cố lên nhé','시험 잘 보세요. 힘내세요!','Chúc thi tốt. Cố lên nhé!','힘 = sức lực.','[힘내세요]']]);
+ADD('intro',[
+['남자','namja','Đàn ông, nam','남자 친구가 있어요.','Tôi có bạn trai.','Bạn trai: 남자 친구.','[남자]'],
+['여자','yeoja','Phụ nữ, nữ','여자 친구를 소개할게요.','Tôi xin giới thiệu bạn gái.','Bạn gái: 여자 친구.','[여자]'],
+['사람','saram','Người','저 사람은 누구예요?','Người kia là ai?','Dạng kính ngữ: 분.','[사람]'],
+['나라','nara','Đất nước, quốc gia','어느 나라 사람이에요?','Bạn là người nước nào?','Từ thuần Hàn.','[나라]'],
+['주소','juso','Địa chỉ','주소를 알려 주세요.','Xin cho tôi biết địa chỉ.','주 (住) + 소 (所).','[주소]'],
+['전화번호','jeonhwabeonho','Số điện thoại','전화번호가 어떻게 되세요?','Số điện thoại của bạn là gì ạ?','전화 (電話) + 번호 (番號).','[전화번호]'],
+['성격','seonggyeok','Tính cách','제 성격은 조용해요.','Tính cách tôi trầm lặng.','성 (性) + 격 (格).','[성껵] · ㄱ căng'],
+['혼자','honja','Một mình','저는 혼자 살아요.','Tôi sống một mình.','Cùng nhau: 같이.','[혼자]']]);
+ADD('family',[
+['형제','hyeongje','Anh em','저는 형제가 없어요.','Tôi không có anh em.','형 (兄) + 제 (弟).','[형제]'],
+['부부','bubu','Vợ chồng','우리 부모님은 오래된 부부예요.','Bố mẹ tôi là cặp vợ chồng đã lâu năm.','부 (夫) + 부 (婦).','[부부]'],
+['조카','joka','Cháu (con của anh chị em)','조카가 너무 귀여워요.','Cháu tôi đáng yêu quá.','Từ thuần Hàn.','[조카]'],
+['쌍둥이','ssangdungi','Anh chị em sinh đôi','제 동생은 쌍둥이예요.','Em tôi là con sinh đôi.','쌍 = cặp.','[쌍둥이]'],
+['외할머니','oehalmeoni','Bà ngoại','외할머니가 보고 싶어요.','Tôi nhớ bà ngoại.','Ông ngoại: 외할아버지.','[외할머니 / 웨할머니]'],
+['손자','sonja','Cháu nội (trai)','할아버지가 손자를 안았어요.','Ông ôm cháu nội.','Cháu gái: 손녀.','[손자]'],
+['며느리','myeoneuri','Con dâu','어머니는 며느리를 사랑해요.','Mẹ yêu thương con dâu.','Từ thuần Hàn.','[며느리]'],
+['사위','sawi','Con rể','사위가 인사하러 왔어요.','Con rể đến chào.','Từ thuần Hàn.','[사위]']]);
+ADD('time',[
+['오전','ojeon','Buổi sáng (AM)','오전 아홉 시에 시작해요.','Bắt đầu lúc 9 giờ sáng.','오 (午) + 전 (前).','[오전]'],
+['오후','ohu','Buổi chiều (PM)','오후에 약속이 있어요.','Buổi chiều tôi có hẹn.','오 (午) + 후 (後).','[오후]'],
+['분','bun','Phút','십 분 후에 만나요.','Mười phút nữa gặp nhé.','Giờ dùng số thuần Hàn, phút dùng số Hán-Hàn.','[분]'],
+['날짜','naljja','Ngày tháng','오늘 날짜가 어떻게 돼요?','Hôm nay là ngày bao nhiêu?','날 (ngày) + 짜.','[날짜] · ㅉ căng'],
+['요즘','yojeum','Dạo này','요즘 많이 바빠요.','Dạo này tôi bận lắm.','Cũng nói: 최근.','[요즘]'],
+['항상','hangsang','Luôn luôn','저는 항상 일찍 일어나요.','Tôi luôn dậy sớm.','항 (恒) + 상 (常).','[항상]'],
+['자주','jaju','Thường xuyên','친구를 자주 만나요.','Tôi hay gặp bạn.','Trái nghĩa: 가끔.','[자주]'],
+['아직','ajik','Vẫn, vẫn chưa','아직 점심을 안 먹었어요.','Tôi vẫn chưa ăn trưa.','Hay đi với phủ định.','[아직]']]);
+ADD('shop',[
+['손님','sonnim','Khách hàng','손님이 많아요.','Khách đông.','Từ thuần Hàn.','[손님]'],
+['주인','juin','Chủ (cửa hàng, nhà)','가게 주인이 친절해요.','Chủ cửa hàng thân thiện.','주 (主) + 인 (人).','[주인]'],
+['선물','seonmul','Quà tặng','친구에게 선물을 줬어요.','Tôi đã tặng quà cho bạn.','선 (膳) + 물 (物).','[선물]'],
+['무료','muryo','Miễn phí','커피는 무료예요.','Cà phê miễn phí.','무 (無) + 료 (料).','[무료]'],
+['배달','baedal','Giao hàng','음식을 배달시켰어요.','Tôi đã đặt đồ ăn giao tận nơi.','배 (配) + 달 (達).','[배달]'],
+['주문','jumun','Đặt hàng, gọi món','커피를 주문했어요.','Tôi đã gọi cà phê.','주 (注) + 문 (文).','[주문]'],
+['품절','pumjeol','Hết hàng','이 상품은 품절이에요.','Sản phẩm này đã hết hàng.','품 (品) + 절 (切).','[품절]'],
+['중고','junggo','Đồ đã qua sử dụng','중고 책을 샀어요.','Tôi mua sách cũ.','중 (中) + 고 (古).','[중고]']]);
+ADD('food',[
+['삼겹살','samgyeopsal','Thịt ba chỉ nướng','삼겹살을 구워 먹어요.','Chúng tôi nướng thịt ba chỉ để ăn.','삼 (三) + 겹 (lớp) + 살 (thịt).','[삼겹쌀] · ㅅ căng'],
+['김밥','gimbap','Cơm cuộn Hàn Quốc','소풍 때 김밥을 싸요.','Đi dã ngoại tôi gói cơm cuộn.','김 (rong biển) + 밥 (cơm).','[김밥]'],
+['만두','mandu','Bánh xếp, há cảo','만두를 빚어요.','Tôi nặn bánh xếp.','빚다 = nặn.','[만두]'],
+['김치찌개','gimchijjigae','Canh kim chi','김치찌개가 맛있어요.','Canh kim chi ngon.','찌개 = món hầm có nước.','[김치찌개]'],
+['삼계탕','samgyetang','Gà hầm sâm','여름에 삼계탕을 먹어요.','Mùa hè tôi ăn gà hầm sâm.','Món bổ dưỡng ăn vào mùa nóng.','[삼계탕 / 삼게탕]'],
+['빵','ppang','Bánh mì','아침에 빵을 먹어요.','Buổi sáng tôi ăn bánh mì.','Mượn từ tiếng Bồ Đào Nha.','[빵]'],
+['달걀','dalgyal','Trứng','달걀 프라이를 만들어요.','Tôi làm trứng ốp.','Cũng gọi là 계란.','[달걀]'],
+['아이스크림','aiseukeurim','Kem','아이스크림이 달아요.','Kem ngọt.','Mượn từ tiếng Anh ice cream.','[아이스크림]']]);
+ADD('move',[
+['자동차','jadongcha','Ô tô','자동차를 운전해요.','Tôi lái ô tô.','자동 (自動) + 차 (車).','[자동차]'],
+['오토바이','otobai','Xe máy','오토바이를 타요.','Tôi đi xe máy.','Mượn từ tiếng Anh auto-bike.','[오토바이]'],
+['도로','doro','Đường (lớn)','도로가 넓어요.','Đường rộng.','도 (道) + 로 (路).','[도로]'],
+['사거리','sageori','Ngã tư','사거리에서 좌회전하세요.','Hãy rẽ trái ở ngã tư.','사 (四) + 거리 (đường).','[사거리]'],
+['골목','golmok','Con hẻm','골목이 좁아요.','Con hẻm hẹp.','Từ thuần Hàn.','[골목]'],
+['막히다','makida','Bị tắc','길이 많이 막혀요.','Đường tắc nhiều.','Đường tắc: 길이 막히다.','[마키다]'],
+['교통카드','gyotongkadeu','Thẻ giao thông','교통카드를 충전했어요.','Tôi đã nạp tiền vào thẻ giao thông.','충전하다 = nạp tiền.','[교통카드]'],
+['요금','yogeum','Cước phí, giá vé','버스 요금이 올랐어요.','Giá vé xe buýt đã tăng.','요 (料) + 금 (金).','[요금]']]);
+// Bổ sung từ cho các chủ đề TOPIK I (2/2)
+ADD('fruit',[
+['오렌지','orenji','Cam','오렌지를 하나 먹었어요.','Tôi đã ăn một quả cam.','Mượn từ tiếng Anh orange.','[오렌지]'],
+['참외','chamoe','Dưa lê Hàn Quốc','참외가 달아요.','Dưa lê Hàn ngọt.','Vỏ vàng, vị ngọt giòn.','[참외 / 차뫠]'],
+['배추','baechu','Cải thảo','배추로 김치를 담가요.','Tôi muối kim chi từ cải thảo.','담그다 = muối, ủ.','[배추]'],
+['무','mu','Củ cải trắng','무로 국을 끓여요.','Tôi nấu canh bằng củ cải.','Dùng nhiều trong canh và kim chi.','[무]'],
+['호박','hobak','Bí','호박을 볶아요.','Tôi xào bí.','Từ thuần Hàn.','[호박]'],
+['버섯','beoseot','Nấm','저는 버섯을 좋아해요.','Tôi thích nấm.','Từ thuần Hàn.','[버섣] · 버섯이 → [버서시]'],
+['옥수수','oksusu','Ngô, bắp','옥수수를 삶았어요.','Tôi đã luộc ngô.','Từ thuần Hàn.','[옥쑤수] · ㄱ + ㅅ → ㅆ'],
+['고구마','gouma','Khoai lang','겨울에는 군고구마를 먹어요.','Mùa đông tôi ăn khoai lang nướng.','군고구마 = khoai lang nướng.','[고구마]']]);
+ADD('animal',[
+['강아지','gangaji','Chó con','강아지가 꼬리를 흔들어요.','Chó con vẫy đuôi.','꼬리 = đuôi.','[강아지]'],
+['오리','ori','Vịt','오리가 헤엄쳐요.','Vịt đang bơi.','헤엄치다 = bơi.','[오리]'],
+['거북이','geobugi','Rùa','거북이는 느려요.','Rùa chậm chạp.','느리다 = chậm.','[거부기] · nối âm'],
+['뱀','baem','Rắn','뱀을 보고 놀랐어요.','Tôi giật mình khi thấy rắn.','Từ thuần Hàn.','[뱀]'],
+['개구리','gaeguri','Ếch','개구리가 뛰어요.','Ếch nhảy.','뛰다 = nhảy, chạy.','[개구리]'],
+['고래','gorae','Cá voi','고래는 바다에 살아요.','Cá voi sống ở biển.','Từ thuần Hàn.','[고래]'],
+['펭귄','pengwin','Chim cánh cụt','펭귄이 귀여워요.','Chim cánh cụt đáng yêu.','Mượn từ tiếng Anh penguin.','[펭귄]'],
+['모기','mogi','Muỗi','모기에 물렸어요.','Tôi bị muỗi cắn.','물리다 = bị cắn.','[모기]']]);
+ADD('body',[
+['이마','ima','Trán','이마가 넓어요.','Trán rộng.','Từ thuần Hàn.','[이마]'],
+['입술','ipsul','Môi','입술이 말랐어요.','Môi tôi khô.','입 (miệng) + 술.','[입쑬] · ㅅ căng'],
+['혀','hyeo','Lưỡi','혀를 데었어요.','Tôi bị bỏng lưỡi.','데다 = bị bỏng.','[혀]'],
+['머리카락','meorikarak','Sợi tóc','머리카락이 길어요.','Tóc tôi dài.','머리 (đầu) + 카락.','[머리카락]'],
+['피부','pibu','Da','피부가 건조해요.','Da tôi khô.','피 (皮) + 부 (膚).','[피부]'],
+['뼈','ppyeo','Xương','뼈가 부러졌어요.','Tôi bị gãy xương.','부러지다 = bị gãy.','[뼈]'],
+['심장','simjang','Tim','심장이 뛰어요.','Tim đập.','심 (心) + 장 (臟).','[심장]'],
+['손목','sonmok','Cổ tay','손목이 아파요.','Cổ tay tôi đau.','손 (tay) + 목 (cổ).','[손목]']]);
+ADD('color',[
+['보라색','borasaek','Màu tím','보라색 꽃이 예뻐요.','Hoa màu tím thật đẹp.','Từ thuần Hàn.','[보라색]'],
+['갈색','galsaek','Màu nâu','갈색 머리예요.','Tóc màu nâu.','갈 (褐) + 색 (色).','[갈쌕] · ㅅ căng'],
+['청바지','cheongbaji','Quần jeans','청바지를 입었어요.','Tôi mặc quần jeans.','청 (靑) + 바지 (quần).','[청바지]'],
+['원피스','wonpiseu','Váy liền','원피스가 잘 어울려요.','Chiếc váy liền rất hợp với bạn.','어울리다 = hợp, xứng.','[원피스]'],
+['목도리','mokdori','Khăn quàng cổ','목도리를 했어요.','Tôi quàng khăn.','목 (cổ) + 도리.','[목또리] · ㄷ căng'],
+['장갑','janggap','Găng tay','겨울에 장갑을 껴요.','Mùa đông tôi đeo găng tay.','Đeo găng, nhẫn dùng 끼다.','[장갑]'],
+['운동화','undonghwa','Giày thể thao','운동화를 신고 달려요.','Tôi đi giày thể thao để chạy.','운동 (運動) + 화 (靴).','[운동화]'],
+['반지','banji','Nhẫn','반지를 끼고 있어요.','Tôi đang đeo nhẫn.','Từ thuần Hàn.','[반지]']]);
+ADD('house',[
+['현관','hyeongwan','Sảnh vào, cửa ra vào','현관에서 신발을 벗어요.','Tôi cởi giày ở sảnh vào.','Người Hàn cởi giày khi vào nhà.','[현관]'],
+['베란다','beranda','Ban công','베란다에 화분이 있어요.','Trên ban công có chậu hoa.','화분 = chậu hoa.','[베란다]'],
+['마당','madang','Sân (trong nhà)','마당에서 놀아요.','Tôi chơi ngoài sân.','Từ thuần Hàn.','[마당]'],
+['열쇠','yeolsoe','Chìa khóa','열쇠를 잃어버렸어요.','Tôi làm mất chìa khóa.','열 (mở) + 쇠 (kim loại).','[열쐬] · ㅅ căng'],
+['이불','ibul','Chăn','이불을 덮고 자요.','Tôi đắp chăn ngủ.','Đắp: 덮다.','[이불]'],
+['거울','geoul','Gương','거울을 봐요.','Tôi soi gương.','Từ thuần Hàn.','[거울]'],
+['세탁기','setakgi','Máy giặt','세탁기를 돌려요.','Tôi chạy máy giặt.','세탁 (洗濯) + 기 (機).','[세탁끼] · ㄱ → ㄲ'],
+['옷장','otjang','Tủ quần áo','옷장에 옷을 걸어요.','Tôi treo quần áo vào tủ.','옷 (quần áo) + 장 (欌).','[옫짱]']]);
+ADD('weather',[
+['달','dal','Mặt trăng, tháng','달이 밝아요.','Trăng sáng.','달 còn có nghĩa là "tháng".','[달]'],
+['안개','angae','Sương mù','안개가 꼈어요.','Sương mù đã giăng.','끼다 = giăng, bao phủ.','[안개]'],
+['흐리다','heurida','Âm u, nhiều mây','날씨가 흐려요.','Trời âm u.','Trái nghĩa: 맑다.','[흐리다]'],
+['기온','gion','Nhiệt độ không khí','기온이 많이 떨어졌어요.','Nhiệt độ đã giảm nhiều.','기 (氣) + 온 (溫).','[기온]'],
+['장마','jangma','Mùa mưa dài','장마가 시작됐어요.','Mùa mưa đã bắt đầu.','Thường vào tháng 6 đến tháng 7.','[장마]'],
+['단풍','danpung','Lá đổi màu mùa thu','가을에 단풍을 구경해요.','Mùa thu tôi đi ngắm lá đỏ.','단 (丹) + 풍 (楓).','[단풍]'],
+['벚꽃','beotkkot','Hoa anh đào','봄에 벚꽃이 피어요.','Mùa xuân hoa anh đào nở.','벚 (anh đào) + 꽃 (hoa).','[벋꼳]'],
+['일기예보','ilgiyebo','Dự báo thời tiết','일기예보를 확인했어요.','Tôi đã xem dự báo thời tiết.','일기 (日氣) + 예보 (豫報).','[일기예보]']]);
+ADD('school',[
+['초등학교','chodeunghakgyo','Trường tiểu học','딸은 초등학교에 다녀요.','Con gái tôi học tiểu học.','초등 (初等) + 학교.','[초등학꾜]'],
+['중학교','junghakgyo','Trường cấp hai','중학교 때 친구예요.','Là bạn thời cấp hai.','중 (中) + 학교.','[중학꾜]'],
+['고등학교','godeunghakgyo','Trường cấp ba','고등학교를 졸업했어요.','Tôi đã tốt nghiệp cấp ba.','고등 (高等) + 학교.','[고등학꾜]'],
+['유치원','yuchiwon','Trường mẫu giáo','아이가 유치원에 가요.','Đứa trẻ đi mẫu giáo.','유치 (幼稚) + 원 (園).','[유치원]'],
+['교복','gyobok','Đồng phục học sinh','교복을 입고 학교에 가요.','Tôi mặc đồng phục đến trường.','교 (校) + 복 (服).','[교복]'],
+['운동장','undongjang','Sân vận động, sân trường','운동장에서 축구를 해요.','Tôi đá bóng ở sân trường.','운동 (運動) + 장 (場).','[운동장]'],
+['소풍','sopung','Dã ngoại','내일 소풍을 가요.','Ngày mai chúng tôi đi dã ngoại.','Hoạt động quen thuộc của học sinh.','[소풍]'],
+['출석','chulseok','Điểm danh, có mặt','선생님이 출석을 불러요.','Cô giáo gọi điểm danh.','출 (出) + 석 (席).','[출썩] · ㅅ căng']]);
+ADD('number',[
+['몇','myeot','Mấy, bao nhiêu','가족이 몇 명이에요?','Gia đình bạn có mấy người?','Dùng khi hỏi số lượng nhỏ.','[멷]'],
+['한 번','han beon','Một lần','한 번 더 말해 주세요.','Xin nói thêm một lần nữa.','번 là đơn vị đếm số lần.','[한 번]'],
+['이 층','i cheung','Tầng hai','화장실은 이 층에 있어요.','Nhà vệ sinh ở tầng hai.','Tầng dùng số Hán-Hàn.','[이 층]'],
+['세 장','se jang','Ba tờ, ba tấm','표를 세 장 샀어요.','Tôi mua ba vé.','장 đếm giấy, vé.','[세 장]'],
+['한 병','han byeong','Một chai','물 한 병 주세요.','Cho tôi một chai nước.','병 đếm chai.','[한 병]'],
+['두 잔','du jan','Hai ly, hai tách','커피 두 잔 주세요.','Cho tôi hai ly cà phê.','잔 đếm ly, cốc.','[두 잔]'],
+['세 마리','se mari','Ba con (động vật)','고양이가 세 마리 있어요.','Tôi có ba con mèo.','마리 đếm động vật.','[세 마리]'],
+['두 권','du gwon','Hai cuốn','책을 두 권 샀어요.','Tôi mua hai cuốn sách.','권 đếm sách.','[두 꿘] · ㄱ → ㄲ']]);
+ADD('hobby',[
+['탁구','takgu','Bóng bàn','탁구를 칠 수 있어요.','Tôi biết chơi bóng bàn.','Đánh bóng dùng 치다.','[탁꾸] · ㄱ + ㄱ → ㄲ'],
+['배드민턴','baedeuminteon','Cầu lông','배드민턴을 같이 쳐요.','Chúng ta cùng chơi cầu lông.','Mượn từ badminton.','[배드민턴]'],
+['테니스','teniseu','Quần vợt','주말에 테니스를 쳐요.','Cuối tuần tôi chơi tennis.','Mượn từ tennis.','[테니스]'],
+['달리기','dalligi','Chạy bộ','아침에 달리기를 해요.','Buổi sáng tôi chạy bộ.','달리다 = chạy.','[달리기]'],
+['스키','seuki','Trượt tuyết','겨울에 스키를 타요.','Mùa đông tôi đi trượt tuyết.','Mượn từ ski.','[스키]'],
+['캠핑','kaemping','Cắm trại','가족과 캠핑을 갔어요.','Tôi đã đi cắm trại với gia đình.','Mượn từ camping.','[캠핑]'],
+['만화','manhwa','Truyện tranh','만화책을 읽어요.','Tôi đọc truyện tranh.','만화책 = sách truyện tranh.','[만화]'],
+['콘서트','konseoteu','Buổi hòa nhạc','콘서트에 가고 싶어요.','Tôi muốn đi xem hòa nhạc.','Mượn từ concert.','[콘서트]']]);
+ADD('hospital',[
+['치과','chigwa','Nha khoa','치과에 예약했어요.','Tôi đã đặt lịch nha khoa.','치 (齒) + 과 (科).','[치과]'],
+['내과','naegwa','Khoa nội','내과에서 진료를 받았어요.','Tôi đã khám ở khoa nội.','내 (內) + 과 (科).','[내꽈] · ㄱ → ㄲ'],
+['응급실','eunggeupsil','Phòng cấp cứu','응급실로 갔어요.','Tôi đã đến phòng cấp cứu.','응급 (應急) + 실 (室).','[응급씰] · ㅅ căng'],
+['수술','susul','Phẫu thuật','내일 수술을 받아요.','Ngày mai tôi phẫu thuật.','수 (手) + 술 (術).','[수술]'],
+['혈압','hyeorap','Huyết áp','혈압을 재 봤어요.','Tôi đã đo huyết áp.','혈 (血) + 압 (壓).','[혀랍] · ㄹ nối âm'],
+['어지럽다','eojireopda','Chóng mặt','일어나면 어지러워요.','Đứng dậy là tôi chóng mặt.','ㅂ bất quy tắc: 어지러워요.','[어지럽따]'],
+['병문안','byeongmunan','Thăm người bệnh','친구 병문안을 갔어요.','Tôi đã đi thăm bạn đang bệnh.','병 (病) + 문안 (問安).','[병무난]'],
+['건강검진','geongangeomjin','Khám sức khỏe định kỳ','일 년에 한 번 건강검진을 받아요.','Mỗi năm tôi khám sức khỏe một lần.','건강 (健康) + 검진 (檢診).','[건강검진]']]);
+// Bổ sung từ cho các chủ đề TOPIK II (1/2)
+ADD('social',[
+['소통','sotong','Giao tiếp, thông hiểu','가족과 소통이 잘 돼요.','Tôi giao tiếp tốt với gia đình.','소 (疏) + 통 (通).','[소통]'],
+['칭찬','chingchan','Lời khen','선생님께 칭찬을 받았어요.','Tôi được cô giáo khen.','칭 (稱) + 찬 (讚).','[칭찬]'],
+['충고','chunggo','Lời khuyên răn','친구의 충고를 들었어요.','Tôi đã nghe lời khuyên của bạn.','충 (忠) + 고 (告).','[충고]'],
+['비밀','bimil','Bí mật','이건 비밀이에요.','Đây là bí mật.','비 (祕) + 밀 (密).','[비밀]'],
+['우정','ujeong','Tình bạn','우리의 우정은 변하지 않아요.','Tình bạn của chúng ta không thay đổi.','우 (友) + 정 (情).','[우정]'],
+['사랑','sarang','Tình yêu','사랑하는 사람이 생겼어요.','Tôi đã có người mình yêu thương.','Động từ: 사랑하다.','[사랑]'],
+['이별','ibyeol','Chia ly','이별은 슬퍼요.','Chia ly thật buồn.','이 (離) + 별 (別).','[이별]'],
+['매너','maeneo','Cách cư xử, phép lịch sự','그는 매너가 좋아요.','Anh ấy cư xử lịch sự.','Mượn từ tiếng Anh manner.','[매너]']]);
+ADD('work',[
+['직장','jikjang','Nơi làm việc','직장이 집에서 멀어요.','Nơi làm việc xa nhà.','직 (職) + 장 (場).','[직짱] · ㅈ căng'],
+['직원','jigwon','Nhân viên','이 가게 직원은 친절해요.','Nhân viên cửa hàng này thân thiện.','직 (職) + 원 (員).','[지권] · nối âm'],
+['연봉','yeonbong','Lương năm','연봉이 올랐어요.','Lương năm của tôi đã tăng.','연 (年) + 봉 (俸).','[연봉]'],
+['취업','chwieop','Có việc làm, xin việc','졸업 후에 취업했어요.','Sau tốt nghiệp tôi đã có việc làm.','취 (就) + 업 (業).','[취업]'],
+['팀장','timjang','Trưởng nhóm','팀장님이 회의를 시작했어요.','Trưởng nhóm đã bắt đầu cuộc họp.','팀 (team) + 장 (長).','[팀짱] · ㅈ căng'],
+['고객','gogaek','Khách hàng','고객에게 전화했어요.','Tôi đã gọi điện cho khách hàng.','고 (顧) + 객 (客).','[고객]'],
+['프로젝트','peurojekteu','Dự án','새 프로젝트를 시작했어요.','Chúng tôi đã bắt đầu dự án mới.','Mượn từ tiếng Anh project.','[프로젝트]'],
+['협상','hyeopsang','Đàm phán','가격을 협상했어요.','Chúng tôi đã đàm phán về giá.','협 (協) + 상 (商).','[협쌍] · ㅅ căng']]);
+ADD('culture',[
+['문화','munhwa','Văn hóa','한국 문화에 관심이 있어요.','Tôi quan tâm đến văn hóa Hàn Quốc.','문 (文) + 화 (化).','[문화]'],
+['전시회','jeonsihoe','Triển lãm','전시회에 갔어요.','Tôi đã đi xem triển lãm.','전시 (展示) + 회 (會).','[전시회 / 전시훼]'],
+['사찰','sachal','Chùa','산속 사찰에서 하룻밤을 잤어요.','Tôi đã ngủ một đêm ở ngôi chùa trong núi.','사 (寺) + 찰 (刹).','[사찰]'],
+['불교','bulgyo','Phật giáo','한국에는 불교 문화가 남아 있어요.','Ở Hàn Quốc vẫn còn văn hóa Phật giáo.','불 (佛) + 교 (敎).','[불교]'],
+['서예','seoye','Thư pháp','서예를 배웠어요.','Tôi đã học thư pháp.','서 (書) + 예 (藝).','[서예]'],
+['판소리','pansori','Pansori (hát kể truyền thống)','판소리 공연을 봤어요.','Tôi đã xem buổi biểu diễn pansori.','Được UNESCO công nhận là di sản.','[판소리]'],
+['김장','gimjang','Muối kim chi mùa đông','겨울 전에 김장을 해요.','Trước mùa đông chúng tôi muối kim chi.','Sinh hoạt tập thể của cả gia đình.','[김장]'],
+['케이팝','keipap','K-pop','케이팝 노래를 좋아해요.','Tôi thích nhạc K-pop.','Mượn từ tiếng Anh K-pop.','[케이팝]']]);
+ADD('env',[
+['자원','jawon','Tài nguyên','자원을 아껴 써야 해요.','Phải dùng tài nguyên tiết kiệm.','자 (資) + 원 (源).','[자원]'],
+['전기','jeongi','Điện','전기를 아껴요.','Tôi tiết kiệm điện.','전 (電) + 기 (氣).','[전기]'],
+['이산화탄소','isanhwatanso','Khí CO₂','이산화탄소가 늘고 있어요.','Lượng khí CO₂ đang tăng.','이산화 (二酸化) + 탄소 (炭素).','[이산화탄소]'],
+['친환경','chinhwangyeong','Thân thiện môi trường','친환경 제품을 사요.','Tôi mua sản phẩm thân thiện môi trường.','친 (親) + 환경 (環境).','[친환경]'],
+['생태계','saengtaegye','Hệ sinh thái','생태계를 보호해야 해요.','Phải bảo vệ hệ sinh thái.','생태 (生態) + 계 (系).','[생태계 / 생태게]'],
+['강','gang','Sông','한강은 서울을 지나요.','Sông Hàn chảy qua Seoul.','한강 = sông Hàn.','[강]'],
+['산','san','Núi','산이 높아요.','Núi cao.','산 còn có nghĩa là "sống".','[산]'],
+['호수','hosu','Hồ','호수가 아름다워요.','Hồ rất đẹp.','호 (湖) + 수 (水).','[호수]']]);
+ADD('habit',[
+['간식','gansik','Đồ ăn vặt','오후에 간식을 먹어요.','Buổi chiều tôi ăn vặt.','간 (間) + 식 (食).','[간식]'],
+['야식','yasik','Bữa ăn đêm','야식을 먹으면 살이 쪄요.','Ăn đêm thì sẽ tăng cân.','야 (夜) + 식 (食).','[야식]'],
+['다이어트','daieoteu','Ăn kiêng, giảm cân','다이어트를 시작했어요.','Tôi bắt đầu ăn kiêng.','Mượn từ tiếng Anh diet.','[다이어트]'],
+['스트레칭','seuteureching','Giãn cơ','아침에 스트레칭을 해요.','Buổi sáng tôi giãn cơ.','Mượn từ tiếng Anh stretching.','[스트레칭]'],
+['명상','myeongsang','Thiền','매일 십 분 명상해요.','Mỗi ngày tôi thiền mười phút.','명 (冥) + 상 (想).','[명상]'],
+['일기','ilgi','Nhật ký','저녁마다 일기를 써요.','Mỗi tối tôi viết nhật ký.','일 (日) + 기 (記).','[일기]'],
+['영양','yeongyang','Dinh dưỡng','영양을 골고루 먹어요.','Tôi ăn đủ dinh dưỡng.','영 (營) + 양 (養).','[영양]'],
+['금연','geumyeon','Cai thuốc lá','올해는 금연할 거예요.','Năm nay tôi sẽ bỏ thuốc.','금 (禁) + 연 (煙).','[금연]']]);
+ADD('feel',[
+['만족','manjok','Hài lòng','결과에 만족해요.','Tôi hài lòng với kết quả.','만 (滿) + 족 (足).','[만족]'],
+['실망','silmang','Thất vọng','시험 결과에 실망했어요.','Tôi thất vọng về kết quả thi.','실 (失) + 망 (望).','[실망]'],
+['짜증','jjajeung','Bực bội','날씨 때문에 짜증이 나요.','Tôi bực vì thời tiết.','짜증이 나다 = bực mình.','[짜증]'],
+['편안하다','pyeonanhada','Thoải mái, yên ổn','집이 제일 편안해요.','Nhà là nơi thoải mái nhất.','편 (便) + 안 (安).','[편안하다]'],
+['설레다','seollida','Xao xuyến, háo hức','내일 여행이라 설레요.','Mai đi du lịch nên tôi háo hức.','Từ thuần Hàn.','[설레다]'],
+['당황','danghwang','Bối rối, hoảng hốt','갑자기 질문을 받아서 당황했어요.','Bị hỏi bất ngờ nên tôi bối rối.','당 (唐) + 황 (慌).','[당황]'],
+['희망','huimang','Hy vọng','희망을 잃지 마세요.','Đừng đánh mất hy vọng.','희 (希) + 망 (望).','[히망]'],
+['자신감','jasingam','Sự tự tin','자신감이 생겼어요.','Tôi đã có thêm tự tin.','자신 (自信) + 감 (感).','[자신감]']]);
+// Bổ sung từ cho các chủ đề TOPIK II (2/2)
+ADD('travel',[
+['관광객','gwangwanggaek','Du khách','관광객이 많아요.','Có nhiều du khách.','관광 (觀光) + 객 (客).','[관광객]'],
+['명소','myeongso','Danh lam, địa điểm nổi tiếng','서울의 명소를 구경했어요.','Tôi đã tham quan các địa điểm nổi tiếng ở Seoul.','명 (名) + 소 (所).','[명소]'],
+['입국','ipguk','Nhập cảnh','입국 심사를 받았어요.','Tôi đã qua kiểm tra nhập cảnh.','입 (入) + 국 (國).','[입꾹] · ㄱ căng'],
+['출국','chulguk','Xuất cảnh','내일 출국해요.','Ngày mai tôi xuất cảnh.','출 (出) + 국 (國).','[출국]'],
+['환전','hwanjeon','Đổi tiền','공항에서 환전했어요.','Tôi đã đổi tiền ở sân bay.','환 (換) + 전 (錢).','[환전]'],
+['면세점','myeonsejeom','Cửa hàng miễn thuế','면세점에서 화장품을 샀어요.','Tôi đã mua mỹ phẩm ở cửa hàng miễn thuế.','면세 (免稅) + 점 (店).','[면세점]'],
+['탑승','tapseung','Lên máy bay, lên tàu','탑승 시간이 되었어요.','Đã đến giờ lên máy bay.','탑 (搭) + 승 (乘).','[탑씅] · ㅅ căng'],
+['체크인','chekeuin','Làm thủ tục nhận phòng','호텔에서 체크인했어요.','Tôi đã nhận phòng ở khách sạn.','Mượn từ tiếng Anh check-in.','[체크인]']]);
+ADD('economy',[
+['주식','jusik','Cổ phiếu','주식을 샀어요.','Tôi đã mua cổ phiếu.','주 (株) + 식 (式).','[주식]'],
+['부동산','budongsan','Bất động sản','부동산에서 집을 구했어요.','Tôi tìm nhà qua văn phòng bất động sản.','부동 (不動) + 산 (産).','[부동산]'],
+['월세','wolse','Tiền thuê nhà hàng tháng','월세가 너무 비싸요.','Tiền thuê nhà hàng tháng đắt quá.','월 (月) + 세 (貰).','[월쎄] · ㅅ căng'],
+['보험','boheom','Bảo hiểm','건강 보험에 가입했어요.','Tôi đã tham gia bảo hiểm y tế.','보 (保) + 험 (險).','[보험]'],
+['수출','suchul','Xuất khẩu','한국은 반도체를 수출해요.','Hàn Quốc xuất khẩu chip bán dẫn.','수 (輸) + 출 (出).','[수출]'],
+['기업','gieop','Doanh nghiệp','대기업에 취직했어요.','Tôi đã vào làm ở tập đoàn lớn.','기 (企) + 업 (業).','[기업]'],
+['산업','saneop','Công nghiệp, ngành','산업이 빠르게 발전했어요.','Công nghiệp đã phát triển nhanh.','산 (産) + 업 (業).','[사넙] · nối âm'],
+['성장','seongjang','Tăng trưởng','회사가 크게 성장했어요.','Công ty đã tăng trưởng mạnh.','성 (成) + 장 (長).','[성장]']]);
+ADD('edu',[
+['강의','gangui','Bài giảng','오늘 강의가 재미있었어요.','Bài giảng hôm nay thú vị.','강 (講) + 의 (義).','[강의 / 강이]'],
+['학기','hakgi','Học kỳ','이번 학기에 수업이 많아요.','Học kỳ này tôi học nhiều môn.','학 (學) + 기 (期).','[학끼] · ㄱ → ㄲ'],
+['등록금','deungnokgeum','Học phí','등록금이 비싸요.','Học phí đắt.','등록 (登錄) + 금 (金).','[등록끔] · ㄱ → ㄲ'],
+['기숙사','gisuksa','Ký túc xá','기숙사에서 살아요.','Tôi sống ở ký túc xá.','기숙 (寄宿) + 사 (舍).','[기숙싸] · ㅅ căng'],
+['동아리','dongari','Câu lạc bộ','동아리에 가입했어요.','Tôi đã gia nhập câu lạc bộ.','Hoạt động ngoại khóa ở trường.','[동아리]'],
+['복습','bokseup','Ôn bài','수업 후에 복습해요.','Sau giờ học tôi ôn bài.','복 (復) + 습 (習).','[복씁] · ㅅ căng'],
+['예습','yeseup','Học bài trước','내일 수업을 예습했어요.','Tôi đã học bài trước cho giờ ngày mai.','예 (豫) + 습 (習).','[예습]'],
+['암기','amgi','Học thuộc','단어를 암기해요.','Tôi học thuộc từ vựng.','암 (暗) + 기 (記).','[암기]']]);
+ADD('tech',[
+['컴퓨터','keompyuteo','Máy tính','컴퓨터가 고장 났어요.','Máy tính bị hỏng.','Mượn từ tiếng Anh computer.','[컴퓨터]'],
+['노트북','noteubuk','Máy tính xách tay','노트북으로 숙제를 해요.','Tôi làm bài bằng laptop.','Mượn từ tiếng Anh notebook.','[노트북]'],
+['이메일','imeil','Thư điện tử','이메일을 보냈어요.','Tôi đã gửi email.','Mượn từ tiếng Anh e-mail.','[이메일]'],
+['충전','chungjeon','Sạc, nạp','휴대폰을 충전해요.','Tôi sạc điện thoại.','충 (充) + 전 (電).','[충전]'],
+['화면','hwamyeon','Màn hình','화면이 너무 밝아요.','Màn hình sáng quá.','화 (畵) + 면 (面).','[화면]'],
+['로그인','rogeuin','Đăng nhập','계정에 로그인했어요.','Tôi đã đăng nhập tài khoản.','Mượn từ tiếng Anh login.','[로그인]'],
+['다운로드','daunrodeu','Tải xuống','파일을 다운로드했어요.','Tôi đã tải tệp về.','Mượn từ tiếng Anh download.','[다운로드]'],
+['보안','boan','Bảo mật, an ninh','보안이 중요해요.','Bảo mật rất quan trọng.','보 (保) + 안 (安).','[보안]']]);
+ADD('issue',[
+['시민','simin','Công dân, người dân','시민들이 모였어요.','Người dân đã tụ họp.','시 (市) + 민 (民).','[시민]'],
+['권리','gwolli','Quyền lợi','모든 사람은 권리가 있어요.','Mọi người đều có quyền lợi.','권 (權) + 리 (利).','[궐리] · ㄴ + ㄹ → ㄹㄹ'],
+['의무','uimu','Nghĩa vụ','세금을 내는 것은 의무예요.','Nộp thuế là nghĩa vụ.','의 (義) + 무 (務).','[의무 / 이무]'],
+['자유','jayu','Tự do','표현의 자유가 중요해요.','Tự do ngôn luận rất quan trọng.','자 (自) + 유 (由).','[자유]'],
+['정책','jeongchaek','Chính sách','새 정책이 발표됐어요.','Chính sách mới đã được công bố.','정 (政) + 책 (策).','[정책]'],
+['제도','jedo','Chế độ, thể chế','제도를 바꿔야 해요.','Phải thay đổi chế độ.','제 (制) + 도 (度).','[제도]'],
+['인권','ingwon','Nhân quyền','인권을 존중해야 해요.','Phải tôn trọng nhân quyền.','인 (人) + 권 (權).','[인꿘] · ㄱ → ㄲ'],
+['다문화','damunhwa','Đa văn hóa','다문화 가정이 늘고 있어요.','Gia đình đa văn hóa đang tăng.','다 (多) + 문화 (文化).','[다문화]']]);
+// Chủ đề mới: Nghề nghiệp (TOPIK I)
+EXTRA.push({id:'job',lv:1,ko:'직',ko2:'직업',vi:'Nghề nghiệp',w:[
+['경찰','gyeongchal','Cảnh sát','경찰이 길을 안내해 줬어요.','Cảnh sát đã chỉ đường cho tôi.','경 (警) + 찰 (察).','[경찰]'],
+['소방관','sobanggwan','Lính cứu hỏa','소방관이 불을 껐어요.','Lính cứu hỏa đã dập lửa.','소방 (消防) + 관 (官).','[소방관]'],
+['군인','gunin','Quân nhân, bộ đội','형은 군인이에요.','Anh trai tôi là quân nhân.','군 (軍) + 인 (人).','[구닌] · nối âm'],
+['변호사','byeonhosa','Luật sư','변호사를 만나서 상담했어요.','Tôi đã gặp luật sư để tư vấn.','변호 (辯護) + 사 (士).','[변호사]'],
+['기자','gija','Phóng viên, nhà báo','기자가 질문했어요.','Phóng viên đã đặt câu hỏi.','기 (記) + 자 (者).','[기자]'],
+['배우','baeu','Diễn viên','저는 그 배우를 좋아해요.','Tôi thích diễn viên đó.','배 (俳) + 우 (優).','[배우]'],
+['화가','hwaga','Họa sĩ','삼촌은 화가예요.','Chú tôi là họa sĩ.','화 (畵) + 가 (家).','[화가]'],
+['작가','jakga','Nhà văn, tác giả','좋아하는 작가가 있어요.','Tôi có nhà văn yêu thích.','작 (作) + 가 (家).','[작까] · ㄱ + ㄱ → ㄲ'],
+['과학자','gwahakja','Nhà khoa học','과학자가 되고 싶어요.','Tôi muốn trở thành nhà khoa học.','과학 (科學) + 자 (者).','[과학짜] · ㅈ căng'],
+['공무원','gongmuwon','Công chức, viên chức','어머니는 공무원이세요.','Mẹ tôi là công chức.','공무 (公務) + 원 (員).','[공무원]'],
+['은행원','eunhaengwon','Nhân viên ngân hàng','은행원이 친절하게 설명했어요.','Nhân viên ngân hàng đã giải thích tận tình.','은행 (銀行) + 원 (員).','[은행원]'],
+['점원','jeomwon','Nhân viên bán hàng','점원에게 물어보세요.','Hãy hỏi nhân viên bán hàng.','점 (店) + 원 (員).','[점원]'],
+['농부','nongbu','Nông dân','농부가 쌀을 키워요.','Nông dân trồng lúa.','농 (農) + 부 (夫).','[농부]'],
+['미용사','miyongsa','Thợ làm tóc','미용사가 머리를 잘라 줬어요.','Thợ làm tóc đã cắt tóc cho tôi.','미용 (美容) + 사 (師).','[미용사]'],
+['약사','yaksa','Dược sĩ','약사에게 약을 받았어요.','Tôi nhận thuốc từ dược sĩ.','약 (藥) + 사 (師).','[약싸] · ㄱ + ㅅ → ㅆ'],
+['교수','gyosu','Giáo sư, giảng viên đại học','교수님이 강의하세요.','Giáo sư đang giảng bài.','교 (敎) + 수 (授).','[교수]'],
+['엔지니어','enjinieo','Kỹ sư','아버지는 엔지니어예요.','Bố tôi là kỹ sư.','Mượn từ tiếng Anh engineer.','[엔지니어]'],
+['프로그래머','peurogeuraemeo','Lập trình viên','저는 프로그래머로 일해요.','Tôi làm lập trình viên.','Mượn từ tiếng Anh programmer.','[프로그래머]'],
+['디자이너','dijaineo','Nhà thiết kế','디자이너가 옷을 만들어요.','Nhà thiết kế làm quần áo.','Mượn từ tiếng Anh designer.','[디자이너]'],
+['통역사','tongyeoksa','Phiên dịch viên','통역사가 도와줬어요.','Phiên dịch viên đã giúp tôi.','통역 (通譯) + 사 (士).','[통역싸] · ㅅ căng'],
+['승무원','seungmuwon','Tiếp viên hàng không','승무원이 물을 줬어요.','Tiếp viên đã đưa nước cho tôi.','승 (乘) + 무원 (務員).','[승무원]'],
+['조종사','jojongsa','Phi công','조종사가 방송했어요.','Phi công đã thông báo.','조종 (操縱) + 사 (士).','[조종사]'],
+['운동선수','undongseonsu','Vận động viên','운동선수가 되고 싶어요.','Tôi muốn trở thành vận động viên.','운동 (運動) + 선수 (選手).','[운동선수]'],
+['사업가','saeopga','Doanh nhân','그는 성공한 사업가예요.','Ông ấy là doanh nhân thành đạt.','사업 (事業) + 가 (家).','[사업까] · ㄱ → ㄲ']]});
+// Word = [hangul, romanization, nghĩa, ví dụ, dịch ví dụ, gợi ý Hán-Hàn/ghi nhớ, phát âm thực tế + quy tắc]
+const TOPICS=[
+{id:'greet',lv:1,ko:'인',ko2:'인사',vi:'Chào hỏi',w:[
+['안녕하세요','annyeonghaseyo','Xin chào (lịch sự)','선생님, 안녕하세요?','Chào thầy/cô ạ.','안녕 (安寧) = bình an; 하세요 là đuôi lịch sự.','[안녕하세요] · đọc liền, ㅎ nhẹ'],
+['감사합니다','gamsahamnida','Cảm ơn (trang trọng)','도와줘서 감사합니다.','Cảm ơn vì đã giúp tôi.','감사 (感謝) = cảm tạ.','[감사함니다] · ㅂ + ㄴ → ㅁ'],
+['죄송합니다','joesonghamnida','Xin lỗi (trang trọng)','늦어서 죄송합니다.','Xin lỗi vì tôi đến muộn.','죄송 (罪悚) = áy náy vì lỗi của mình.','[죄송함니다] · ㅂ + ㄴ → ㅁ'],
+['안녕히 가세요','annyeonghi gaseyo','Tạm biệt (người ở lại nói)','내일 또 봐요. 안녕히 가세요.','Mai gặp lại nhé. Bạn đi cẩn thận.','Người đi nói 안녕히 계세요.','[안녕이 가세요] · ㅎ nhẹ giữa hai nguyên âm'],
+['만나서 반갑습니다','mannaseo bangapseumnida','Rất vui được gặp bạn','처음 뵙겠습니다. 만나서 반갑습니다.','Lần đầu gặp mặt. Rất vui được gặp bạn.','반갑다 = vui khi gặp.','[만나서 반갑씀니다] · ㅅ căng thành ㅆ, ㅂ + ㄴ → ㅁ'],
+['네 / 아니요','ne / aniyo','Vâng / Không','커피 드실래요? 네, 좋아요.','Bạn uống cà phê chứ? Vâng, được ạ.','Trả lời câu hỏi lịch sự.','[네] [아니요] · 아니요 đọc liền ba âm tiết']]},
+{id:'intro',lv:1,ko:'소',ko2:'자기소개',vi:'Giới thiệu bản thân',w:[
+['이름','ireum','Tên','제 이름은 민수입니다.','Tên tôi là Minsu.','Kính ngữ: 성함.','[이름] · 이름은 → [이르믄] nối âm'],
+['학생','haksaeng','Học sinh, sinh viên','저는 대학생입니다.','Tôi là sinh viên đại học.','학 (學) học + 생 (生) sinh.','[학쌩] · ㄱ + ㅅ → ㅆ'],
+['베트남 사람','beteunam saram','Người Việt Nam','저는 베트남 사람이에요.','Tôi là người Việt Nam.','Tên nước + 사람 = người nước đó.','[베트남 사람]'],
+['나이','nai','Tuổi','나이가 어떻게 되세요?','Bạn bao nhiêu tuổi ạ?','Kính ngữ: 연세 (年歲).','[나이]'],
+['직업','jigeop','Nghề nghiệp','직업이 뭐예요?','Nghề nghiệp của bạn là gì?','직 (職) + 업 (業).','[지겁] · 직업이 → [지거비] nối âm'],
+['취미','chwimi','Sở thích','제 취미는 음악 듣기예요.','Sở thích của tôi là nghe nhạc.','취미 (趣味) = hứng thú.','[취미]']]},
+{id:'family',lv:1,ko:'가',ko2:'가족',vi:'Gia đình',w:[
+['가족','gajok','Gia đình','우리 가족은 네 명이에요.','Gia đình tôi có bốn người.','가 (家) + 족 (族).','[가족]'],
+['어머니','eomeoni','Mẹ','어머니는 요리를 잘하세요.','Mẹ tôi nấu ăn giỏi.','Thân mật: 엄마.','[어머니]'],
+['아버지','abeoji','Bố','아버지는 회사에 다니세요.','Bố tôi đi làm ở công ty.','Thân mật: 아빠.','[아버지]'],
+['오빠','oppa','Anh trai (em gái gọi)','오빠는 대학교에 다녀요.','Anh trai tôi học đại học.','Nam gọi anh trai là 형.','[오빠] · ㅃ là âm căng'],
+['동생','dongsaeng','Em (trai hoặc gái)','제 동생은 열 살이에요.','Em tôi mười tuổi.','동 (同) + 생 (生).','[동생]'],
+['할머니','halmeoni','Bà','할머니 댁에 갔어요.','Tôi đã đến nhà bà.','Ông là 할아버지.','[할머니]']]},
+{id:'time',lv:1,ko:'시',ko2:'시간',vi:'Thời gian',w:[
+['오늘','oneul','Hôm nay','오늘은 월요일이에요.','Hôm nay là thứ Hai.','Hôm qua 어제, ngày mai 내일.','[오늘] · 오늘은 → [오느른] nối âm'],
+['내일','naeil','Ngày mai','내일 학교에 가요.','Ngày mai tôi đến trường.','내일 (來日) = ngày sắp đến.','[내일]'],
+['시간','sigan','Thời gian, giờ','지금 시간이 있어요?','Bây giờ bạn có thời gian không?','시 (時) + 간 (間).','[시간]'],
+['아침','achim','Buổi sáng, bữa sáng','아침에 일찍 일어나요.','Tôi dậy sớm vào buổi sáng.','Trưa 점심, tối 저녁.','[아침] · 아침이 → [아치미] nối âm'],
+['주말','jumal','Cuối tuần','주말에 뭐 해요?','Cuối tuần bạn làm gì?','주 (週) + 말 (末).','[주말]'],
+['몇 시','myeot si','Mấy giờ','지금 몇 시예요?','Bây giờ là mấy giờ?','Giờ dùng số thuần Hàn: 한 시, 두 시.','[멷씨] · ㅊ → ㄷ, ㅅ căng']]},
+{id:'shop',lv:1,ko:'쇼',ko2:'쇼핑',vi:'Mua sắm',w:[
+['얼마예요?','eolmayeyo','Bao nhiêu tiền?','이거 얼마예요?','Cái này bao nhiêu tiền?','Đơn vị tiền Hàn là 원.','[얼마예요]'],
+['싸다','ssada','Rẻ','이 가방은 싸요.','Cái túi này rẻ.','Trái nghĩa: 비싸다.','[싸다] · ㅆ là âm căng'],
+['비싸다','bissada','Đắt','너무 비싸요.','Đắt quá.','너무 = quá.','[비싸다]'],
+['깎아 주세요','kkakka juseyo','Giảm giá giúp tôi','조금 깎아 주세요.','Giảm giá cho tôi một chút.','깎다 = gọt bớt.','[까까 주세요] · 깎아 nối âm'],
+['카드','kadeu','Thẻ','카드로 계산할게요.','Tôi thanh toán bằng thẻ.','Mượn từ tiếng Anh card.','[카드]'],
+['영수증','yeongsujeung','Hóa đơn','영수증 주세요.','Cho tôi hóa đơn.','영수 (領收) + 증 (證).','[영수증]']]},
+{id:'food',lv:1,ko:'밥',ko2:'음식',vi:'Ẩm thực',w:[
+['김치','gimchi','Kim chi','김치가 조금 매워요.','Kim chi hơi cay.','Món ăn kèm gần như bữa nào cũng có.','[김치]'],
+['밥','bap','Cơm, bữa ăn','밥 먹었어요?','Bạn ăn cơm chưa?','Cũng là câu hỏi thăm thân mật.','[밥] · 밥을 → [바블] nối âm'],
+['물','mul','Nước','물 좀 주세요.','Cho tôi xin ít nước.','좀 làm lời nhờ nhẹ nhàng hơn.','[물]'],
+['맛있다','masitda','Ngon','이 음식은 정말 맛있어요.','Món này thật sự ngon.','맛 (vị) + 있다 (có).','[마싣따] · ㅅ patchim, ㄷ căng'],
+['맵다','maepda','Cay','이 라면은 너무 매워요.','Mì này cay quá.','ㅂ biến đổi: 맵다 → 매워요.','[맵따] · ㄷ căng sau ㅂ'],
+['메뉴','menyu','Thực đơn','메뉴 좀 보여 주세요.','Cho tôi xem thực đơn.','Mượn từ tiếng Anh menu.','[메뉴]']]},
+{id:'move',lv:1,ko:'차',ko2:'교통',vi:'Phương tiện đi lại',w:[
+['버스','beoseu','Xe buýt','버스를 타요.','Tôi đi xe buýt.','타다 = đi, cưỡi (phương tiện).','[버스]'],
+['지하철','jihacheol','Tàu điện ngầm','지하철역이 어디예요?','Ga tàu điện ngầm ở đâu?','지하 (地下) + 철 (鐵).','[지하철]'],
+['택시','taeksi','Taxi','택시를 불러 주세요.','Hãy gọi taxi giúp tôi.','Mượn từ tiếng Anh taxi.','[택씨] · ㄱ + ㅅ → ㅆ'],
+['어디','eodi','Ở đâu','화장실이 어디예요?','Nhà vệ sinh ở đâu?','Dùng khi hỏi đường.','[어디]'],
+['길','gil','Con đường','길을 잃었어요.','Tôi bị lạc đường.','잃다 = đánh mất.','[길] · 길을 → [기를] nối âm'],
+['환승','hwanseung','Chuyển tuyến','시청역에서 환승하세요.','Hãy chuyển tuyến ở ga Sicheong.','환 (換) + 승 (乘).','[환승]']]},
+{id:'social',lv:2,ko:'사',ko2:'사회생활',vi:'Đời sống xã hội',w:[
+['이웃','iut','Hàng xóm','이웃과 인사를 나눴어요.','Tôi đã chào hỏi hàng xóm.','Từ thuần Hàn.','[이욷] · 이웃이 → [이우시] nối âm'],
+['모임','moim','Buổi họp mặt','동호회 모임에 참석했어요.','Tôi tham dự buổi họp câu lạc bộ.','모이다 = tụ họp.','[모임]'],
+['예의','yeui','Lễ phép, phép lịch sự','어른께 예의를 지켜야 해요.','Phải giữ phép lịch sự với người lớn.','예 (禮) + 의 (儀).','[예의 / 예이] · 의 ở cuối từ có thể đọc [이]'],
+['관계','gwangye','Mối quan hệ','친구와 좋은 관계를 유지해요.','Tôi giữ mối quan hệ tốt với bạn.','관 (關) + 계 (係).','[관계 / 관게] · 계 có thể đọc [게]'],
+['약속','yaksok','Cuộc hẹn, lời hứa','친구와 약속을 잡았어요.','Tôi đã hẹn với bạn.','약 (約) + 속 (束).','[약쏙] · ㄱ + ㅅ → ㅆ'],
+['배려','baeryeo','Sự quan tâm, chu đáo','그는 항상 남을 배려해요.','Anh ấy luôn quan tâm đến người khác.','배 (配) + 려 (慮).','[배려]']]},
+{id:'work',lv:2,ko:'일',ko2:'직장',vi:'Công việc',w:[
+['회사원','hoesawon','Nhân viên công ty','저는 회사원으로 일해요.','Tôi làm nhân viên công ty.','회사 (會社) + 원 (員).','[회사원]'],
+['회의','hoeui','Cuộc họp','오후에 중요한 회의가 있어요.','Chiều nay có cuộc họp quan trọng.','회 (會) + 의 (議).','[회의 / 훼이]'],
+['출근','chulgeun','Đi làm','아홉 시까지 출근해야 해요.','Phải đi làm trước chín giờ.','Đối nghĩa: 퇴근 (tan làm).','[출근]'],
+['월급','wolgeup','Lương tháng','월급날이 기다려져요.','Tôi mong đến ngày lĩnh lương.','월 (月) + 급 (給).','[월급]'],
+['승진','seungjin','Thăng chức','올해 과장으로 승진했어요.','Năm nay tôi được thăng lên trưởng phòng.','승 (昇) + 진 (進).','[승진]'],
+['야근','yageun','Làm thêm ban đêm','요즘 야근이 너무 많아요.','Dạo này làm đêm nhiều quá.','야 (夜) + 근 (勤).','[야근]']]},
+{id:'culture',lv:2,ko:'문',ko2:'문화',vi:'Văn hóa',w:[
+['전통','jeontong','Truyền thống','한국의 전통 문화를 배워요.','Tôi học văn hóa truyền thống Hàn Quốc.','전 (傳) + 통 (統).','[전통]'],
+['명절','myeongjeol','Dịp lễ lớn','추석은 한국의 큰 명절이에요.','Trung thu là lễ lớn của Hàn Quốc.','Tết âm lịch 설날, Trung thu 추석.','[명절]'],
+['한복','hanbok','Hanbok, trang phục truyền thống','명절에 한복을 입어요.','Dịp lễ tôi mặc hanbok.','한 (韓) + 복 (服).','[한복]'],
+['축제','chukje','Lễ hội','지역 축제에 구경 갔어요.','Tôi đi xem lễ hội địa phương.','축 (祝) + 제 (祭).','[축쩨] · ㄱ + ㅈ → ㅉ'],
+['예술','yesul','Nghệ thuật','예술 작품을 감상해요.','Tôi thưởng thức tác phẩm nghệ thuật.','예 (藝) + 술 (術).','[예술]'],
+['풍습','pungseup','Phong tục','나라마다 풍습이 달라요.','Mỗi nước có phong tục khác nhau.','풍 (風) + 습 (習).','[풍습]']]},
+{id:'env',lv:2,ko:'환',ko2:'환경',vi:'Môi trường',w:[
+['환경','hwangyeong','Môi trường','환경을 보호해야 해요.','Chúng ta phải bảo vệ môi trường.','환 (環) + 경 (境).','[환경]'],
+['쓰레기','sseuregi','Rác','쓰레기를 분리해서 버려요.','Tôi phân loại rồi vứt rác.','분리 (分離) = phân loại.','[쓰레기]'],
+['오염','oyeom','Ô nhiễm','대기 오염이 심각해요.','Ô nhiễm không khí rất nghiêm trọng.','오 (汚) + 염 (染).','[오염]'],
+['재활용','jaehwaryong','Tái chế','병은 재활용해야 해요.','Chai lọ phải được tái chế.','재 (再) + 활용 (活用).','[재화룡] · ㄹ nối sang ㅇ'],
+['기후','gihu','Khí hậu','기후 변화가 걱정돼요.','Tôi lo lắng về biến đổi khí hậu.','기 (氣) + 후 (候).','[기후]'],
+['절약','jeoryak','Tiết kiệm','전기를 절약합시다.','Hãy tiết kiệm điện.','절 (節) + 약 (約).','[저략] · ㄹ nối âm']]},
+{id:'habit',lv:2,ko:'습',ko2:'생활 습관',vi:'Thói quen sinh hoạt',w:[
+['습관','seupgwan','Thói quen','좋은 습관을 만들고 싶어요.','Tôi muốn tạo thói quen tốt.','습 (習) + 관 (慣).','[습꽌] · ㄱ căng sau ㅂ'],
+['규칙적','gyuchikjeok','Đều đặn, có quy tắc','규칙적으로 운동해요.','Tôi tập thể dục đều đặn.','규칙 (規則) + 적 (的).','[규칙쩍] · ㅈ căng'],
+['일찍','iljjik','Sớm','일찍 자고 일찍 일어나요.','Ngủ sớm dậy sớm.','Trái nghĩa: 늦게 (muộn).','[일찍]'],
+['운동','undong','Tập thể dục','매일 아침 운동을 해요.','Mỗi sáng tôi đều tập thể dục.','운 (運) + 동 (動).','[운동]'],
+['건강','geongang','Sức khỏe','건강을 위해 많이 걸어요.','Tôi đi bộ nhiều vì sức khỏe.','건 (健) + 강 (康).','[건강]'],
+['생활','saenghwal','Sinh hoạt, cuộc sống','규칙적인 생활이 중요해요.','Sinh hoạt đều đặn rất quan trọng.','생 (生) + 활 (活).','[생활]']]},
+{id:'feel',lv:2,ko:'맘',ko2:'감정·의견',vi:'Cảm xúc và quan điểm',w:[
+['기쁘다','gippeuda','Vui mừng','합격 소식을 듣고 기뻤어요.','Nghe tin đậu, tôi rất vui.','기쁘다 → 기뻐요.','[기쁘다] · ㅃ là âm căng'],
+['걱정','geokjeong','Lo lắng','시험 때문에 걱정이 돼요.','Tôi lo lắng vì kỳ thi.','걱정되다 = bị lo, 걱정하다 = lo.','[걱쩡] · ㄱ + ㅈ → ㅉ'],
+['외롭다','oeropda','Cô đơn','혼자 있으면 외로워요.','Ở một mình tôi thấy cô đơn.','ㅂ biến đổi: 외롭다 → 외로워요.','[외롭따] · ㄷ căng sau ㅂ'],
+['생각','saenggak','Suy nghĩ, ý kiến','제 생각에는 좋은 계획이에요.','Theo tôi đây là kế hoạch tốt.','제 생각에는 mở đầu câu nêu quan điểm.','[생각]'],
+['동의하다','dongui-hada','Đồng ý','그 의견에 동의합니다.','Tôi đồng ý với ý kiến đó.','동 (同) + 의 (意).','[동의하다 / 동이하다]'],
+['반대','bandae','Phản đối','저는 그 계획에 반대해요.','Tôi phản đối kế hoạch đó.','반 (反) + 대 (對).','[반대]']]}
+];
+const WORDS=[];
+if(typeof EXTRA!=='undefined')EXTRA.forEach(t=>TOPICS.push(t));
+TOPICS.sort((a,b)=>a.lv-b.lv);
+TOPICS.forEach(t=>t.w=t.w.concat(MORE[t.id]||[]).map((a,i)=>{const o={id:t.id+i,t:t.id,ko:a[0],rm:a[1],vi:a[2],ex:a[3],exv:a[4],tip:a[5],pr:a[6]};WORDS.push(o);return o}));
+const WBY=Object.fromEntries(WORDS.map(w=>[w.id,w]));
+const TBY=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+/* ---------- hình minh họa (emoji) cho từ vựng ---------- */
+const EMO={
+// ăn uống
+'김치':'🥬','밥':'🍚','물':'💧','커피':'☕','고기':'🥩','과일':'🍎','맥주':'🍺','식당':'🍽️','국':'🍲','라면':'🍜','불고기':'🥩','비빔밥':'🥗','떡볶이':'🌶️','냉면':'🍜','우유':'🥛','차':'🍵','주스':'🧃','요리':'🍳','삼겹살':'🥓','김밥':'🍙','만두':'🥟','김치찌개':'🍲','삼계탕':'🍗','빵':'🍞','달걀':'🥚','아이스크림':'🍦','메뉴':'📋',
+// di chuyển
+'버스':'🚌','지하철':'🚇','택시':'🚕','기차':'🚆','비행기':'✈️','공항':'🛫','역':'🚉','표':'🎫','신호등':'🚦','횡단보도':'🚸','주차장':'🅿️','자동차':'🚗','오토바이':'🏍️','도로':'🛣️','교통카드':'💳','걸어서':'🚶',
+// rau củ quả
+'사과':'🍎','바나나':'🍌','딸기':'🍓','포도':'🍇','수박':'🍉','귤':'🍊','배':'🍐','복숭아':'🍑','망고':'🥭','토마토':'🍅','감자':'🥔','양파':'🧅','당근':'🥕','오이':'🥒','마늘':'🧄','고추':'🌶️','오렌지':'🍊','참외':'🍈','배추':'🥬','호박':'🎃','버섯':'🍄','옥수수':'🌽','고구마':'🍠',
+// động vật
+'개':'🐕','고양이':'🐈','새':'🐦','물고기':'🐟','토끼':'🐰','말':'🐴','소':'🐄','돼지':'🐖','닭':'🐔','호랑이':'🐯','사자':'🦁','코끼리':'🐘','원숭이':'🐒','곰':'🐻','쥐':'🐭','나비':'🦋','강아지':'🐶','오리':'🦆','거북이':'🐢','뱀':'🐍','개구리':'🐸','고래':'🐋','펭귄':'🐧','모기':'🦟',
+// cơ thể
+'얼굴':'🙂','눈':'👁️','코':'👃','입':'👄','귀':'👂','팔':'💪','손':'✋','손가락':'👆','다리':'🦵','발':'🦶','혀':'👅','뼈':'🦴','심장':'❤️','머리카락':'💇','입술':'💋',
+// màu sắc, quần áo
+'빨간색':'🔴','파란색':'🔵','노란색':'🟡','초록색':'🟢','하얀색':'⚪','검은색':'⚫','분홍색':'🌸','회색':'🌫️','보라색':'🟣','갈색':'🟤','옷':'👕','바지':'👖','치마':'👗','셔츠':'👔','모자':'🧢','양말':'🧦','안경':'👓','시계':'⌚','청바지':'👖','원피스':'👗','목도리':'🧣','장갑':'🧤','운동화':'👟','반지':'💍',
+// nhà cửa
+'집':'🏠','방':'🚪','거실':'🛋️','부엌':'🍳','화장실':'🚻','문':'🚪','창문':'🪟','침대':'🛏️','의자':'🪑','책상':'🗄️','소파':'🛋️','냉장고':'🧊','텔레비전':'📺','에어컨':'❄️','아파트':'🏢','계단':'🪜','마당':'🌳','열쇠':'🔑','이불':'🛌','거울':'🪞','세탁기':'🧺',
+// thời tiết
+'봄':'🌸','여름':'☀️','가을':'🍂','겨울':'⛄','비':'🌧️','바람':'💨','구름':'☁️','하늘':'🌤️','해':'🌞','별':'⭐','우산':'☂️','달':'🌙','안개':'🌁','흐리다':'☁️','맑다':'☀️','단풍':'🍁','벚꽃':'🌸','장마':'☔','덥다':'🥵','춥다':'🥶',
+// trường học
+'학교':'🏫','수업':'📖','숙제':'📝','시험':'📝','책':'📕','공책':'📓','연필':'✏️','볼펜':'🖊️','도서관':'📚','교과서':'📘','점수':'💯','졸업':'🎓','운동장':'🏟️','소풍':'🧺','유치원':'🧸',
+// sở thích
+'음악':'🎵','춤':'💃','그림':'🎨','사진':'📷','여행':'🧳','게임':'🎮','축구':'⚽','야구':'⚾','농구':'🏀','수영':'🏊','등산':'🥾','자전거':'🚲','낚시':'🎣','노래방':'🎤','쇼핑':'🛍️','악기':'🎸','탁구':'🏓','배드민턴':'🏸','테니스':'🎾','달리기':'🏃','스키':'⛷️','캠핑':'⛺','만화':'📚','콘서트':'🎶',
+// bệnh viện
+'병원':'🏥','약국':'💊','약':'💊','감기':'🤧','열':'🌡️','기침':'😷','두통':'🤕','주사':'💉','치과':'🦷','응급실':'🚑','혈압':'🩺','건강검진':'🩺','다치다':'🩹','아프다':'🤒',
+// nghề nghiệp
+'경찰':'👮','소방관':'🧑‍🚒','군인':'🪖','변호사':'⚖️','기자':'🎤','배우':'🎭','화가':'🎨','작가':'✍️','과학자':'🔬','공무원':'🏛️','은행원':'🏦','점원':'🛒','농부':'🧑‍🌾','미용사':'💇','약사':'💊','교수':'🎓','엔지니어':'🛠️','프로그래머':'💻','디자이너':'📐','통역사':'🗣️','승무원':'✈️','조종사':'👨‍✈️','운동선수':'🏅','사업가':'💼','의사':'🧑‍⚕️','간호사':'👩‍⚕️','가수':'🎤','요리사':'🧑‍🍳','운전사':'🚖','선생님':'🧑‍🏫','학생':'🧑‍🎓',
+// gia đình
+'할머니':'👵','할아버지':'👴','아기':'👶','아이':'🧒','아버지':'👨','어머니':'👩','아들':'👦','딸':'👧','결혼':'💒','외할머니':'👵','부부':'👫','쌍둥이':'👯',
+// công nghệ
+'스마트폰':'📱','컴퓨터':'🖥️','노트북':'💻','이메일':'📧','충전':'🔋','인터넷':'🌐','뉴스':'📰','신문':'📰','앱':'📲','인공지능':'🤖','검색':'🔍','영상':'🎬','방송':'📡','광고':'📢','로그인':'🔐','보안':'🔒',
+// du lịch, kinh tế
+'여권':'🛂','짐':'🧳','지도':'🗺️','호텔':'🏨','기념품':'🎁','환전':'💱','체크인':'🛎️','은행':'🏦','통장':'📒','저축':'🐷','주식':'📈','세금':'🧾','보험':'🛡️','부동산':'🏘️','수출':'🚢',
+// văn hóa
+'한복':'👘','설날':'🧧','추석':'🌕','태권도':'🥋','박물관':'🏛️','영화':'🎬','도자기':'🏺','한옥':'🏯','궁궐':'🏯','케이팝':'🎤','드라마':'📺','노래':'🎵','서예':'🖌️','사찰':'🛕','한식':'🍱','김장':'🥬','한글':'🔤',
+// môi trường
+'쓰레기':'🗑️','재활용':'♻️','분리수거':'♻️','지구':'🌍','바다':'🌊','숲':'🌲','산':'⛰️','강':'🏞️','호수':'🏞️','태풍':'🌀','홍수':'🌊','전기':'⚡','에너지':'⚡','식물':'🌱','동물':'🐾','공기':'💨',
+// mua sắm, thời gian, giới thiệu, chào hỏi
+'카드':'💳','영수증':'🧾','가게':'🏪','시장':'🛒','편의점':'🏪','백화점':'🏬','마트':'🛒','현금':'💵','신발':'👟','가방':'👜','선물':'🎁','배달':'🛵','세일':'🏷️','할인':'🏷️',
+'아침':'🌅','저녁':'🌆','점심':'🍱','밤':'🌙','새벽':'🌄','시간':'⏰','요일':'📅','방학':'🏖️',
+'한국어':'🇰🇷','영어':'🇬🇧','생일':'🎂','대학교':'🏛️','친구':'🤝','베트남 사람':'🇻🇳',
+'안녕하세요':'👋','안녕':'👋','감사합니다':'🙏','고맙습니다':'🙏','죄송합니다':'🙇','미안해요':'🙇','축하합니다':'🎉','잘 자요':'😴','환영합니다':'🎊','힘내세요':'💪'
+};
+/* emoji dự phòng theo chủ đề (hiện mờ khi từ không có hình riêng) */
+const TEM={greet:'👋',intro:'🙋',family:'👪',time:'⏰',shop:'🛍️',food:'🍽️',move:'🚌',fruit:'🍎',animal:'🐾',body:'🧍',color:'🎨',house:'🏠',weather:'⛅',school:'🎒',number:'🔢',hobby:'🎮',hospital:'🏥',job:'💼',social:'💬',work:'🏢',culture:'🎎',env:'🌿',habit:'🌱',feel:'😊',travel:'🧳',economy:'💰',edu:'🎓',tech:'📱',issue:'📰'};
+WORDS.forEach(w=>{w.em=EMO[w.ko]||''});
+/* ---------- state ---------- */
+const KEY='so-tay-han-ngu-v1';
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const todayIso=()=>iso(Date.now());
+const daysAgo=n=>iso(Date.now()-n*864e5);
+function seed(){
+  const s={lv:1,topic:'greet',idx:0,rom:true,hint:false,demo:true,seen:{},rate:{},days:[daysAgo(3),daysAgo(2),daysAgo(1)],today:{d:todayIso(),cards:0,writes:0,reviews:0},rvTopic:'due',stamped:{}};
+  TBY.greet.w.forEach(w=>s.seen[w.id]=1);TBY.intro.w.slice(0,3).forEach(w=>s.seen[w.id]=1);
+  [['greet0',2],['greet1',2],['greet2',1],['greet3',0],['greet4',1],['greet5',2],['intro0',1],['intro1',0]].forEach(([k,v])=>s.rate[k]=v);
+  s.stamped.greet=1;return s;
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!S.seen)S=seed();
+srsMigrate();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- spaced repetition (Leitner boxes): each word has its own review date ---------- */
+const SRS_IV=[10*60e3,864e5,3*864e5,7*864e5,14*864e5,30*864e5];
+function srsMigrate(){
+  if(S.srs)return;S.srs={};const now=Date.now();
+  Object.keys(S.seen).forEach(id=>{if(!WBY[id])return;const g=S.rate[id];
+    S.srs[id]=g===undefined?{box:1,due:now+864e5,n:1}:g===2?{box:2,due:now+3*864e5,n:1}:g===1?{box:1,due:now-36e5,n:1}:{box:0,due:now-36e5,n:1}});
+  save();
+}
+function srsTouch(w){S.srs=S.srs||{};if(!S.srs[w.id])S.srs[w.id]={box:0,due:Date.now()+SRS_IV[0],n:0}}
+function srsGrade(w,g){
+  S.srs=S.srs||{};const c=S.srs[w.id]||{box:0,due:0,n:0};
+  const box=g===0?0:g===1?(c.n?c.box:0):Math.min(5,c.n?c.box+1:1);
+  const due=Date.now()+SRS_IV[box];S.srs[w.id]={box,due,n:c.n+1};S.rate[w.id]=g;S.seen[w.id]=1;save();return due;
+}
+const dueList=()=>{const now=Date.now();return WORDS.filter(w=>S.srs&&S.srs[w.id]&&S.srs[w.id].due<=now).sort((a,b)=>S.srs[a.id].due-S.srs[b.id].due)};
+function fmtIv(ms){const m=Math.round(ms/6e4);if(m<60)return Math.max(1,m)+' phút';const h=Math.round(m/60);if(h<24)return h+' giờ';return Math.round(h/24)+' ngày'}
+function nextDueText(){
+  const n=dueList().length;if(n)return 'Còn '+n+' từ đang chờ ôn lại.';
+  const f=WORDS.filter(w=>S.srs&&S.srs[w.id]).map(w=>S.srs[w.id].due);
+  return f.length?'Từ tiếp theo sẽ đến lúc ôn sau khoảng '+fmtIv(Math.min(...f)-Date.now())+'.':'Học thêm vài thẻ để bắt đầu lịch ôn nhé.';
+}
+function srsStages(){const v=Object.values(S.srs||{});return{fresh:v.filter(x=>x.box===0).length,learning:v.filter(x=>x.box>=1&&x.box<=2).length,strong:v.filter(x=>x.box>=3).length}}
+function rollToday(){if(!S.today||S.today.d!==todayIso())S.today={d:todayIso(),cards:0,writes:0,reviews:0}}
+function markStudy(kind){rollToday();if(kind)S.today[kind]++;if(!S.days.includes(todayIso()))S.days.push(todayIso());save()}
+function streak(){const set=new Set(S.days);let n=0,i=set.has(todayIso())?0:1;while(set.has(daysAgo(i))){n++;i++}return n}
+function tprog(t){const n=t.w.length,seen=t.w.filter(w=>S.seen[w.id]).length,mast=t.w.filter(w=>S.rate[w.id]===2).length;return{n,seen,mast,pct:Math.round(seen/n*100)}}
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ---------- icons ---------- */
+const P={
+home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
+grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
+cards:'<rect x="3.5" y="7" width="13" height="12" rx="2.5"/><path d="M8 4.5h10a2.5 2.5 0 0 1 2.5 2.5v8"/>',
+pen:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/>',
+review:'<path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/><path d="M9 12l2.2 2.2L15 10"/>',
+book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+speaker:'<path d="M5 9.5h3l4-3.5v12l-4-3.5H5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+flip:'<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+eraser:'<path d="M8 19l-4-4 9-9a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3l-7 7z"/><path d="M8 19h12"/>',
+next:'<path d="M5 12h14M13 6l6 6-6 6"/>',prev:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+leaf:'<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const ico=(n,c='')=>`<span class="ico ${c}">${ic(n)}</span>`;
+
+/* ---------- mascot: hand-drawn bear with four moods ---------- */
+const MSG={
+welcome:['Chào bạn! Hôm nay mình học vài từ nhẹ nhàng nhé.','Có bạn ghé sổ tay, mình vui lắm!','Mỗi ngày một ít thôi cũng đủ rồi.'],
+focus:['Mình ngồi cạnh bạn. Cứ viết thong thả nhé.','Nét nào cũng đáng yêu hết!','Hít một hơi, rồi viết từng nét.'],
+cheer:['Giỏi quá! Mình dán thêm sticker cho bạn nhé.','Ôn xong rồi! Bạn đã cố gắng nhiều đó.','Hoan hô! Ngày hôm nay thật đẹp.'],
+good:['Chính xác! Giỏi quá!','Đúng rồi, bạn nhớ tốt lắm!','Tuyệt vời, mình vỗ tay nè!'],
+bad:['Không sao, nhìn đáp án đúng nhé.','Sai cũng là học mà. Mình sẽ nhắc lại sớm.','Suýt đúng rồi, lần sau sẽ nhớ thôi!'],
+rest:['Nghỉ một chút cũng là học mà.','Sổ tay đẹp lên từng ngày nhờ bạn đó.','Uống ngụm nước rồi mình học tiếp nhé.']};
+function bear(mood){
+  const st='stroke:#5A4A40;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round';
+  const bodyC='fill:#E6C7A5',mz='fill:#F7E6D2';
+  let eyes='',mouth='',arms='',extra='';
+  if(mood==='welcome'){
+    eyes=`<path d="M41 59q5-8 11 0M68 59q5-8 11 0" fill="none" style="${st}"/>`;
+    mouth=`<path d="M52 78q8 8 16 0" fill="none" style="${st}"/>`;
+    arms=`<ellipse cx="29" cy="104" rx="8" ry="13" transform="rotate(25 29 104)" style="${bodyC};${st}"/><g class="wave" style="transform-origin:92px 100px"><ellipse cx="94" cy="84" rx="8" ry="14" transform="rotate(-28 94 84)" style="${bodyC};${st}"/></g>`;
+  }else if(mood==='focus'){
+    eyes=`<circle cx="47" cy="61" r="3.4" fill="#5A4A40"/><circle cx="73" cy="61" r="3.4" fill="#5A4A40"/><path d="M39 51q7-4 14 0M67 51q7-4 14 0" fill="none" style="${st}"/>`;
+    mouth=`<path d="M56 80h8" fill="none" style="${st}"/>`;
+    arms=`<ellipse cx="29" cy="104" rx="8" ry="13" transform="rotate(25 29 104)" style="${bodyC};${st}"/><path d="M90 116l14-34" style="stroke:#F2B8BF;stroke-width:7;stroke-linecap:round"/><path d="M89 119l-1 5 5-3z" fill="#5A4A40"/><ellipse cx="88" cy="106" rx="8" ry="11" transform="rotate(-15 88 106)" style="${bodyC};${st}"/>`;
+  }else if(mood==='oops'){
+    eyes=`<circle cx="47" cy="62" r="3.4" fill="#5A4A40"/><circle cx="73" cy="62" r="3.4" fill="#5A4A40"/><path d="M39 53q7 5 14-1M67 52q7 6 14 1" fill="none" style="${st}"/>`;
+    mouth=`<path d="M52 83q8-7 16 0" fill="none" style="${st}"/>`;
+    arms=`<ellipse cx="29" cy="104" rx="8" ry="13" transform="rotate(25 29 104)" style="${bodyC};${st}"/><ellipse cx="91" cy="104" rx="8" ry="13" transform="rotate(-25 91 104)" style="${bodyC};${st}"/>`;
+    extra=`<path d="M101 38q-7 11 0 15q7-4 0-15z" style="fill:#CBE4D8;stroke:#7FA896;stroke-width:1.4"/>`;
+  }else if(mood==='cheer'){
+    eyes=`<path d="M41 60q5-9 11 0M68 60q5-9 11 0" fill="none" style="${st}"/>`;
+    mouth=`<path d="M50 76q10 15 20 0z" style="fill:#D98A83;${st}"/>`;
+    arms=`<ellipse cx="22" cy="72" rx="8" ry="14" transform="rotate(30 22 72)" style="${bodyC};${st}"/><ellipse cx="98" cy="72" rx="8" ry="14" transform="rotate(-30 98 72)" style="${bodyC};${st}"/>`;
+    extra=`<path d="M12 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM106 20l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" style="fill:#F9E79F;stroke:#C9B24E;stroke-width:1.3"/><circle cx="104" cy="52" r="3" fill="#F5D0D6"/><circle cx="16" cy="52" r="3" fill="#CBE4D8"/>`;
+  }else{
+    eyes=`<path d="M41 60q5 6 11 0M68 60q5 6 11 0" fill="none" style="${st}"/>`;
+    mouth=`<path d="M56 80q4 3 8 0" fill="none" style="${st}"/>`;
+    arms=`<ellipse cx="38" cy="106" rx="8" ry="12" transform="rotate(60 38 106)" style="${bodyC};${st}"/><ellipse cx="82" cy="106" rx="8" ry="12" transform="rotate(-60 82 106)" style="${bodyC};${st}"/>`;
+    extra=`<text x="92" y="30" font-family="Patrick Hand,cursive" font-size="20" fill="#7A7067">z</text><text x="102" y="18" font-family="Patrick Hand,cursive" font-size="14" fill="#7A7067">z</text>`;
+  }
+  return `<svg viewBox="0 0 120 132" role="img" aria-label="Chú gấu nhỏ">
+  <ellipse cx="60" cy="108" rx="28" ry="22" style="${bodyC};${st}"/><ellipse cx="60" cy="112" rx="15" ry="13" style="${mz}"/>
+  <circle cx="29" cy="30" r="13" style="${bodyC};${st}"/><circle cx="91" cy="30" r="13" style="${bodyC};${st}"/>
+  <circle cx="29" cy="31" r="6" style="fill:#F5D0D6"/><circle cx="91" cy="31" r="6" style="fill:#F5D0D6"/>
+  <ellipse cx="60" cy="62" rx="38" ry="34" style="${bodyC};${st}"/>
+  <ellipse cx="60" cy="74" rx="15" ry="11" style="${mz}"/><ellipse cx="60" cy="68" rx="4.6" ry="3.2" fill="#5A4A40"/>
+  <ellipse cx="35" cy="73" rx="6" ry="4" fill="#F5B8B8" opacity=".75"/><ellipse cx="85" cy="73" rx="6" ry="4" fill="#F5B8B8" opacity=".75"/>
+  ${arms}${eyes}${mouth}${extra}</svg>`;
+}
+function mascot(mood,msg){
+  const m=msg||MSG[mood][Math.floor(Math.random()*MSG[mood].length)];
+  return `<div class="mascot-row" data-mood="${mood}"><button class="mascot wiggle" data-act="mascot" aria-label="Chạm vào bé gấu">${bear(mood)}</button><div class="bubble" role="status">${m}</div></div>`;
+}
+function tree(n){
+  const st=n>=10?4:n>=6?3:n>=3?2:n>=1?1:0;
+  const L='stroke:#5A4A40;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round';
+  let g='';
+  if(st===0)g=`<ellipse cx="60" cy="86" rx="7" ry="5" style="fill:#E6C7A5;${L}"/>`;
+  if(st>=1)g=`<path d="M60 90V66" fill="none" style="${L}"/><path d="M60 70q-18-2-20-18 16-1 20 18z" style="fill:#CBE4D8;${L}"/><path d="M60 66q16-1 20-16-15-2-20 16z" style="fill:#CBE4D8;${L}"/>`;
+  if(st>=2)g+=`<path d="M60 90V50" fill="none" style="${L}"/><circle cx="60" cy="38" r="17" style="fill:#CBE4D8;${L}"/>`;
+  if(st>=3)g+=`<circle cx="42" cy="48" r="13" style="fill:#CBE4D8;${L}"/><circle cx="78" cy="48" r="13" style="fill:#CBE4D8;${L}"/><circle cx="60" cy="34" r="15" style="fill:#CBE4D8;${L}"/>`;
+  if(st>=4)g+=`<circle cx="52" cy="32" r="4" fill="#F5D0D6"/><circle cx="70" cy="40" r="4" fill="#F5D0D6"/><circle cx="44" cy="50" r="4" fill="#F9E79F"/><circle cx="78" cy="52" r="4" fill="#F5D0D6"/>`;
+  return `<svg viewBox="0 0 120 120" style="width:112px;height:112px;flex:none" role="img" aria-label="Cây nhỏ"><path d="M38 90h44l-5 22H43z" style="fill:#F5D0D6;${L}"/>${g}</svg>`;
+}
+
+/* ---------- small helpers ---------- */
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function stamp(ko,vi,after){
+  confetti(70);
+  const w=document.createElement('div');w.className='stamp-wrap';
+  w.innerHTML=`<div class="stamp"><div class="k">${ko}</div><div class="v">${vi}</div></div>`;
+  const close=()=>{w.remove();after&&after()};w.onclick=close;document.body.appendChild(w);setTimeout(()=>w.isConnected&&close(),2600);
+}
+function speakSynth(txt){
+  try{
+    const ss=window.speechSynthesis;if(!ss){toast('Thiết bị chưa hỗ trợ phát âm');return}
+    audioUnlock();const vs=ss.getVoices();ss.cancel();try{ss.resume()}catch(e){}
+    const u=new SpeechSynthesisUtterance(txt.replace(/ \/ /g,', '));u.lang='ko-KR';u.rate=S.slow?.55:.8;
+    const v=vs.find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;else if(vs.length)toast('Chưa tìm thấy giọng tiếng Hàn trên máy này');
+    ss.speak(u);
+  }catch(e){toast('Không phát được âm thanh')}
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tcolor=i=>['var(--mint)','var(--rose)','var(--butter)'][i%3];
+const tapes=['t-mint','t-rose','t-butter'];
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{
+  rollToday();const n=streak(),t=S.today;
+  const lv1=TOPICS.filter(x=>x.lv===1),lv2=TOPICS.filter(x=>x.lv===2);
+  const sum=l=>{const a=l.reduce((s,x)=>s+tprog(x).seen,0),b=l.reduce((s,x)=>s+x.w.length,0);return{a,b,p:Math.round(a/b*100)}};
+  const s1=sum(lv1),s2=sum(lv2);
+  const task=(ok,txt)=>`<div class="row" style="gap:10px"><span class="ico ${ok?'':'butter'}" style="width:28px;height:28px;${ok?'':'background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)'}">${ok?ic('check'):''}</span><span class="${ok?'muted':''}" style="${ok?'text-decoration:line-through':''}">${txt}</span></div>`;
+  return `<div class="view stack home">
+  ${mascot('welcome')}
+  <section class="card washi t-butter"><div class="row" style="gap:16px;flex-wrap:nowrap">${tree(n)}<div class="grow">
+    <div class="label">Cây nhỏ của bạn</div><div class="h2">${n>0?`Chuỗi ${n} ngày`:'Gieo hạt hôm nay'}</div>
+    <p class="muted" style="font-size:14px">${n>0?'Cây lớn dần mỗi ngày bạn ghé sổ tay. Nghỉ một hôm cũng không sao.':'Học một thẻ là hạt giống nảy mầm.'}</p></div></div>
+    <div style="margin-top:14px" class="row"><button class="btn primary" data-act="continue">Học tiếp ${ic('next').replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"')}</button></div></section>
+  <section class="note"><div class="label">Nhiệm vụ nhỏ hôm nay</div><div class="stack" style="gap:8px;margin-top:6px">
+    ${task(t.cards>=5,'Lật 5 thẻ từ ('+Math.min(t.cards,5)+'/5)')}${task(t.writes>=1,'Viết thử 1 chữ Hàn')}${task(t.reviews>=1,'Ôn một lượt ngắn')}</div></section>
+  <section class="card mint span2 washi t-mint"><div class="row between" style="flex-wrap:nowrap"><div class="grow"><div class="label">Ôn tập hôm nay</div><div class="h3">${dueList().length?dueList().length+' từ đến lúc ôn lại':'Chưa có từ nào đến hạn'}</div><p class="muted" style="font-size:14px">${dueList().length?'Mỗi lượt chỉ 5 từ, ôn lúc nào cũng được.':nextDueText()}</p></div>${dueList().length?'<button class="btn primary" data-act="rvdue">Ôn ngay</button>':''}</div></section>
+  <section class="stack span2" style="gap:12px"><div class="h3">Chọn chủ đề</div><div class="grid2" style="gap:18px">
+    <button class="card pink washi t-rose topic" data-act="lv" data-lv="1"><span class="glyph" style="background:var(--rose)">I</span><span class="grow"><span class="h3">TOPIK I · Sơ cấp 1–2</span><br><span class="muted" style="font-size:14px">${lv1.length} chủ đề · đã học ${s1.a}/${s1.b} từ</span><span class="bar" style="display:block;margin-top:8px"><b style="width:${s1.p}%"></b></span></span></button>
+    <button class="card mint washi t-mint topic" data-act="lv" data-lv="2"><span class="glyph" style="background:var(--mint)">II</span><span class="grow"><span class="h3">TOPIK II · Trung cấp 3–4</span><br><span class="muted" style="font-size:14px">${lv2.length} chủ đề · đã học ${s2.a}/${s2.b} từ</span><span class="bar" style="display:block;margin-top:8px"><b style="width:${s2.p}%"></b></span></span></button></div></section>
+  ${S.demo?`<div class="note muted span2" style="font-size:14px">Tiến độ hiện tại là dữ liệu mẫu để bạn xem thử sổ tay. <button class="hl" style="font-weight:800;color:var(--ink)" data-act="reset">Bắt đầu sổ mới</button></div>`:''}
+  </div>`;
+};
+V.topics=()=>{
+  const list=TOPICS.filter(t=>t.lv===S.lv);
+  return `<div class="view stack">
+  <div class="seg" role="tablist" style="max-width:520px"><button class="${S.lv===1?'on':''}" data-act="lv" data-lv="1">TOPIK I<small>Sơ cấp 1–2</small></button><button class="${S.lv===2?'on':''}" data-act="lv" data-lv="2">TOPIK II<small>Trung cấp 3–4</small></button></div>
+  <p class="label">${S.lv===1?'Những chủ đề quen thuộc trong đời sống hằng ngày':'Chủ đề mở rộng để nói và viết về xã hội, công việc, quan điểm'}</p>
+  <div class="grid2">${list.map((t,i)=>{const p=tprog(t);return `<article class="card washi ${tapes[i%3]} ${i%2?'mint':'pink'}">
+    <div class="row" style="flex-wrap:nowrap;gap:14px"><span class="glyph" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-ko);font-weight:700;font-size:22px;background:${tcolor(i)};flex:none">${t.ko}</span>
+    <div class="grow"><div class="h3">${t.vi}</div><div class="hand-ko muted" style="font-size:20px;line-height:1.2"><span class="hl">${t.ko2}</span></div></div></div>
+    <div class="row between" style="margin-top:12px"><span class="tag ${i%3===1?'rose':i%3===2?'butter':''}">${p.n} từ vựng</span><span class="muted" style="font-size:13px;font-weight:700">Đã học ${p.seen}/${p.n}</span></div>
+    <div class="bar" style="margin-top:8px"><b style="width:${p.pct}%"></b></div>
+    <div class="row" style="margin-top:14px"><button class="btn soft small" data-act="open" data-t="${t.id}">${ic('cards').replace('<svg','<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"')}Học thẻ</button><button class="btn small" data-act="rvtopic" data-t="${t.id}">Ôn tập</button></div></article>`}).join('')}</div></div>`;
+};
+V.journal=()=>{
+  const n=streak(),seen=WORDS.filter(w=>S.seen[w.id]).length,mast=WORDS.filter(w=>S.rate[w.id]===2).length;
+  const forget=WORDS.filter(w=>S.rate[w.id]===0);
+  return `<div class="view stack jgrid">
+  ${mascot('rest')}
+  <section class="card washi t-rose"><div class="h2" style="margin-bottom:4px">Sổ tay sticker</div><p class="muted" style="font-size:14px;margin-bottom:16px">Học hết các thẻ của một chủ đề để dán sticker mới vào trang.</p>
+  <div class="pagegrid">${TOPICS.map((t,i)=>{const p=tprog(t),on=p.seen===p.n;return `<div class="stk ${on?'on':'off'}" style="--r:${[-6,4,-3,6,-5][i%5]}deg"><div class="disc" style="background:${tcolor(i)}">${t.ko}</div>${t.vi}<br><span class="muted" style="font-weight:600">${on?'Đã dán':p.seen+'/'+p.n+' thẻ'}</span></div>`}).join('')}</div></section>
+  <section class="card mint"><span class="pin"></span><div class="row" style="flex-wrap:nowrap;gap:16px">${tree(n)}<div class="grow"><div class="label">Tổng kết nhẹ nhàng</div><div class="h3">Chuỗi ${n} ngày</div><p class="muted" style="font-size:14px">${seen} từ đã gặp · ${mast} từ đã nhớ</p><div class="row" style="gap:6px;margin-top:6px"><span class="tag rose">Mới ${srsStages().fresh}</span><span class="tag butter">Đang nhớ ${srsStages().learning}</span><span class="tag">Vững ${srsStages().strong}</span></div></div></div></section>
+  <section class="note"><div class="label">Từ cần gặp lại</div>${forget.length?`<div class="row" style="margin-top:8px">${forget.map(w=>`<span class="tag rose ko">${w.ko}</span>`).join('')}</div><div style="margin-top:12px"><button class="btn small primary" data-act="rvforget">Ôn các từ này</button></div>`:`<p class="muted" style="font-size:14px">Chưa có từ nào bị quên. Bạn đang làm rất tốt.</p>`}</section>
+  ${bkHtml()}
+  ${S.demo?'':`<div class="row"><button class="btn small" data-act="reset">Xóa tiến độ, làm sổ mới</button></div>`}</div>`;
+};
+/* ---------- flashcards ---------- */
+let flipped=false,cardAnim='';
+const topicChips=(act)=>`<div class="cg stack" style="gap:2px">${[1,2].map(lv=>`<div class="chips" role="tablist" aria-label="TOPIK ${lv===1?'I':'II'}"><span class="tag ${lv===1?'rose':''}" style="flex:none;align-self:center">TOPIK ${lv===1?'I':'II'}</span>${TOPICS.filter(t=>t.lv===lv).map(t=>`<button class="chip ${t.id===S.topic?'on':''}" data-act="${act}" data-t="${t.id}">${t.vi}</button>`).join('')}</div>`).join('')}</div>`;
+V.cards=()=>{
+  const t=TBY[S.topic],n=t.w.length;S.idx=Math.max(0,Math.min(S.idx||0,n-1));const w=t.w[S.idx];
+  const r=S.rate[w.id],an=cardAnim;cardAnim='';
+  return `<div class="view stack cards">
+  ${topicChips('ctopic')}
+  <div class="row between"><div class="label">${t.vi} · thẻ ${S.idx+1}/${n}</div><span class="tag ${t.lv===1?'rose':''}">TOPIK ${t.lv===1?'I':'II'}</span></div>
+  <div class="bar"><b style="width:${(S.idx+1)/n*100}%"></b></div>
+  <div class="row"><button class="sw" aria-pressed="${S.rom}" data-act="tg" data-k="rom"><i></i>Romanization</button><button class="sw" aria-pressed="${S.hint}" data-act="tg" data-k="hint"><i></i>Gợi ý biến âm</button><button class="sw" aria-pressed="${!!S.slow}" data-act="tg" data-k="slow"><i></i>Đọc chậm</button></div>
+  <div class="scene ${an}"><div class="flip ${flipped?'is-back':''}" role="button" tabindex="0" data-act="flip" aria-label="Lật thẻ">
+    <div class="face front"><span class="pin"></span>
+      <div class="wsk ${w.em?'':'dim'}" aria-hidden="true">${w.em||TEM[w.t]||'📒'}</div>
+      <div class="label">Từ tiếng Hàn</div>
+      <div class="word"><span class="hl">${w.ko}</span></div>
+      ${S.rom?`<div class="rom">${w.rm}</div>`:''}
+      ${S.hint?`<div class="pron ko">${w.pr}</div>`:''}
+      <button class="round wiggle" data-act="speak" data-ko="${w.ko}" aria-label="Nghe phát âm">${ic('speaker')}</button>
+      <div class="label" style="font-size:15px">Chạm vào thẻ để lật</div></div>
+    <div class="face back"><span class="clip"></span>
+      <div class="label">Nghĩa tiếng Việt</div>
+      <div class="mean">${w.vi}</div>
+      <div class="note" style="width:100%;margin-top:4px"><div class="ex-ko"><span class="hl">${w.ex}</span></div><div class="muted" style="font-size:15px;margin-top:4px">${w.exv}</div></div>
+      <div class="hand" style="font-size:19px;color:var(--ink2)">${w.tip}</div></div>
+  </div></div>
+  <div class="rate">${[['Quên',0,'rose'],['Hơi nhớ',1,'butter'],['Đã nhớ',2,'soft']].map(([l,v,c])=>`<button class="btn small ${c==='soft'?'soft':''}" style="${c==='rose'?'background:var(--rose);box-shadow:none':c==='butter'?'background:var(--butter);box-shadow:none':''}${r===v?';outline:3px solid var(--accent);outline-offset:2px':''}" data-act="crate" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="row between"><button class="btn sq" data-act="cprev" ${S.idx===0?'disabled':''} aria-label="Thẻ trước">${ic('prev').replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"')}</button>
+  <button class="btn soft" data-act="flip">${ic('flip').replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round"')}Lật thẻ</button>
+  <button class="btn primary sq" data-act="cnext" ${S.idx===n-1?'disabled':''} aria-label="Thẻ sau">${ic('next').replace('<svg','<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round"')}</button></div>
+  <div class="note muted" style="font-size:14px">Bật Romanization và gợi ý biến âm khi mới bắt đầu, rồi tắt dần để luyện đọc Hangeul.</div></div>`;
+};
+function seenWord(w){
+  S.seen[w.id]=1;srsTouch(w);markStudy('cards');const t=TBY[w.t],p=tprog(t);
+  if(p.seen===p.n&&!S.stamped[t.id]){S.stamped[t.id]=1;save();setTimeout(()=>stamp('잘했어요!','Sticker "'+t.vi+'" đã được dán vào sổ'),700)}
+  save();
+}
+function flipCard(){
+  const w=TBY[S.topic].w[S.idx];flipped=!flipped;const f=$('.flip');if(f)f.classList.toggle('is-back',flipped);
+  const sc=$('.scene');if(sc){sc.classList.remove('lift','sl-n','sl-p');void sc.offsetWidth;sc.classList.add('lift')}
+  if(flipped)seenWord(w);
+}
+function stepCard(d){const n=TBY[S.topic].w.length;const o=S.idx;S.idx=Math.max(0,Math.min(n-1,S.idx+d));if(S.idx!==o)cardAnim=d>0?'sl-n':'sl-p';flipped=false;save();render()}
+
+/* ---------- writing desk ---------- */
+let wIdx=0,wMode='trace',wPen=0,wSize=1,wStrokes=[],wDone=0,wstamped=false,wRes=null,wCounted=false,penSeen=false,WL=null;
+const PENS=['var(--ink)','var(--accent)','#6FA58E'],PEN_N=['Mực nâu','Đỏ gạch','Xanh bạc hà'],SIZES=[5,8,12],SIZE_N=['mảnh','vừa','đậm'];
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const syl=w=>[...w.ko.replace(/[ ?!.,]/g,'')];
+function jamo(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return null;return[CHO[Math.floor(c/588)],JUNG[Math.floor(c%588/28)],JONG[c%28]]}
+const wPool=()=>{const l=TBY[S.topic].w.filter(w=>!w.ko.includes('/')&&syl(w).length<=6);return l.length?l:TBY[S.topic].w.slice(0,3)};
+const STAR='<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>';
+function resHtml(){
+  if(!wRes)return '';const s=wRes.stars;
+  return `<div class="stars" role="img" aria-label="${s} trên 3 sao">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=s?'on':''}">${STAR}</svg>`).join('')}</div>
+  <div class="hand" style="font-size:21px">${wRes.msg}</div>
+  <div class="mrow"><span>Độ phủ nét</span><span class="bar"><b style="width:${Math.round(wRes.cover*100)}%"></b></span></div>
+  <div class="mrow"><span>Đúng vị trí</span><span class="bar"><b style="width:${Math.round(wRes.acc*100)}%"></b></span></div>`;
+}
+V.writing=()=>{
+  const pool=wPool();wIdx=((wIdx%pool.length)+pool.length)%pool.length;const w=pool[wIdx],ch=syl(w);jInit(ch,w.id);
+  const parts=ch.map(c=>{const j=jamo(c);return `<div class="sylc"><span class="sy">${c}</span>${j?`<span class="jr"><button class="jm rose" data-act="jplay" data-j="${j[0]}" aria-label="Xem nét ${j[0]}">${j[0]}</button><button class="jm mint" data-act="jplay" data-j="${j[1]}" aria-label="Xem nét ${j[1]}">${j[1]}</button>${j[2]?`<button class="jm butter" data-act="jplay" data-j="${j[2]}" aria-label="Xem nét ${j[2]}">${j[2]}</button>`:''}</span>`:''}</div>`}).join('');
+  const svg=(n,sw)=>`<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:${sw||1.8};stroke-linecap:round;stroke-linejoin:round">${P[n]}</svg>`;
+  return `<div class="view stack wgrid">
+  ${mascot('focus')}
+  ${topicChips('wtopic')}
+  <section class="card washi t-butter">
+    <div class="row between" style="flex-wrap:nowrap;align-items:flex-start">
+      <div class="grow"><div class="label">Hôm nay mình viết chữ · ${wIdx+1}/${pool.length}</div>
+      <div class="word" style="font-size:clamp(36px,9vw,54px)"><span class="hl">${w.ko}</span></div><div class="muted" style="font-weight:700">${w.em?`<span class="emo-s">${w.em}</span> `:''}${w.vi}</div></div>
+      <button class="round wiggle" data-act="speak" data-ko="${w.ko}" aria-label="Nghe phát âm">${ic('speaker')}</button></div>
+    <div class="parts">${parts}</div>
+    <div class="legend"><span><i style="background:var(--rose)"></i>Phụ âm đầu</span><span><i style="background:var(--mint)"></i>Nguyên âm</span><span><i style="background:var(--butter)"></i>Patchim</span></div>
+    <div class="chips" style="margin-top:10px" aria-label="Chọn từ để viết">${pool.map((x,i)=>`<button class="chip ko ${i===wIdx?'on':''}" data-act="wpick" data-i="${i}">${x.ko}</button>`).join('')}</div>
+    <div class="seg" id="wseg" style="margin-top:8px;grid-template-columns:repeat(3,1fr)">${[['trace','Tô theo','Chữ mờ'],['sample','Xem mẫu','Chữ rõ'],['free','Tự viết','Không gợi ý']].map(([m,a,b])=>`<button class="${wMode===m?'on':''}" data-act="wmode" data-m="${m}">${a}<small>${b}</small></button>`).join('')}</div>
+    <div class="pad" id="pad" style="margin-top:14px"><canvas id="cg"></canvas><canvas id="cd"></canvas></div>
+    <div class="row tools">
+      <div class="row" style="gap:10px;flex-wrap:nowrap" id="wpens">${PENS.map((c,i)=>`<button class="pen ${i===wPen?'on':''}" style="background:${c}" data-act="wpen" data-i="${i}" aria-label="${PEN_N[i]}"></button>`).join('')}</div>
+      <div class="row" style="gap:6px;flex-wrap:nowrap" id="wsizes">${SIZES.map((s,i)=>`<button class="szb ${i===wSize?'on':''}" data-act="wsize" data-i="${i}" aria-label="Nét ${SIZE_N[i]}"><i style="width:${[6,10,15][i]}px;height:${[6,10,15][i]}px"></i></button>`).join('')}</div>
+    </div>
+    <div class="row" style="margin-top:6px"><button class="sw" id="wstr" aria-pressed="${S.straight!==false}" data-act="wstraight"><i></i>Tự động làm thẳng nét</button><button class="sw" aria-pressed="${!!S.slow}" data-act="tg" data-k="slow"><i></i>Đọc chậm</button></div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn small" data-act="wundo">${svg('prev')}Hoàn tác</button>
+      <button class="btn small" data-act="wclear">${svg('eraser')}Xóa hết</button>
+      <button class="btn small soft" data-act="wcheck">${svg('check',2)}Chấm thử</button></div>
+    <div class="wres" id="wres" aria-live="polite">${resHtml()}</div>
+    <div class="jpanel" id="jpanel">${jpanelHtml(ch)}</div>
+    <div class="row between" style="margin-top:16px;flex-wrap:nowrap"><button class="btn small" data-act="wprev">Từ trước</button><button class="btn small primary" data-act="wnext">Từ tiếp theo</button></div>
+  </section>
+  <div class="note muted" style="font-size:14px">Bắt đầu với Tô theo, rồi thử Xem mẫu và cuối cùng là Tự viết. Viết trái sang phải, trên xuống dưới: phụ âm đầu, nguyên âm, rồi patchim ở dưới cùng. Khi bật Tự động làm thẳng, nét bạn vừa viết sẽ được nắn lại: nét thẳng thành thẳng, góc ㄱ ㄴ sắc gọn, ㅇ tròn đều, ㅁ vuông vức. Tắt công tắc nếu muốn giữ nét tay. Trên iPad bạn có thể dùng Apple Pencil, nét sẽ đậm nhạt theo lực tay.</div></div>`;
+};
+function layoutPad(){
+  const pad=$('#pad');if(!pad)return;
+  const w=wPool()[wIdx],ch=syl(w),n=ch.length;
+  const W=pad.clientWidth||320,cols=n<=3?n:(n===4?2:3),rows=Math.ceil(n/cols),cell=Math.min(W/cols,230);
+  const H=Math.round(cell*rows),dpr=Math.min(window.devicePixelRatio||1,3);
+  pad.style.aspectRatio='auto';pad.style.height=H+'px';
+  ['cg','cd'].forEach(id=>{const c=$('#'+id);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});
+  WL={W,H,cell,cols,rows,ox:(W-cell*cols)/2,n,ch,dpr};
+  drawGuide(1);redrawInk();
+}
+function drawGuide(reveal){
+  if(!WL||!$('#cg'))return;const g=$('#cg').getContext('2d'),{W,H,cell,cols,ox,n,ch,dpr}=WL,cs=getComputedStyle(document.documentElement);
+  const guide=cs.getPropertyValue('--guide').trim(),ink=cs.getPropertyValue('--ink').trim();
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  g.strokeStyle=guide;g.lineWidth=1.3;g.setLineDash([5,5]);
+  for(let i=0;i<n;i++){const x=ox+(i%cols)*cell,y=Math.floor(i/cols)*cell;
+    g.strokeRect(x+4,y+4,cell-8,cell-8);g.beginPath();g.moveTo(x+4,y+cell/2);g.lineTo(x+cell-4,y+cell/2);g.moveTo(x+cell/2,y+4);g.lineTo(x+cell/2,y+cell-4);g.stroke()}
+  g.setLineDash([]);
+  const a=wMode==='sample'?.58:wMode==='trace'?.17:0;
+  if(a>0){g.fillStyle=ink;g.globalAlpha=a;g.font=`700 ${cell*.66}px "Noto Sans KR",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    for(let i=0;i<n;i++){const p=Math.max(0,Math.min(1,reveal*n-i));if(p<=0)continue;
+      const x=ox+(i%cols)*cell,y=Math.floor(i/cols)*cell;
+      g.save();g.beginPath();g.rect(x,y,cell*p,cell);g.clip();g.fillText(ch[i],x+cell/2,y+cell/2+cell*.03);g.restore()}}
+  g.globalAlpha=1;
+}
+function playSample(){
+  if(!WL)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){drawGuide(1);return}
+  const t0=performance.now(),dur=800+WL.n*380;
+  const step=now=>{if(wMode!=='sample'||!WL||!$('#cg'))return;const t=Math.min(1,(now-t0)/dur);drawGuide(t);if(t<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* ink: strokes are kept as normalised points, so they survive resizes and theme changes */
+function inkColor(i){const v=PENS[i];return v.startsWith('var(')?getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim():v}
+const P2=p=>[p[0]*WL.W,p[1]*WL.H];
+const lwOf=(st,p)=>SIZES[st.s]*Math.max(.7,Math.min(1.35,WL.cell/150))*(.6+.8*p);
+function seg(ctx,st,a,b,c){const[ax,ay]=P2(a),[bx,by]=P2(b),[cx,cy]=P2(c);ctx.strokeStyle=inkColor(st.c);ctx.lineWidth=lwOf(st,b[2]);ctx.beginPath();ctx.moveTo((ax+bx)/2,(ay+by)/2);ctx.quadraticCurveTo(bx,by,(bx+cx)/2,(by+cy)/2);ctx.stroke()}
+function tail(ctx,st){const p=st.pts,n=p.length;if(n<2)return;const[ax,ay]=P2(p[n-2]),[bx,by]=P2(p[n-1]);ctx.strokeStyle=inkColor(st.c);ctx.lineWidth=lwOf(st,p[n-1][2]);ctx.beginPath();ctx.moveTo(n===2?ax:(ax+bx)/2,n===2?ay:(ay+by)/2);ctx.lineTo(bx,by);ctx.stroke()}
+function inkCtx(){const x=$('#cd').getContext('2d');x.setTransform(WL.dpr,0,0,WL.dpr,0,0);x.lineCap='round';x.lineJoin='round';return x}
+function redrawInk(){if(!WL||!$('#cd'))return;const x=inkCtx();x.clearRect(0,0,WL.W,WL.H);wStrokes.forEach(st=>{const p=st.pts;for(let i=2;i<p.length;i++)seg(x,st,p[i-2],p[i-1],p[i]);tail(x,st)})}
+function attachInk(){
+  const d=$('#cd');if(!d)return;let cur=null,pid=null;
+  const pt=(e,r)=>[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pointerType==='pen'?(e.pressure||.5):.5];
+  d.onpointerdown=e=>{
+    if(e.pointerType==='pen')penSeen=true;else if(e.pointerType==='touch'&&penSeen)return;
+    if(e.button>0||!WL)return;e.preventDefault();
+    try{d.setPointerCapture(e.pointerId)}catch(_){}
+    pid=e.pointerId;const p=pt(e,d.getBoundingClientRect());
+    cur={c:wPen,s:wSize,pts:[p,p]};wStrokes.push(cur);if(wRes){wRes=null;$('#wres').innerHTML=''}
+    tail(inkCtx(),cur);
+  };
+  d.onpointermove=e=>{
+    if(!cur||e.pointerId!==pid)return;const r=d.getBoundingClientRect(),x=inkCtx();
+    const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+    (evs.length?evs:[e]).forEach(ev=>{cur.pts.push(pt(ev,r));const n=cur.pts.length;if(n>=3)seg(x,cur,cur.pts[n-3],cur.pts[n-2],cur.pts[n-1])});
+  };
+  const end=e=>{if(!cur||(e&&e.pointerId!==pid))return;tail(inkCtx(),cur);const st=cur;cur=null;if(S.straight!==false&&neaten(st))redrawInk()};
+  d.onpointerup=end;d.onpointercancel=end;
+}
+function initWriting(){layoutPad();attachInk()}
+/* gentle scoring: compares ink with the glyph on a coarse grid, so a shaky hand still earns stars */
+function scoreInk(){
+  if(!WL||!wStrokes.length)return null;
+  const S6=6,w=Math.ceil(WL.W/S6),h=Math.ceil(WL.H/S6),mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  const tx=mk().getContext('2d');tx.fillStyle='#000';tx.font=`700 ${WL.cell*.66/S6}px "Noto Sans KR",sans-serif`;tx.textAlign='center';tx.textBaseline='middle';
+  WL.ch.forEach((c,i)=>tx.fillText(c,(WL.ox+(i%WL.cols)*WL.cell+WL.cell/2)/S6,(Math.floor(i/WL.cols)*WL.cell+WL.cell/2+WL.cell*.03)/S6));
+  const ix=mk().getContext('2d');ix.drawImage($('#cd'),0,0,w,h);
+  const T=tx.getImageData(0,0,w,h).data,I=ix.getImageData(0,0,w,h).data,N=w*h,bt=new Uint8Array(N),bi=new Uint8Array(N);
+  for(let k=0;k<N;k++){bt[k]=T[k*4+3]>60?1:0;bi[k]=I[k*4+3]>8?1:0}
+  const dil=(a,r)=>{const o=new Uint8Array(N);for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!a[y*w+x])continue;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w)o[yy*w+xx]=1}}return o};
+  const di=dil(bi,2),dt=dil(bt,2);let t=0,tc=0,i2=0,ic=0;
+  for(let k=0;k<N;k++){if(bt[k]){t++;if(di[k])tc++}if(bi[k]){i2++;if(dt[k])ic++}}
+  const cover=t?tc/t:0,acc=i2?ic/i2:0,score=cover*.5+acc*.5;
+  return{cover,acc,score,stars:score>=.7?3:score>=.5?2:1};
+}
+const WMSG=['Không sao, bấm Xem mẫu rồi viết lại nhé. Mình tin bạn làm được.','Gần giống rồi! Thử viết sát nét mờ hơn một chút nhé.','Nét chữ rất đẹp, đúng form luôn!'];
+function countWrite(){if(wStrokes.length&&!wCounted){wCounted=true;markStudy('writes');wDone++;if(wDone>=3&&!wstamped){wstamped=true;stamp('잘했어요!','Bạn đã viết ba chữ liên tiếp')}}}
+function checkInk(){
+  const r=scoreInk();if(!r){toast('Hãy viết vài nét trước nhé');return}
+  wRes={...r,msg:WMSG[r.stars-1]};$('#wres').innerHTML=resHtml();
+  const b=$('.wgrid .bubble');if(b)b.textContent=wRes.msg;
+  countWrite();if(r.stars===3&&!wstamped){wstamped=true;stamp('잘했어요!','Nét chữ rất đẹp')}
+}
+function resetWord(){wStrokes=[];wRes=null;wCounted=false}
+function stepWrite(d){countWrite();const n=wPool().length;wIdx=(wIdx+d+n)%n;resetWord();render()}
+/* ---------- auto-neaten: straighten lines, sharpen corners, round circles ---------- */
+const dseg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;if(!L2)return Math.hypot(p[0]-a[0],p[1]-a[1]);let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+function rdp(p,eps){
+  if(p.length<3)return p.slice();
+  const a=p[0],b=p[p.length-1];let idx=-1,md=0;
+  for(let i=1;i<p.length-1;i++){const d=dseg(p[i],a,b);if(d>md){md=d;idx=i}}
+  if(md<=eps)return[a,b];
+  return rdp(p.slice(0,idx+1),eps).slice(0,-1).concat(rdp(p.slice(idx),eps));
+}
+const turnDeg=(a,b,c)=>{const ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1],m=Math.hypot(ux,uy)*Math.hypot(vx,vy);if(!m)return 0;return Math.acos(Math.max(-1,Math.min(1,(ux*vx+uy*vy)/m)))*180/Math.PI};
+function smoothPts(p,n){for(let k=0;k<n;k++)p=p.map((pt,i)=>{if(i===0||i===p.length-1)return pt;const lo=Math.max(0,i-2),hi=Math.min(p.length-1,i+2);let sx=0,sy=0;for(let j=lo;j<=hi;j++){sx+=p[j][0];sy+=p[j][1]}const c=hi-lo+1;return[sx/c,sy/c]});return p}
+function densify(vs){
+  const out=[vs[0],vs[0]];
+  for(let i=0;i<vs.length-1;i++){const a=vs[i],b=vs[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
+    for(let k=1;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);
+    out.push(b);if(i<vs.length-2)out.push(b)}
+  return out;
+}
+function neaten(st){
+  const W=WL.W,H=WL.H,cell=WL.cell;
+  const pts=st.pts.slice(1).map(p=>[p[0]*W,p[1]*H]);
+  if(pts.length<4)return false;
+  let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  if(len<cell*.12)return false;
+  const pm=st.pts.reduce((s,p)=>s+p[2],0)/st.pts.length;
+  const a=pts[0],z=pts[pts.length-1],gap=Math.hypot(a[0]-z[0],a[1]-z[1]);
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),bw=x1-x0,bh=y1-y0,ext=Math.hypot(bw,bh);
+  let out=null;
+  if(gap<len*.25&&bw>cell*.1&&bh>cell*.1){
+    let S2=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];S2+=p[0]*q[1]-q[0]*p[1]}
+    const fill=Math.abs(S2/2)/(bw*bh);
+    if(fill>.9){out=densify([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]])}
+    else if(fill>.5){
+      const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=bw/2,ry=bh/2,t0=Math.atan2((a[1]-cy)/ry,(a[0]-cx)/rx),dir=S2>0?1:-1,N=48;out=[];
+      for(let i=0;i<=N+2;i++){const t=t0+dir*2*Math.PI*i/N;out.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}
+      out.unshift(out[0]);
+    }
+  }
+  if(!out){
+    let v=rdp(pts,Math.max(2.5,ext*.06));
+    for(;;){let mi=-1,mt=55;for(let i=1;i<v.length-1;i++){const t=turnDeg(v[i-1],v[i],v[i+1]);if(t<mt){mt=t;mi=i}}if(mi<0)break;v.splice(mi,1)}
+    let dev=0;for(const p of pts){let d=1e9;for(let i=0;i<v.length-1;i++)d=Math.min(d,dseg(p,v[i],v[i+1]));dev=Math.max(dev,d)}
+    if(v.length<=5&&dev<=ext*.1){
+      v=v.map(p=>p.slice());
+      for(let i=0;i<v.length-1;i++){const ang=Math.atan2(v[i+1][1]-v[i][1],v[i+1][0]-v[i][0])*180/Math.PI,aa=Math.abs(ang);
+        if(aa<12||aa>168)v[i+1][1]=v[i][1];else if(Math.abs(aa-90)<12)v[i+1][0]=v[i][0]}
+      out=densify(v);
+    }else{const s=smoothPts(pts,3);out=[s[0]].concat(s)}
+  }
+  st.pts=out.map(p=>[p[0]/W,p[1]/H,pm]);
+  return true;
+}
+/* ---------- review ---------- */
+let R={mode:null};
+function pool(){
+  let p;
+  if(S.rvTopic==='due')p=dueList();
+  else if(S.rvTopic==='forget')p=WORDS.filter(w=>S.rate[w.id]===0);
+  else if(S.rvTopic==='all')p=WORDS.filter(w=>S.seen[w.id]);
+  else p=TBY[S.rvTopic].w.slice();
+  if(S.rvTopic!=='due')p=shuffle(p);R.padded=false;
+  if(p.length<5&&S.rvTopic!=='due'){const ids=new Set(p.map(w=>w.id));p=p.concat(shuffle(WORDS.filter(w=>!ids.has(w.id))).slice(0,5-p.length));R.padded=true}
+  return p;
+}
+const distract=(w,k)=>shuffle(WORDS.filter(x=>x.id!==w.id&&TBY[x.t].lv===TBY[w.t].lv&&x.ko!==w.ko)).slice(0,k);
+const blank=w=>{const c=[w.ko.split(' / ')[0],w.ko.endsWith('다')?w.ko.slice(0,-1):null].filter(Boolean);for(const s of c){if(w.ex.includes(s))return{s,txt:w.ex.replace(s,'<span class="hl">＿＿＿</span>')}}return null};
+function startRv(mode){
+  const p=pool();let items;
+  if(!p.length){toast('Hôm nay chưa có từ nào đến hạn. Bạn thử chọn nguồn khác nhé');return}
+  if(mode==='fill'){const ok=p.filter(blank);const more=shuffle(WORDS.filter(blank).filter(w=>!ok.includes(w)));items=ok.concat(more).slice(0,5).map(w=>({w,opts:shuffle([w].concat(distract(w,3)))}))}
+  else if(mode==='quiz')items=p.slice(0,5).map(w=>({w,opts:shuffle([w].concat(distract(w,3)))}));
+  else if(mode==='match'){const l=p.slice(0,5);R={mode,items:l,L:shuffle(l),Rt:shuffle(l),sel:null,done:[],miss:0,padded:R.padded};render();return}
+  else items=p.slice(0,5).map(w=>({w}));
+  R={mode,items,i:0,score:0,ans:null,rev:false,padded:R.padded,rated:[0,0,0]};render();
+}
+function setRate(w,ok){srsGrade(w,ok?2:0)}
+function finishRv(score,total){
+  R.finished=true;R.score=score;R.total=total;markStudy('reviews');render();
+  if(total&&score/total>=.6)setTimeout(()=>{confetti(90)},200);
+  setTimeout(()=>stamp('잘했어요!','Làm tốt lắm!'),350);
+}
+const reactHtml=ok=>{const a=MSG[ok?'good':'bad'];return `<div class="react ${ok?'good':'bad'}" role="status"><span class="rb">${bear(ok?'cheer':'oops')}</span><span class="bx">${a[Math.floor(Math.random()*a.length)]}</span></div>`};
+const rvHead=(t)=>`<div class="row between"><div class="label">${t}</div><button class="btn small" data-act="rvexit">Đổi dạng bài</button></div>`;
+const bar=(i,n)=>`<div class="bar"><b style="width:${i/n*100}%"></b></div>`;
+V.review=()=>{
+  if(R.finished)return `<div class="view stack narrow">${mascot('cheer')}
+    <section class="card washi t-mint" style="text-align:center"><div class="h2">Hoàn thành lượt ôn</div>
+    <p class="muted" style="margin:6px 0 16px">${R.mode==='rate'?'Bạn đã tự đánh giá '+R.total+' từ. Từ “Quên” sẽ xuất hiện lại sau ít phút.':R.mode==='match'?'Ghép xong '+R.total+' cặp với '+R.miss+' lần chọn nhầm.':'Đúng '+R.score+'/'+R.total+' câu.'}</p>
+    <p class="label" style="margin-bottom:12px">${nextDueText()}</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" data-act="rvagain">Ôn lượt nữa</button><button class="btn" data-act="rvexit">Về menu ôn tập</button></div></section></div>`;
+  if(R.mode==='quiz'||R.mode==='fill'){
+    const it=R.items[R.i],w=it.w,f=R.mode==='fill'?blank(w):null;
+    return `<div class="view stack narrow">${rvHead((R.mode==='quiz'?'Trắc nghiệm':'Điền từ')+' · câu '+(R.i+1)+'/'+R.items.length)}${bar(R.i,R.items.length)}
+    <section class="card washi t-rose" style="text-align:center">
+    ${R.mode==='quiz'?`<div class="label">Từ này nghĩa là gì?</div><div class="word" style="margin:8px 0"><span class="hl">${w.ko}</span></div><button class="round wiggle" style="margin:0 auto" data-act="speak" data-ko="${w.ko}" aria-label="Nghe">${ic('speaker')}</button>`
+    :`<div class="label">Chọn từ điền vào chỗ trống</div><div class="ex-ko" style="font-size:22px;margin:12px 0">${f.txt}</div><div class="muted">${w.exv}</div>`}</section>
+    <div>${it.opts.map((o,k)=>{const cls=R.ans===null?'':(o.id===w.id?'ok':(k===R.ans?'no':''));return `<button class="opt ${cls} ${R.mode==='fill'?'ko':''}" data-act="rvans" data-k="${k}" ${R.ans!==null?'disabled':''}>${R.mode==='quiz'?o.vi:o.ko}</button>`}).join('')}</div>${R.ans!==null?reactHtml(it.opts[R.ans].id===w.id):''}</div>`;
+  }
+  if(R.mode==='match'){
+    return `<div class="view stack narrow">${rvHead('Ghép nghĩa')}
+    <p class="label">Chạm một từ Hàn, rồi chạm nghĩa tiếng Việt tương ứng.</p>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div class="grow stack" style="gap:10px">${R.L.map(w=>`<button class="pair ko ${R.done.includes(w.id)?'done':''} ${R.sel&&R.sel.side==='l'&&R.sel.id===w.id?'sel':''}" data-act="rvpair" data-side="l" data-id="${w.id}">${w.ko}</button>`).join('')}</div>
+    <div class="grow stack" style="gap:10px">${R.Rt.map(w=>`<button class="pair ${R.done.includes(w.id)?'done':''} ${R.sel&&R.sel.side==='r'&&R.sel.id===w.id?'sel':''}" style="font-size:14px" data-act="rvpair" data-side="r" data-id="${w.id}">${w.vi}</button>`).join('')}</div></div></div>`;
+  }
+  if(R.mode==='rate'){
+    const w=R.items[R.i].w;
+    return `<div class="view stack narrow">${rvHead('Tự đánh giá · từ '+(R.i+1)+'/'+R.items.length)}${bar(R.i,R.items.length)}
+    <section class="card washi t-butter" style="text-align:center"><div class="label">Bạn còn nhớ từ này không?</div><div class="word" style="margin:10px 0"><span class="hl">${w.ko}</span></div>
+    <button class="round wiggle" style="margin:0 auto 12px" data-act="speak" data-ko="${w.ko}" aria-label="Nghe">${ic('speaker')}</button>
+    ${R.rev?`<div class="mean">${w.vi}</div><div class="muted" style="margin-top:6px">${w.exv}</div>`:`<button class="btn soft" data-act="rvreveal">Xem nghĩa</button>`}</section>
+    ${R.rev?`<div class="rate">${[['Quên',0],['Hơi nhớ',1],['Đã nhớ',2]].map(([l,v])=>`<button class="btn small" style="${v===0?'background:var(--rose)':v===1?'background:var(--butter)':'background:var(--mint)'};box-shadow:none" data-act="rvrate" data-v="${v}">${l}</button>`).join('')}</div>`:''}</div>`;
+  }
+  const nd=dueList().length,lab=S.rvTopic==='due'?'Các từ đến hạn ôn':S.rvTopic==='all'?'Các từ đã học':S.rvTopic==='forget'?'Từ hay quên':TBY[S.rvTopic].vi;
+  const mode=(m,ico,c,t,d,tp)=>`<button class="card washi ${tp} topic ${c}" data-act="rvmode" data-m="${m}">${ico}<span class="grow"><span class="h3">${t}</span><br><span class="muted" style="font-size:14px">${d}</span></span></button>`;
+  return `<div class="view stack">${mascot('rest',nd?'Có '+nd+' từ đến lúc ôn lại. Mỗi lượt chỉ 5 từ thôi nhé.':'Hôm nay chưa có từ nào đến hạn. Bạn có thể học thêm từ mới.')}
+  <div><div class="label">Nguồn từ để ôn</div><div class="chips"><button class="chip ${S.rvTopic==='due'?'on':''}" data-act="rvsrc" data-t="due">Đến hạn (${nd})</button><button class="chip ${S.rvTopic==='all'?'on':''}" data-act="rvsrc" data-t="all">Các từ đã học</button><button class="chip ${S.rvTopic==='forget'?'on':''}" data-act="rvsrc" data-t="forget">Từ hay quên</button>${TOPICS.map(t=>`<button class="chip ${S.rvTopic===t.id?'on':''}" data-act="rvsrc" data-t="${t.id}">${t.vi}</button>`).join('')}</div></div>
+  <p class="label">Đang ôn: ${lab}</p>
+  <div class="grid2" style="gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">${mode('quiz',ico('check'),'pink','Trắc nghiệm nhanh','Chọn nghĩa đúng của từ','t-rose')}
+  ${mode('match',ico('grid','butter'),'','Ghép nghĩa','Nối từ Hàn với nghĩa tiếng Việt','t-mint')}
+  ${mode('fill',ico('pen','rose'),'mint','Điền từ','Chọn từ đúng cho câu ví dụ','t-butter')}
+  ${mode('rate',ico('flip'),'','Tự đánh giá','Quên, Hơi nhớ hoặc Đã nhớ','t-rose')}</div>
+  </div>`;
+};
+/* ---------- thứ tự nét viết Hangeul + hiệu ứng confetti ---------- */
+const SK={
+'ㄱ':['M24 28L74 28L70 76'],
+'ㄴ':['M30 22L30 74L78 74'],
+'ㄷ':['M72 24L28 24L28 74','M28 74L74 74'],
+'ㄹ':['M28 20L72 20L72 46','M72 46L28 46L28 72','M28 72L74 72'],
+'ㅁ':['M28 26L28 74','M28 26L72 26L72 74','M28 74L72 74'],
+'ㅂ':['M30 20L30 76','M70 20L70 76','M30 46L70 46','M30 76L70 76'],
+'ㅅ':['M50 24Q46 56 24 76','M46 46Q60 64 78 76'],
+'ㅇ':['M50 24C34 24 24 36 24 50C24 66 36 76 50 76C64 76 76 66 76 50C76 36 64 24 50 24'],
+'ㅈ':['M26 26L74 26','M50 26Q46 56 24 78','M48 48Q62 66 78 78'],
+'ㅊ':['M40 12L60 12','M24 32L76 32','M50 32Q46 58 24 80','M48 52Q62 68 78 80'],
+'ㅋ':['M26 24L72 24L72 76','M26 50L72 50'],
+'ㅌ':['M28 22L72 22','M28 48L68 48','M28 22L28 76L72 76'],
+'ㅍ':['M24 22L76 22','M36 22L36 76','M64 22L64 76','M24 76L76 76'],
+'ㅎ':['M42 14L58 14','M26 30L74 30','M50 38C38 38 32 47 32 56C32 66 40 74 50 74C60 74 68 66 68 56C68 47 60 38 50 38'],
+'ㄲ':['M14 28L46 28L44 76','M54 28L86 28L84 76'],
+'ㄸ':['M46 24L14 24L14 74','M14 74L46 74','M88 24L56 24L56 74','M56 74L88 74'],
+'ㅃ':['M12 20L12 76','M34 20L34 76','M12 46L34 46','M12 76L34 76','M58 20L58 76','M82 20L82 76','M58 46L82 46','M58 76L82 76'],
+'ㅆ':['M30 24Q27 54 12 76','M28 46Q38 64 48 76','M72 24Q69 54 54 76','M70 46Q80 64 90 76'],
+'ㅉ':['M12 28L46 28','M30 28Q28 54 14 78','M28 48Q38 66 48 78','M54 28L88 28','M72 28Q70 54 56 78','M70 48Q80 66 90 78'],
+'ㅏ':['M42 16L42 84','M42 50L68 50'],
+'ㅑ':['M40 16L40 84','M40 38L66 38','M40 62L66 62'],
+'ㅓ':['M26 50L52 50','M58 16L58 84'],
+'ㅕ':['M26 38L52 38','M26 62L52 62','M58 16L58 84'],
+'ㅗ':['M50 30L50 56','M20 58L80 58'],
+'ㅛ':['M36 30L36 56','M64 30L64 56','M18 58L82 58'],
+'ㅜ':['M20 40L80 40','M50 40L50 68'],
+'ㅠ':['M18 40L82 40','M36 40L36 68','M64 40L64 68'],
+'ㅡ':['M16 50L84 50'],
+'ㅣ':['M50 14L50 86'],
+'ㅐ':['M32 16L32 84','M32 50L54 50','M64 16L64 84'],
+'ㅒ':['M28 16L28 84','M28 38L48 38','M28 62L48 62','M66 16L66 84'],
+'ㅔ':['M18 50L40 50','M46 16L46 84','M70 16L70 84'],
+'ㅖ':['M14 38L36 38','M14 62L36 62','M42 16L42 84','M68 16L68 84'],
+'ㅘ':['M32 26L32 50','M12 54L54 54','M66 14L66 86','M66 50L88 50'],
+'ㅙ':['M24 26L24 50','M8 54L42 54','M50 14L50 86','M50 50L66 50','M78 14L78 86'],
+'ㅚ':['M32 26L32 50','M12 54L54 54','M70 14L70 86'],
+'ㅝ':['M10 34L54 34','M32 34L32 62','M58 50L72 50','M78 14L78 86'],
+'ㅞ':['M6 34L42 34','M24 34L24 62','M46 50L58 50','M64 14L64 86','M84 14L84 86'],
+'ㅟ':['M12 36L56 36','M34 36L34 64','M72 14L72 86'],
+'ㅢ':['M12 50L64 50','M76 14L76 86']
+};
+const JSPLIT={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+const JGROUPS=[['Phụ âm','ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ','rose'],['Phụ âm đôi','ㄲㄸㅃㅆㅉ','rose'],['Nguyên âm','ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ','mint'],['Nguyên âm ghép','ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ','mint']];
+const JNAME={'ㄱ':'giyeok','ㄴ':'nieun','ㄷ':'digeut','ㄹ':'rieul','ㅁ':'mieum','ㅂ':'bieup','ㅅ':'siot','ㅇ':'ieung','ㅈ':'jieut','ㅊ':'chieut','ㅋ':'kieuk','ㅌ':'tieut','ㅍ':'pieup','ㅎ':'hieut','ㄲ':'ssanggiyeok','ㄸ':'ssangdigeut','ㅃ':'ssangbieup','ㅆ':'ssangsiot','ㅉ':'ssangjieut','ㅏ':'a','ㅑ':'ya','ㅓ':'eo','ㅕ':'yeo','ㅗ':'o','ㅛ':'yo','ㅜ':'u','ㅠ':'yu','ㅡ':'eu','ㅣ':'i','ㅐ':'ae','ㅒ':'yae','ㅔ':'e','ㅖ':'ye','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅢ':'ui'};
+let jSel='',jWord='',jAll=false,jSlow=false;
+const jSeq=s=>[...s].flatMap(c=>JSPLIT[c]?[...JSPLIT[c]]:[c]).filter(c=>SK[c]);
+function jWordList(ch){const out=[];ch.forEach(c=>{const j=jamo(c);if(!j)return;j.filter(Boolean).forEach(x=>jSeq(x).forEach(y=>{if(!out.includes(y))out.push(y)}))});return out}
+function jTiles(sel){
+  const seq=jSeq(sel),sp=jSlow?1.7:1;let t=.25,n=0;
+  return seq.map(c=>{
+    const st=SK[c],ghost=st.map(d=>`<path d="${d}" class="jg"/>`).join('');
+    const draw=st.map((d,i)=>{const dl=t.toFixed(2);t+=.85*sp;const dur=(.7*sp).toFixed(2);n++;
+      const m=d.match(/M(\d+) (\d+)/);
+      return `<path d="${d}" pathLength="1" class="jd" style="animation-duration:${dur}s;animation-delay:${dl}s"/><g class="jn" style="animation-delay:${Math.max(0,dl-.2)}s"><circle cx="${+m[1]}" cy="${+m[2]}" r="8"/><text x="${+m[1]}" y="${+m[2]+4}" text-anchor="middle">${i+1}</text></g>`}).join('');
+    return `<figure class="jt"><svg viewBox="0 0 100 100" role="img" aria-label="Thứ tự nét chữ ${c}"><path d="M50 4V96M4 50H96" class="jx"/><rect x="2" y="2" width="96" height="96" rx="10" class="jb"/>${ghost}${draw}</svg><figcaption><b class="ko">${c}</b> · ${JNAME[c]} · ${st.length} nét</figcaption></figure>`}).join('');
+}
+function jpanelHtml(ch){
+  const list=jWordList(ch);
+  const chip=(c,cls)=>`<button class="jm big ${cls} ${jSel&&jSeq(jSel).join('')===c?'on':''}" data-act="jplay" data-j="${c}" aria-label="Xem nét viết chữ ${c}">${c}</button>`;
+  return `<div class="jp-h"><div><b>Thứ tự nét</b><div class="muted" style="font-size:14px">Chạm một chữ cái để xem cách viết từng nét</div></div>
+  <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn small" data-act="jreplay" aria-label="Phát lại">▶ Phát lại</button><button class="sw" aria-pressed="${jSlow}" data-act="jslow"><i></i>Chậm</button></div></div>
+  <div class="jp-stage" id="jstage">${jTiles(jSel)}</div>
+  <div class="jp-l">Chữ cái trong từ này</div><div class="chips">${list.map(c=>chip(c,/[ㅏ-ㅣ]/.test(c)?'mint':'rose')).join('')}</div>
+  <button class="btn small soft" data-act="jall" style="margin-top:10px">${jAll?'Ẩn bảng chữ cái':'Xem cả bảng chữ cái'}</button>
+  ${jAll?JGROUPS.map(([n,s,cl])=>`<div class="jp-l">${n}</div><div class="chips">${[...s].map(c=>chip(c,cl)).join('')}</div>`).join(''):''}`;
+}
+function jRefresh(){const p=$('#jpanel');if(p)p.innerHTML=jpanelHtml(syl(wPool()[wIdx]))}
+function jInit(ch,wid){if(jWord!==wid){jWord=wid;const l=jWordList(ch);jSel=l[0]||'ㄱ'}}
+const ACTJ={
+  jplay(el){jSel=el.dataset.j;jRefresh();const p=$('#jpanel');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})},
+  jreplay(){const s=$('#jstage');if(s)s.innerHTML=jTiles(jSel)},
+  jslow(){jSlow=!jSlow;jRefresh()},
+  jall(){jAll=!jAll;jRefresh()}
+};
+
+/* confetti giấy màu */
+function confetti(n,ox,oy){
+  try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
+  n=n||60;const box=document.createElement('div');box.className='cf';box.setAttribute('aria-hidden','true');
+  const C=['#F5D0D6','#F9E79F','#CBE4D8','#B85D56','#E6C7A5','#9ED0B8','#F2B8BF'],W=innerWidth,H=innerHeight;
+  const x0=ox==null?W/2:ox,y0=oy==null?H*.42:oy;let h='';
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=60+Math.random()*Math.min(W,520)*.55;
+    const dx=Math.cos(a)*r,up=-(70+Math.random()*190),down=H*.35+Math.random()*220;
+    h+=`<i style="--x:${x0}px;--y:${y0}px;--dx:${dx.toFixed(0)}px;--up:${up.toFixed(0)}px;--down:${down.toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;--w:${6+Math.random()*7|0}px;--h:${9+Math.random()*10|0}px;--c:${C[i%C.length]};--t:${(1.5+Math.random()*.9).toFixed(2)}s;${i%3===0?'border-radius:50%;':''}"></i>`}
+  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),2700);
+}
+/* ---------- âm thanh: phát bằng thẻ <audio> (công tắc im lặng của iPhone không chặn loại này) ---------- */
+const SR=22050,PI2=Math.PI*2;
+const TTS_URL='https://api.voicerss.org/?key={key}&hl=ko-kr&c=MP3&f=44khz_16bit_mono&r={rate}&src={text}';
+const TTS_KEY_STORE='sthn-tts-key';
+const TTS_MEM=new Map();let TTS_LAST={mode:'',err:''},ttsWarned=false,aUnlocked=false,SFXEL={},TTSEL=null;
+const ENV=(t,d)=>Math.min(1,t/.012)*Math.exp(-5*t/d);
+const SFXD={
+  ding:{dur:.6,fn:t=>.4*(ENV(t,.28)*Math.sin(PI2*880*t)+(t>.09?ENV(t-.09,.4)*Math.sin(PI2*1318*(t-.09)):0))},
+  oops:{dur:.4,fn:t=>.42*ENV(t,.3)*(Math.sin(PI2*(330*t-(83/.3)*t*t/2))+.25*Math.sin(PI2*2*(330*t-(83/.3)*t*t/2)))}
+};
+function wavUri(f){
+  const n=Math.floor(SR*f.dur),u=new Uint8Array(44+n*2),d=new DataView(u.buffer),w=(o,t)=>[...t].forEach((x,i)=>u[o+i]=x.charCodeAt(0));
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,SR,true);d.setUint32(28,SR*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,f.fn(i/SR)))*32767,true);
+  return 'data:audio/wav;base64,'+bytesB64(u);
+}
+const sfxEl=k=>SFXEL[k]||(SFXEL[k]=Object.assign(new Audio(wavUri(SFXD[k])),{preload:'auto'}));
+const ttsEl=()=>TTSEL||(TTSEL=Object.assign(new Audio(wavUri(SFXD.ding)),{preload:'auto'}));
+/* mở khóa các thẻ audio ngay trong lần chạm đầu tiên (iOS chỉ cho phát sau khi người dùng chạm) */
+function audioUnlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(aUnlocked)return;aUnlocked=true;
+  [sfxEl('ding'),sfxEl('oops'),ttsEl()].forEach(a=>{
+    try{a.muted=true;const p=a.play();
+      if(p)p.then(()=>{if(!a._real){a.pause();a.currentTime=0}a.muted=false}).catch(()=>{a.muted=false;aUnlocked=false});
+      else a.muted=false}catch(e){a.muted=false}
+  });
+}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,audioUnlock,{passive:true}));
+function sfx(k){
+  if(S.sound===false||(k!=='ding'&&k!=='oops'))return;
+  try{const a=sfxEl(k);a.muted=false;a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}
+}
+/* ---------- giọng đọc: tải file MP3 rồi phát bằng thẻ <audio> ---------- */
+const ttsKey=()=>{try{return localStorage.getItem(TTS_KEY_STORE)||''}catch(e){return ''}};
+const ttsUrl=t=>TTS_URL.replace('{key}',encodeURIComponent(ttsKey())).replace('{rate}',S.slow?-4:-1).replace('{text}',encodeURIComponent(t));
+async function ttsData(t){
+  const k=t+'|'+(S.slow?1:0);if(TTS_MEM.has(k))return TTS_MEM.get(k);
+  if(!ttsKey())throw new Error('chưa nhập khóa TTS');
+  let ab=null,cache=null;const ck=new Request('https://tts.cache/'+encodeURIComponent(k));
+  try{cache=await caches.open('sthn-tts');const h=await cache.match(ck);if(h)ab=await h.arrayBuffer()}catch(e){}
+  if(!ab){
+    const r=await fetch(ttsUrl(t));if(!r.ok)throw new Error('lỗi mạng '+r.status);
+    ab=await r.arrayBuffer();
+    if(new TextDecoder().decode(new Uint8Array(ab.slice(0,5)))==='ERROR')throw new Error(new TextDecoder().decode(new Uint8Array(ab)).slice(0,100));
+    try{if(cache)await cache.put(ck,new Response(ab.slice(0)))}catch(e){}
+  }
+  const uri='data:audio/mpeg;base64,'+bytesB64(new Uint8Array(ab));TTS_MEM.set(k,uri);return uri;
+}
+async function speak(txt){
+  audioUnlock();const t=txt.replace(/ \/ /g,', ');
+  try{
+    const uri=await ttsData(t),a=ttsEl();a._real=true;a.muted=false;a.src=uri;a.currentTime=0;
+    await a.play();TTS_LAST={mode:'audio',err:''};return TTS_LAST;
+  }catch(e){TTS_LAST={mode:'synth',err:String(e&&e.message||e)}}
+  if(!ttsWarned&&ttsKey()){ttsWarned=true;toast('Chưa phát được giọng online, tạm dùng giọng hệ thống')}
+  speakSynth(t);return TTS_LAST;
+}
+const SND_ON='<path d="M5 9.5h3l4-3.5v12l-4-3.5H5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>';
+const SND_OFF='<path d="M5 9.5h3l4-3.5v12l-4-3.5H5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>';
+function sndRefresh(){
+  const b=$('#snd');if(!b)return;const on=S.sound!==false;
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Tắt âm thanh hiệu ứng':'Bật âm thanh hiệu ứng');
+  b.innerHTML=`<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:${on?1:.55}">${on?SND_ON:SND_OFF}</svg>`;
+}
+
+/* ---------- sao lưu / chuyển máy bằng mã văn bản ---------- */
+const bytesB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64Bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pipe(bytes,Ctor){const s=new Blob([bytes]).stream().pipeThrough(new Ctor('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function bkEncode(){
+  const raw=new TextEncoder().encode(JSON.stringify(S));
+  try{if(window.CompressionStream)return 'STHN1:'+bytesB64(await pipe(raw,CompressionStream))}catch(e){}
+  return 'STHN0:'+bytesB64(raw);
+}
+async function bkDecode(txt){
+  txt=(txt||'').replace(/\s+/g,'');const k=txt.slice(0,6),body=txt.slice(6);let bytes=b64Bytes(body);
+  if(k==='STHN1:')bytes=await pipe(bytes,DecompressionStream);else if(k!=='STHN0:')throw new Error('format');
+  const o=JSON.parse(new TextDecoder().decode(bytes));
+  if(!o||typeof o!=='object'||typeof o.seen!=='object')throw new Error('shape');
+  return o;
+}
+function sndHtml(){
+  return `<section class="card washi t-mint" id="sndbox"><div class="h2" style="margin-bottom:4px">Kiểm tra âm thanh</div>
+  <p class="muted" style="font-size:14px;margin-bottom:10px">Bấm nút để nghe thử tiếng "ting" và giọng đọc tiếng Hàn. Nếu không nghe gì, kết quả bên dưới sẽ cho biết máy bạn đang thiếu gì.</p>
+  <div class="label">Khóa API giọng đọc (VoiceRSS)</div>
+  <input id="ttskey" class="bkta" style="font-family:inherit;margin:6px 0" type="password" autocomplete="off" placeholder="Dán khóa API, bỏ trống để dùng giọng hệ thống" value="${ttsKey().replace(/"/g,'')}" aria-label="Khóa API giọng đọc">
+  <div class="row"><button class="btn small soft" data-act="ttssave">Lưu khóa</button><button class="btn small primary" data-act="sndtest">Nghe thử</button></div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Có khóa: từ vựng được tải về dạng file âm thanh, phát bằng thẻ audio và lưu sẵn trong máy để lần sau không cần mạng.</p>
+  <div class="note muted" id="sndmsg" role="status" style="font-size:14px;margin-top:10px">Chưa kiểm tra.</div></section>`;
+}
+function bkHtml(){
+  const seen=Object.keys(S.seen||{}).length;
+  return sndHtml()+`<section class="card washi t-butter" id="bk"><div class="h2" style="margin-bottom:4px">Sao lưu và chuyển máy</div>
+  <p class="muted" style="font-size:14px;margin-bottom:12px">Tiến độ (${seen} từ đã học, lịch ôn, sticker) chỉ lưu trong trình duyệt này. Muốn chuyển sang iPad hoặc điện thoại, hãy tạo mã sao lưu, gửi mã sang máy kia (qua Ghi chú, Zalo hoặc email) rồi dán vào ô Khôi phục.</p>
+  <div class="row"><button class="btn small primary" data-act="bkmake">Tạo mã sao lưu</button><button class="btn small soft" data-act="bkcopy" id="bkcopy" disabled>Sao chép mã</button></div>
+  <textarea id="bkout" class="bkta" readonly rows="3" placeholder="Mã sao lưu sẽ hiện ở đây" aria-label="Mã sao lưu"></textarea>
+  <div class="label" style="margin-top:14px">Khôi phục từ mã</div>
+  <textarea id="bkin" class="bkta" rows="3" placeholder="Dán mã sao lưu vào đây" aria-label="Dán mã sao lưu"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn small" data-act="bkrestore">Khôi phục tiến độ</button><label class="btn small soft" style="cursor:pointer">Chọn tệp .txt<input type="file" id="bkfile" accept=".txt,text/plain" hidden></label></div>
+  <div class="muted" id="bkmsg" role="status" style="font-size:14px;margin-top:8px"></div></section>`;
+}
+const bkMsg=t=>{const m=$('#bkmsg');if(m)m.textContent=t};
+const ACTQ={
+  async sndtest(){
+    audioUnlock();const m=$('#sndmsg'),L=[];
+    L.push(S.sound===false?'• Hiệu ứng đang TẮT: bấm biểu tượng loa ở góc phải trên cùng để bật.':'• Hiệu ứng: phát bằng thẻ audio (không bị công tắc im lặng chặn). Bạn sẽ nghe tiếng "ting".');
+    if(S.sound!==false)sfx('ding');
+    m.textContent='Đang thử giọng đọc...';
+    const r=await speak('안녕하세요');
+    if(r.mode==='audio')L.push('• Giọng đọc: đã phát bằng thẻ audio từ file tải về, nghe được cả khi bật chế độ im lặng.');
+    else{
+      L.push('• Giọng đọc online chưa dùng được ('+r.err+'). Đang dùng giọng hệ thống, loại này bị iOS tắt khi bật chế độ im lặng.');
+      const ss=window.speechSynthesis;
+      if(!ss)L.push('• Giọng hệ thống: không có trong ứng dụng này.');
+      else if(!ss.getVoices().some(v=>/^ko/i.test(v.lang)))L.push('• Chưa thấy giọng tiếng Hàn. iPhone/iPad: Cài đặt > Trợ năng > Nội dung đọc > Giọng nói > Tiếng Hàn.');
+    }
+    m.innerHTML=L.join('<br>');
+  },
+  ttssave(){
+    const v=($('#ttskey').value||'').trim();
+    try{if(v)localStorage.setItem(TTS_KEY_STORE,v);else localStorage.removeItem(TTS_KEY_STORE)}catch(e){}
+    TTS_MEM.clear();ttsWarned=false;toast(v?'Đã lưu khóa giọng đọc':'Đã xóa khóa giọng đọc');
+  },
+  sndtog(){S.sound=S.sound===false;save();sndRefresh();toast(S.sound===false?'Đã tắt âm thanh hiệu ứng':'Đã bật âm thanh hiệu ứng')},
+  async bkmake(){
+    try{const code=await bkEncode();const o=$('#bkout');o.value=code;$('#bkcopy').disabled=false;o.focus();o.select();bkMsg('Đã tạo mã ('+Math.ceil(code.length/1024)+' KB). Bấm Sao chép mã, rồi dán vào nơi bạn muốn lưu.')}
+    catch(e){bkMsg('Chưa tạo được mã sao lưu. Bạn thử lại nhé.')}
+  },
+  bkcopy(){
+    const o=$('#bkout');o.focus();o.select();
+    const ok=()=>bkMsg('Đã sao chép. Nhớ dán vào nơi an toàn nhé.'),fb=()=>{try{document.execCommand('copy')?ok():bkMsg('Hãy giữ ô mã rồi chọn Sao chép.')}catch(e){bkMsg('Hãy giữ ô mã rồi chọn Sao chép.')}};
+    try{navigator.clipboard.writeText(o.value).then(ok,fb)}catch(e){fb()}
+  },
+  async bkrestore(el){
+    const v=$('#bkin').value.trim();if(!v){bkMsg('Bạn dán mã sao lưu vào ô phía trên trước nhé.');return}
+    let o;try{o=await bkDecode(v)}catch(e){bkMsg('Mã này không đọc được. Hãy kiểm tra xem đã dán đủ và đúng mã chưa.');return}
+    if(!el.dataset.armed){const old=el.textContent;el.dataset.armed=1;el.textContent='Bấm lần nữa để thay tiến độ hiện tại';bkMsg('Mã hợp lệ: '+Object.keys(o.seen).length+' từ đã học. Tiến độ trên máy này sẽ bị thay thế.');setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent=old}},5000);return}
+    S=Object.assign(blankState(),o);S.demo=false;srsMigrate();save();render();toast('Đã khôi phục tiến độ');
+  }
+};
+document.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='bkfile'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{$('#bkin').value=String(r.result||'').trim();bkMsg('Đã đọc tệp. Bấm Khôi phục tiến độ.')};r.readAsText(e.target.files[0])}
+});
+/* ---------- actions & router ---------- */
+const VIEWS=['home','topics','cards','writing','review','journal'];
+const TABS=[['home','Trang chủ','home'],['topics','Chủ đề','grid'],['cards','Flashcard','cards'],['writing','Luyện viết','pen'],['review','Ôn tập','review'],['journal','Sổ tay','book']];
+const curView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'home'};
+function go(v){if(curView()===v&&location.hash==='#'+v)render();else location.hash=v}
+function render(){
+  const v=curView();rollToday();
+  $('#view').innerHTML=V[v]();
+  $('#tabs').innerHTML=TABS.map(([k,l,i])=>`<button data-go="${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}><span class="ti">${ic(i)}</span>${l}</button>`).join('');
+  sndRefresh();const n=streak();$('#streak').innerHTML=`${ic('leaf').replace('<svg','<svg style="width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"')}${n} ngày`;
+  if(v==='writing'){requestAnimationFrame(initWriting);if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Noto Sans KR"').then(()=>{if(curView()==='writing')drawGuide(1)}).catch(()=>{})}
+}
+const blankState=()=>({lv:1,topic:'greet',idx:0,rom:true,hint:false,demo:false,seen:{},rate:{},days:[],today:{d:todayIso(),cards:0,writes:0,reviews:0},rvTopic:'due',stamped:{},srs:{}});
+const ACT={
+  mascot(el){const row=el.closest('.mascot-row'),m=row.dataset.mood,b=$('.bubble',row);b.textContent=MSG[m][Math.floor(Math.random()*MSG[m].length)];el.classList.add('on');setTimeout(()=>el.classList.remove('on'),520)},
+  continue(){const t=TOPICS.find(t=>t.w.some(w=>!S.seen[w.id]))||TOPICS[0];S.topic=t.id;S.idx=Math.max(0,t.w.findIndex(w=>!S.seen[w.id]));flipped=false;save();go('cards')},
+  lv(el){S.lv=+el.dataset.lv;save();go('topics')},
+  open(el){S.topic=el.dataset.t;S.idx=0;flipped=false;save();go('cards')},
+  ctopic(el){S.topic=el.dataset.t;S.idx=0;flipped=false;save();render()},
+  wtopic(el){S.topic=el.dataset.t;wIdx=0;resetWord();save();render()},
+  rvtopic(el){S.rvTopic=el.dataset.t;R={mode:null};save();go('review')},
+  rvdue(){S.rvTopic='due';R={mode:null};save();go('review')},
+  rvforget(){S.rvTopic='forget';R={mode:null};save();go('review')},
+  rvsrc(el){S.rvTopic=el.dataset.t;save();render()},
+  tg(el){S[el.dataset.k]=!S[el.dataset.k];save();render()},
+  flip(){flipCard()},
+  speak(el){speak(el.dataset.ko)},
+  crate(el){const w=TBY[S.topic].w[S.idx],v=+el.dataset.v;seenWord(w);const due=srsGrade(w,v);
+    toast('Gặp lại sau '+fmtIv(due-Date.now()));if(v===2){const r=el.getBoundingClientRect();confetti(26,r.left+r.width/2,r.top)}render();
+    if(S.idx<TBY[S.topic].w.length-1)setTimeout(()=>{if(curView()==='cards')stepCard(1)},600)},
+  cprev(){stepCard(-1)},cnext(){stepCard(1)},
+  wmode(el){wMode=el.dataset.m;document.querySelectorAll('#wseg button').forEach(b=>b.classList.toggle('on',b===el));drawGuide(1);if(wMode==='sample')playSample()},
+  wpen(el){wPen=+el.dataset.i;document.querySelectorAll('#wpens .pen').forEach(b=>b.classList.toggle('on',b===el))},
+  wsize(el){wSize=+el.dataset.i;document.querySelectorAll('#wsizes .szb').forEach(b=>b.classList.toggle('on',b===el))},
+  wundo(){wStrokes.pop();wRes=null;$('#wres').innerHTML='';redrawInk()},
+  wclear(){wStrokes=[];wRes=null;$('#wres').innerHTML='';redrawInk()},
+  wcheck(){checkInk()},
+  wstraight(el){S.straight=S.straight===false;save();el.setAttribute('aria-pressed',S.straight!==false);toast(S.straight!==false?'Nét sẽ được làm thẳng tự động':'Giữ nguyên nét tay của bạn')},
+  wnext(){stepWrite(1)},wprev(){stepWrite(-1)},
+  wpick(el){countWrite();wIdx=+el.dataset.i;resetWord();render()},
+  rvmode(el){startRv(el.dataset.m)},
+  rvexit(){R={mode:null};render()},
+  rvagain(){startRv(R.mode)},
+  rvans(el){if(R.ans!==null)return;const r=R,it=r.items[r.i],k=+el.dataset.k,ok=it.opts[k].id===it.w.id;r.ans=k;if(ok)r.score++;sfx(ok?'ding':'oops');setRate(it.w,ok);render();
+    setTimeout(()=>{if(R!==r)return;if(r.i+1>=r.items.length)finishRv(r.score,r.items.length);else{r.i++;r.ans=null;render()}},950)},
+  rvpair(el){const side=el.dataset.side,id=el.dataset.id;
+    if(!R.sel||R.sel.side===side){R.sel={side,id};render();return}
+    const a=R.sel;R.sel=null;
+    if(a.id===id){sfx('ding');R.done.push(id);S.seen[id]=1;srsTouch(WBY[id]);save();if(R.done.length===R.items.length){finishRv(R.items.length,R.items.length)}else render()}
+    else{sfx('oops');R.miss++;render();[a.side+a.id,side+id].forEach(s=>{const b=$(`[data-side="${s[0]}"][data-id="${s.slice(1)}"]`);if(b)b.classList.add('bad')});toast('Chưa khớp, thử lại nhé')}},
+  rvreveal(){R.rev=true;render()},
+  rvrate(el){const w=R.items[R.i].w,v=+el.dataset.v;srsGrade(w,v);R.rev=false;
+    if(R.i+1>=R.items.length)finishRv(0,R.items.length);else{R.i++;render()}},
+  reset(el){
+    if(!el.dataset.armed){const old=el.textContent;el.dataset.armed=1;el.textContent='Bấm lần nữa để xác nhận';setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent=old}},4000);return}
+    S=blankState();flipped=false;R={mode:null};wIdx=0;wDone=0;save();render();toast('Sổ mới đã sẵn sàng');
+  }
+};
+Object.assign(ACT,ACTJ,ACTQ);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act])ACT[a.dataset.act](a,e);
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t.matches&&t.matches('.flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipCard();return}
+  if(t!==document.body||curView()!=='cards')return;
+  if(e.key==='ArrowRight')stepCard(1);else if(e.key==='ArrowLeft')stepCard(-1);else if(e.key===' '){e.preventDefault();flipCard()}
+});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+let rw=0;window.addEventListener('resize',()=>{const p=$('#pad');if(p&&p.clientWidth!==rw){rw=p.clientWidth;layoutPad()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(curView()==='writing')layoutPad()})}catch(e){}
+try{window.speechSynthesis&&window.speechSynthesis.getVoices()}catch(e){}
+render();
+</script>
